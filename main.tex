@@ -1,0 +1,1794 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\urlstyle{same}
+
+\newtheorem{mainthm}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{cor}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\AGammaL}{A\Gamma L}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\lcm}{lcm}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prop}{\mathcal P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
+
+\hypersetup{
+ pdftitle={Lieb's Permanental Dominance Conjecture for All Solvable Subgroups of Symmetric Groups},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfsubject={Vector-state permanental dominance for all solvable permutation groups},
+ pdfkeywords={permanents, generalized matrix functions, solvable permutation groups, wreath products, Fock space}
+}
+
+\title{Lieb's Permanental Dominance Conjecture\\
+for All Solvable Subgroups of Symmetric Groups}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Lieb's permanental dominance conjecture in its stronger
+vector-state form for every solvable subgroup \(H\le S_n\), in every
+degree \(n\ge 1\), on every \(n\times n\) complex Hermitian positive
+semidefinite matrix \(A\) of arbitrary rank (singular inputs included).
+Specifically, for every unitary representation \(\rho\) of \(H\) and
+every vector \(v\),
+\[
+ \ip{v}{\sum_{g\in H}\Bigl(\prod_{i=1}^n A_{i,g(i)}\Bigr)\rho(g)\,v}
+ \;\le\; \per(A)\,\norm{v}^2,
+\]
+and taking normalized traces yields
+\(d_\chi^H(A)/\chi(1)\le \per(A)\) for every irreducible character
+\(\chi\) of \(H\). The proof uses the supersolvable and hereditary
+transfer framework of our companion paper, Yair Lavi's computer-assisted
+order-four Schur-power theorem (invoked solely at the degree-four
+primitive base \(A_4\le S_4\) and propagated by degree induction), and
+the GAP \texttt{PrimGrp} classification of primitive solvable groups
+below degree \(512\); no four-block permanent inequality is used
+anywhere. For every finite group of odd order in every permutation
+action, the theorem follows unconditionally via Feit--Thompson without
+invoking the order-four theorem at all.
+
+The all-degree reduction isolates ninety parameter pairs below degree
+\(512\), which are discharged by four main analytic and exact-rational
+ingredients: (i)~a self-contained two-page, box-free proof of absolute
+block-permanent dominance for \(S_2\wr S_4\) via sequential Fock metric
+lifts and variational Schur compression,
+\[
+ \frac{\per(A)}{\prod_{i=0}^3 P_i}
+ \;\ge\; \per(w)+\frac{2}{99}X+\frac{1}{12}T+\frac{1}{2178}V,
+\]
+whose specialization to orthogonal direct sums \(A=G\oplus H\) also
+recovers a short box-free proof of the order-four complex absolute
+Chollet inequality; (ii)~a frame-operator induction showing that
+\(1+a(b-1)\ge 2^{b-1}\) propagates the vector-state bound from
+\(L\le S_a\) to \(L\wr S_b\) (closing \(K\wr S_3\) for all \(a\ge 2\)
+and \(K\wr S_4\) for all \(a\ge 3\)); (iii)~exact real-orbit
+\(P_3\)-forest certificates proving global absolute monomial dominance
+for \(\AGammaL(1,8)\) with slope \(19/25\) and for \(\AGL(2,3)\) with
+slope \(23/25\); and (iv)~a rank-two plane projection bound paired with
+exact rational interval certificates closing the \(16\)-point product
+grid \(G(16,10)=(S_4\times S_4)\rtimes C_2\), \(S_2\wr\AGammaL(1,8)\),
+and \(S_2\wr\AGL(2,3)\), together with triangle-improved transfer, eight
+rational block covers (including a \(1024\)-vertex Boolean cube), and
+twelve primitive row-routing certificates.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let \(A=(A_{ij})_{1\le i,j\le n}\) be an \(n\times n\) complex Hermitian
+positive semidefinite (PSD) matrix, written \(A\succeq 0\). For a
+permutation \(g\in S_n\), put
+\[
+ f_A(g):=\prod_{i=1}^n A_{i,g(i)}.
+\]
+Given a subgroup \(H\le S_n\) and an irreducible character \(\chi\) of
+\(H\), the generalized matrix function (immanant) is
+\(d_\chi^H(A):=\sum_{g\in H}\chi(g)f_A(g)\). Lieb's permanental
+dominance conjecture~\cite{Lieb} asserts that
+\[
+ \frac{d_\chi^H(A)}{\chi(1)}\;\le\;\per(A)
+\]
+for every subgroup \(H\le S_n\), every \(\chi\in\mathrm{Irr}(H)\), and
+every \(A\succeq 0\); see~\cite{MerrisSurvey,MerrisBook} for background.
+For \(H=S_n\), Shchesnovich~\cite{Shchesnovich} disproved the stronger
+\emph{permanent-on-top} (POT) conjecture for the full Schur power matrix
+starting at \(n=5\), while Lieb's normalized character conjecture
+remains open for general nonsolvable subgroups.
+
+For a finite group \(G\) acting on \(\{1,\dots,n\}\), write
+\(H=\im(G\to S_n)\le S_n\) for its faithful permutation image. We work
+throughout with the \emph{vector-state property} \(\Prop(H)\): for every
+\(n\times n\) complex matrix \(A\succeq 0\), every unitary
+representation \(\rho\) of \(H\), and every vector \(v\),
+\[
+ \ip{v}{F_\rho(A)\,v}\;\le\;\per(A)\,\norm{v}^2,
+ \qquad\text{where}\qquad
+ F_\rho(A):=\sum_{g\in H} f_A(g)\,\rho(g).
+\]
+As recalled in Section~\ref{sec:prelim}, \(\Prop(H)\) is equivalent to
+the operator inequality \(M_H(A)\preceq \per(A)\,I_{\abs{H}}\) for the
+\(H\)-compression \(M_H(A)_{h,k}=\prod_{i=1}^n A_{h(i),k(i)}\) of the
+Schur power matrix, i.e., permanent-on-top restricted to \(H\).
+Unlike the scalar character inequality, \(\Prop(H)\) is hereditary for
+subgroups of \(H\) in the same permutation action, passes to disjoint
+orbit products, and transfers cleanly through correlated block kernels.
+
+Several foundational classes were established prior to the present work.
+For every abelian or regular permutation action, absolute monomial
+dominance \(\sum_{g\in H}\abs{f_A(g)}\le \per(A)\) follows directly
+from Lieb's block-permanent inequality~\cite{Lieb} combined with the
+cycle permanent bound (not from Schur's determinant inequality; see
+Section~\ref{sec:prelim}). For \(H=S_3\), Bapat and
+Sunder~\cite{BapatSunder} established \(\Prop(S_3)\) (which is strictly
+weaker than absolute monomial dominance, since \(S_3\) violates absolute
+dominance on \(A=\frac{3}{2}I_3-\frac{1}{2}J_3\)). For \(H=S_4\),
+Yair Lavi~\cite{Lavi} gave a computer-assisted proof of \(\Prop(S_4)\)
+via rational matrix sums of squares on singular Gram charts. Recent
+preprints by Yu~\cite{YuAffine,YuSix,YuOrbits} treated prime-degree
+affine groups, dihedral groups, all subgroups of \(S_6\), and
+small-orbit classes; in our companion papers~\cite{PWPrimitive,
+PWShapes,PWSupersolvable} we settled all subgroups of \(S_7\),
+non-giant primitive actions above explicit degree thresholds, and all
+supersolvable permutation groups in every degree, reducing the solvable
+case via hereditary wreath transfer to transitive solvable actions of
+degree below \(512\).
+
+The main result of this paper closes every remaining solvable action in
+every degree.
+
+\begin{mainthm}[All solvable permutation groups]\label{thm:main}
+Assume Yair Lavi's order-four Schur-power theorem~\cite[Theorem~3.1]{Lavi}
+for \(S_4\) and the completeness of the GAP \texttt{PrimGrp}
+classification of primitive solvable permutation groups below degree
+\(512\)~\cite{PrimGrp}. Then for every degree \(n\ge 1\), every solvable
+subgroup \(H\le S_n\), and every \(n\times n\) complex Hermitian positive
+semidefinite matrix \(A\) of arbitrary rank, the vector-state property
+\(\Prop(H)\) holds:
+\[
+ M_H(A)\;\preceq\;\per(A)\,I_{\abs{H}}.
+\]
+Consequently, Lieb's permanental dominance inequality
+\(d_\chi^H(A)/\chi(1)\le \per(A)\) holds for every solvable subgroup
+\(H\le S_n\) and every \(\chi\in\mathrm{Irr}(H)\).
+\end{mainthm}
+
+Two structural features clarify the exact dependency footprint of
+Theorem~\ref{thm:main}:
+\begin{itemize}
+\item \emph{Single-point use of Lavi's theorem and zero four-block
+permanent dependency.} Lavi's theorem~\cite[Theorem~3.1]{Lavi} is
+invoked exclusively at the degree-four primitive base (\(A_4\) and
+\(S_4\) in degree \(4\)), and propagates inductively only when a
+size-four block stabilizer acts as \(A_4\) or \(S_4\) inside an
+imprimitive wreath product. No four-block permanent inequality is used
+anywhere in the paper; all base-trivial and nontrivial sectors of
+\(S_2\wr S_4\), \(S_3\wr S_4\), and \(S_4\wr S_4\) are proved
+simultaneously by Theorems~\ref{thm:s2wrs4} and~\ref{thm:frame}.
+\item \emph{Unconditional odd-order theorem.} For every finite group
+\(H\le S_n\) of odd order in any permutation action, the Feit--Thompson
+theorem~\cite{FeitThompson} ensures solvability while avoiding all
+even-order residuals, so \(\Prop(H)\) holds unconditionally without
+invoking Lavi's order-four theorem, real-orbit certificates, or
+pair-projection intervals (Corollary~\ref{cor:odd-order}).
+\end{itemize}
+
+The closure of the ninety raw-failing solvable parameter pairs below
+degree \(512\) rests on three standalone theorems established in
+Sections~\ref{sec:s2wrs4}--\ref{sec:affine89}, together with the
+rank-two plane projection interval certificates of Section~\ref{sec:grid}
+and the solvable census discharges of Section~\ref{sec:census}.
+
+\begin{mainthm}[Box-free four-pair inequality for \(S_2\wr S_4\)]\label{thm:s2wrs4}
+Let \(A\succeq 0\) be an \(8\times 8\) complex Hermitian PSD matrix
+partitioned into four pairs \(i\in\{0,1,2,3\}\) with nonzero diagonal
+entries. For each pair \(i\), let
+\(P_i:=A_{2i,2i}A_{2i+1,2i+1}+\abs{A_{2i,2i+1}}^2>0\) be its \(2\times 2\)
+permanent, and for \(i,j\in\{0,1,2,3\}\) let
+\[
+ W_{ij}:=\abs{A_{2i,2j}A_{2i+1,2j+1}}+\abs{A_{2i,2j+1}A_{2i+1,2j}},
+ \qquad w_{ij}:=\frac{W_{ij}}{\sqrt{P_iP_j}}\in[0,1].
+\]
+Set
+\[
+ X:=\sum_{0\le i<j\le 3} w_{ij}^2,
+ \qquad
+ T:=2\sum_{0\le i<j<k\le 3} w_{ij}w_{jk}w_{ki},
+ \qquad
+ V:=\sum_{i=0}^3 \sum_{\substack{k<l\\k,l\ne i}} w_{ik}^2w_{il}^2.
+\]
+Then
+\begin{equation}\label{eq:s2wrs4-main}
+ \frac{\per(A)}{\prod_{i=0}^3 P_i}
+ \;\ge\; \per(w)+\frac{2}{99}X+\frac{1}{12}T+\frac{1}{2178}V,
+\end{equation}
+where the excess \(\frac{2}{99}X+\frac{1}{12}T+\frac{1}{2178}V\) is
+nonnegative and strictly positive whenever \(X>0\). Consequently,
+\(\per(W)\le \per(A)\), and including the zero-row case, \(S_2\wr S_4\)
+satisfies absolute monomial dominance and the full vector-state property
+\(\Prop(S_2\wr S_4)\) for every \(8\times 8\) complex Hermitian PSD
+matrix \(A\).
+\end{mainthm}
+
+\begin{remark}[Specialization to order-four complex absolute Chollet]\label{rem:chollet}
+Let \(G,H\in\C^{4\times 4}\) be complex Hermitian PSD matrices with
+Gram vectors \(u_0,\dots,u_3\) and \(v_0,\dots,v_3\) in orthogonal
+subspaces, and apply Theorem~\ref{thm:s2wrs4} to the \(8\times 8\) Gram
+matrix \(A\) of the interleaved pairs \((u_i\oplus 0,\,0\oplus v_i)\)
+for \(i=0,1,2,3\). Then \(P_i=G_{ii}H_{ii}\),
+\(W_{ij}=\abs{G_{ij}}\,\abs{H_{ij}}\), and
+\(\per(A)=\per(G)\per(H)\). Thus \eqref{eq:s2wrs4-main} immediately
+recovers an elementary two-page, box-free proof of the order-four
+complex absolute Chollet inequality
+\(\per(\abs{G}\circ\abs{H})\le \per(G)\per(H)\) with explicit excess;
+for the scalar order-four case see Rodtes~\cite{Rodtes}, and for the
+full resolution of Chollet's conjecture~\cite{Chollet} in all orders
+see Zhang~\cite{ZhangChollet}.
+\end{remark}
+
+\begin{mainthm}[Global absolute monomial slopes for \(\AGammaL(1,8)\) and \(\AGL(2,3)\)]\label{thm:affine89}
+Let \(H_8=\AGammaL(1,8)\le S_8\) (order \(168\)) and
+\(H_9=\AGL(2,3)\le S_9\) (order \(432\)). For every complex Hermitian
+PSD correlation matrix \(A\) of size \(8\) or \(9\) respectively (of
+arbitrary rank),
+\begin{equation}\label{eq:affine89-slopes}
+ \sum_{1\ne g\in H_8}\abs{f_A(g)}\;\le\;\frac{19}{25}\bigl(\per(A)-1\bigr),
+ \qquad
+ \sum_{1\ne g\in H_9}\abs{f_A(g)}\;\le\;\frac{23}{25}\bigl(\per(A)-1\bigr).
+\end{equation}
+Hence both \(\AGammaL(1,8)\) and \(\AGL(2,3)\)---and every subgroup
+thereof, including all nine primitive solvable groups in degrees \(8\)
+and \(9\)---satisfy global absolute monomial dominance and \(\Prop\).
+\end{mainthm}
+
+\begin{mainthm}[Frame-operator induction for wreath products]\label{thm:frame}
+Let \(L\le S_a\) (\(a\ge 1\)) and \(b\ge 2\), and suppose \(\Prop(L)\)
+and \(\Prop(L\wr S_{b-1})\) hold on all complex Hermitian PSD matrices.
+If
+\begin{equation}\label{eq:frame-thresh}
+ 1+a(b-1)\;\ge\; 2^{b-1},
+\end{equation}
+then \(\Prop(L\wr S_b)\) holds on all complex Hermitian PSD matrices.
+In particular, starting from \(\Prop(L)\) at \(b=1\),
+\(\Prop(L\wr S_3)\) holds for every \(a\ge 2\) and \(\Prop(L\wr S_4)\)
+holds for every \(a\ge 3\).
+\end{mainthm}
+
+The threshold~\eqref{eq:frame-thresh} explains the global structure of
+the proof: for \(b=3\) it reads \(1+2a\ge 4\) (every \(a\ge 2\)), and
+for \(b=4\) it reads \(1+3a\ge 8\) (every \(a\ge 3\), closing
+\(S_3\wr S_4\) unconditionally from \(\Prop(S_3)\) and \(S_4\wr S_4\)
+from \(\Prop(S_4)\)). Its sole miss at \(b=4\) is \(a=2\), where
+\(1+2\cdot 3=7<8\)---precisely the action \(S_2\wr S_4\) closed by
+Theorem~\ref{thm:s2wrs4}.
+
+\section{Preliminaries, Normalization, and the Hereditary Reduction Tree}\label{sec:prelim}
+
+\subsection{Orbit Gram, Vector-State Property, and Normalization}
+
+Let \(A\succeq 0\) be an \(n\times n\) complex Hermitian PSD matrix with
+Gram factorization \(A_{ij}=\ip{u_i}{u_j}\) (inner product
+conjugate-linear in the first argument) in a finite-dimensional complex
+Hilbert space \(\mathcal{H}\). For a finite group \(G\) acting on
+\(\{1,\dots,n\}\), let \(H=\im(G\to S_n)\le S_n\) be its faithful
+permutation image. Define the \(H\)-orbit Gram matrix
+\(M_H(A)\in\C^{\abs{H}\times\abs{H}}\) by
+\[
+ M_H(A)_{h,k}:=\prod_{i=1}^n A_{h(i),k(i)}=f_A(kh^{-1})
+ \qquad (h,k\in H).
+\]
+This is the Gram matrix of the ordered product tensors
+\(u_{h(1)}\otimes\cdots\otimes u_{h(n)}\in\mathcal{H}^{\otimes n}\), so
+\(M_H(A)\succeq 0\). Its transpose \(M_H(A)^{\mathsf T}\) is the matrix
+of the left-regular operator \(F_{\mathrm{reg}}(A)=\sum_{g\in H}
+f_A(g)\,\lambda(g)\). Since the regular representation contains every
+irreducible unitary representation \(\rho\) of \(H\) and transposition
+preserves eigenvalues, each Fourier block \(F_\rho(A)\) is PSD and
+\(\Prop(H)\) is equivalent to the operator bound
+\(M_H(A)\preceq\per(A)\,I_{\abs{H}}\). Taking normalized traces of
+\(F_\chi(A)\preceq\per(A)\,I_{\chi(1)}\) yields Lieb's inequality
+\(d_\chi^H(A)/\chi(1)\le \per(A)\).
+
+\paragraph{Zero-row reduction and diagonal congruence.}
+If any diagonal entry \(A_{ii}=0\), then \(A\succeq 0\) forces row \(i\)
+and column \(i\) of \(A\) to vanish, so \(f_A(g)=0\) for every
+\(g\in S_n\) and both \(M_H(A)=0\) and \(\per(A)=0\). Otherwise
+\(A_{ii}>0\) for all \(i\). Setting
+\(D=\mathrm{diag}(A_{11}^{-1/2},\dots,A_{nn}^{-1/2})\) and
+\(\widetilde A=DAD\) produces a \emph{correlation matrix}
+(\(\widetilde A_{ii}=1\) for all \(i\)) satisfying
+\(f_A(g)=\bigl(\prod_{i=1}^n A_{ii}\bigr)f_{\widetilde A}(g)\) for every
+\(g\in S_n\), scaling \(M_H(A)\) and \(\per(A)\) by the same strictly
+positive factor. All unit-diagonal formulas below (such as
+\(\per(A)\ge 1\)) are applied after this zero-row and
+diagonal-congruence reduction.
+
+\paragraph{Fock space and cut identity.}
+Equip the symmetric algebra \(\Sym(\mathcal{H})\) with the standard
+symmetric Fock inner product in which, for any orthonormal basis
+\(e_1,\dots,e_r\) of \(\mathcal{H}\), the monomials
+\(e_1^{\alpha_1}\cdots e_r^{\alpha_r}\) are orthogonal with squared norm
+\(\alpha!:=\prod_s \alpha_s!\). Identifying a vector \(u\in\mathcal{H}\)
+with its degree-one form, the creation operator \(a^*(u)\) acts by
+multiplication and its adjoint \(a(u)\) is directional differentiation,
+satisfying \([a(u),a^*(v)]=\ip{u}{v}\). Commuting annihilators across a
+product shows that \(\norm{u_1\cdots u_n}^2 =
+\per(\ip{u_i}{u_j}_{1\le i,j\le n})\).
+For a nonzero homogeneous product \(p=u_1\cdots u_d\) of degree \(d\),
+let \(P_p:=\norm{p}^2>0\), let \(\psi_p:=p/\sqrt{P_p}\in\Sym^d(\mathcal{H})\),
+and for \(1\le k\le d\) let \(\rho_p^{(k)}\) denote the trace-one
+\(k\)-slot reduced density matrix of \(\psi_p\psi_p^*\); write
+\(\rho_p:=\rho_p^{(1)}\), whose rank is at most \(d\). Classifying
+permutations in the full symmetrizer on \(d+e\) slots by the number
+\(k\) of slots exchanged between two nonzero forms \(p,q\) of degrees
+\(d,e\) yields the \emph{Fock cut identity}:
+\begin{equation}\label{eq:fock-cut}
+ \frac{\norm{pq}^2}{\norm{p}^2\,\norm{q}^2}
+ \;=\; 1+\sum_{k=1}^{\min(d,e)}\binom{d}{k}\binom{e}{k}
+       \tr\bigl(\rho_p^{(k)}\rho_q^{(k)}\bigr).
+\end{equation}
+Since each trace \(\tr(\rho_p^{(k)}\rho_q^{(k)})\ge 0\), dropping terms
+gives Lieb's block-permanent inequality \(\norm{pq}^2\ge\norm{p}^2\norm{q}^2\)
+and shows that normalized lower bounds on disjoint subsets of vectors
+multiply (supermultiplicativity), including after any common positive
+one-particle metric change \(u_i\mapsto T^{1/2}u_i\).
+
+\paragraph{Classical baselines and row-sum dominance.}
+For any \(H\le S_n\), the Hermitian operator norm of \(M_H(A)\) is
+bounded by its constant absolute row sum \(\sum_{g\in H}\abs{f_A(g)}\),
+so \emph{absolute monomial dominance} \(\sum_{g\in H}\abs{f_A(g)}\le\per(A)\)
+implies \(\Prop(H)\). On a unit-diagonal correlation matrix \(A\succeq 0\):
+\begin{itemize}
+\item For \(n=1\), \(M_{S_1}(A)=A_{11}=\per(A)\). For \(n=2\),
+\(\per(A)=1+\abs{A_{12}}^2\) and the eigenvalues of \(M_{S_2}(A)\) are
+\(1\pm\abs{A_{12}}^2\), giving absolute dominance.
+\item For any cycle \(C\) of length \(\ell\ge 2\), keeping only the
+\(\ell\) transpositions along \(C\) and applying AM--GM gives
+\(\per(A_C)\ge 1+\sum_{e\in C}\abs{A_e}^2\ge 1+\ell\abs{f_A(C)}^{2/\ell}
+\ge 1+(\ell-1)\abs{f_A(C)}\) (for \(\ell=2\), \(\per(A_C)=1+\abs{A_e}^2
+=1+\abs{f_A(C)}\)).
+\item For any regular permutation action \(H\le S_n\) (including every
+transitive abelian action), each nonidentity \(g\in H\) of order
+\(k\ge 2\) splits into \(n/k\) disjoint \(k\)-cycles; multiplying the
+cycle bounds via Lieb's block inequality~\eqref{eq:fock-cut} gives
+\(\per(A)\ge 1+(k^{n/k}-1)\abs{f_A(g)}\ge 1+(n-1)\abs{f_A(g)}\).
+Summing over the \(n-1\) nonidentity elements yields
+\(\sum_{g\in H}\abs{f_A(g)}\le \per(A)\). Intransitive abelian groups
+follow by taking the product of their regular orbit actions.
+\end{itemize}
+By contrast, for \(H=S_3\), the rank-two PSD correlation matrix
+\(A=\frac{3}{2}I_3-\frac{1}{2}J_3\) (diagonal \(1\), off-diagonal
+\(-1/2\)) has \(\per(A)=3/2<2=\sum_{g\in S_3}\abs{f_A(g)}\), so \(S_3\)
+violates absolute monomial dominance; \(\Prop(S_3)\) holds in
+vector-state form (proved directly in Section~\ref{sec:frame}).
+
+\subsection{Heredity, Block Transfer Criterion \textup{(BD)}, and Reduction Below \(512\)}
+
+Property \(\Prop\) obeys three hereditary rules~\cite{PWSupersolvable}:
+\begin{enumerate}
+\item \emph{Subgroup heredity:} If \(J\le H\le S_n\) in the same action,
+\(M_J(A)\) is a principal submatrix of \(M_H(A)\), so \(\Prop(H)\)
+implies \(\Prop(J)\).
+\item \emph{Intransitive orbit product:} If \(H\le S_n\) has orbits
+\(\Omega_1,\dots,\Omega_r\) with faithful images \(H_\nu\), then
+\(M_{\prod H_\nu}(A)=\bigotimes_\nu M_{H_\nu}(A[\Omega_\nu])\) and
+\(\prod_\nu\per(A[\Omega_\nu])\le\per(A)\) by~\eqref{eq:fock-cut}, so
+\(\Prop(H_\nu)\) for all \(\nu\) implies \(\Prop(H)\).
+\item \emph{Wreath embedding via a coarsest proper block system:}
+Suppose \(H\le S_n\) is transitive and solvable. Choose a coarsest
+proper block system of \(b\ge 2\) blocks of size \(a\ge 1\) with
+\(n=ab\) (taking singleton blocks \(a=1,b=n\) when \(H\) is primitive).
+Let \(Q\le S_b\) be the faithful permutation image on the blocks and
+\(K\le S_a\) be the faithful image of the setwise stabilizer of a
+reference block. By coarseness, \(Q\) is primitive and solvable. Fixing
+transports \(t_i\in H\) carrying the reference block to block \(i\)
+embeds \(H\) (up to relabeling) into \(K\wr Q\le S_{ab}\).
+\end{enumerate}
+
+Since \(Q\le S_b\) is primitive and solvable, a minimal normal subgroup
+\(N\triangleleft Q\) is an elementary abelian \(p\)-group whose orbits
+form blocks, so \(N\) is regular on \(b=p^d\) points and
+\(Q\le\AGL(d,p)\). In particular, the top degree \(b\) is necessarily a
+prime power \(p^d\); non-prime-power tops (such as \(b=6,10,12\)) cannot
+occur.
+
+Assume by strong induction on degree that \(\Prop(K)\) holds (automatic
+at \(a=1\), inductive for \(a\ge 2\) since \(a<ab=n\)). For each cell
+\(i\in\{1,\dots,b\}\), let \(q_i\) be the symmetric product of its \(a\)
+normalized vectors, \(P_i=\norm{q_i}^2\), and
+\(R:=\per(A)/\prod_{i=1}^b P_i\). Let \(K_{ij}\) be the
+\(\abs{K}\times\abs{K}\) matrix of cross inner products of the ordered
+\(K\)-tensors in cells \(i,j\), and set
+\[
+ w_{ij}:=\frac{\norm{K_{ij}}_{\mathrm{op}}}{\sqrt{P_iP_j}},
+ \qquad x_{ij}:=w_{ij}^2,
+ \qquad w_{ii}:=1.
+\]
+By \(\Prop(K)\) and Cauchy--Schwarz, \(0\le w_{ij}\le 1\). In
+\(M_{K\wr Q}(A)\), the \(\abs{K}^b\times\abs{K}^b\) block indexed by
+\(h,k\in Q\) is \(\bigotimes_{i=1}^b K_{h(i),k(i)}\), with operator norm
+\(\prod_{i=1}^b\norm{K_{h(i),k(i)}}_{\mathrm{op}}\). Setting
+\(f(g):=\prod_{i:\,g(i)\ne i} w_{i,g(i)}\) and taking the largest block
+component of an eigenvector yields the \emph{Block-Diagonal Transfer
+Criterion} \textup{(BD)}:
+\begin{equation}\label{eq:BD}
+ \text{\textup{(BD)}}\qquad
+ R\;\ge\; 1+\sum_{1\ne g\in Q} f(g)
+ \quad\text{for all } A\succeq 0
+ \implies \Prop(K\wr Q)\text{ (and hence }\Prop(H)\text{).}
+\end{equation}
+For singleton cells (\(a=1\)), \(w_{ij}=\abs{A_{ij}}\) on a correlation
+matrix, so \textup{(BD)} is absolute monomial dominance for \(Q\).
+
+\paragraph{Opposite one-particle scaling and the raw transfer test.}
+For any positive operator \(T\succ 0\) on \(\mathcal{H}\), scaling cell
+\(i\) by \(T^{1/2}\) and cell \(j\) by \(T^{-1/2}\) preserves \(K_{ij}\).
+Applying \(\Prop(K)\) to the two scaled diagonal blocks gives
+\begin{equation}\label{eq:opp-scale}
+ x_{ij}\;\le\;\ip{\psi_i}{T^{\otimes a}\psi_i}\,
+             \ip{\psi_j}{(T^{-1})^{\otimes a}\psi_j}.
+\end{equation}
+For \(h\ge 0\) positive on the positive spectrum of \(\rho_j\), taking
+\(T=(h(\rho_j)+\varepsilon I)^{1/a}\), applying scalar AM--GM across
+the \(a\) slots of \((T^{-1})^{\otimes a}\), and letting
+\(\varepsilon\downarrow 0\) yields
+\begin{equation}\label{eq:h-scale}
+ \ip{\psi_i}{(h(\rho_j)^{1/a})^{\otimes a}\psi_i}
+ \;\ge\;\frac{x_{ij}}{\sum_{\lambda>0}\lambda/h(\lambda)}.
+\end{equation}
+Choosing \(h(\lambda)=\lambda\) gives \(\sum_{\lambda>0}1=\rank\rho_j\le a\)
+and, by slotwise AM--GM, \(\tr(\rho_i\rho_j)\ge x_{ij}/a\). Retaining
+\(k=0,1\) in~\eqref{eq:fock-cut} proves the two-cell lower bound
+\begin{equation}\label{eq:two-cell}
+ R_{ij}\;\ge\; 1+a\,x_{ij}.
+\end{equation}
+For \(1\ne g\in Q\), put
+\(m_2(g):=\sum_{\ell\in\mathrm{cycles}(g)}\lfloor\ell/2\rfloor\).
+Rotating a maximum adjacent matching on each cycle of \(g\) selects
+\(m_2(g)\) disjoint edges \(M\) with \(\prod_{e\in M}x_e\ge f(g)\).
+Supermultiplicativity of~\eqref{eq:two-cell} gives
+\(R\ge\prod_{e\in M}(1+ax_e)\ge 1+\bigl((a+1)^{m_2(g)}-1\bigr)f(g)\).
+Defining the raw transfer sum
+\begin{equation}\label{eq:raw-T}
+ T_{a+1}(Q):=\sum_{1\ne g\in Q}\frac{1}{(a+1)^{m_2(g)}-1},
+\end{equation}
+it follows that \(T_{a+1}(Q)\le 1\) implies \textup{(BD)}.
+
+\paragraph{Affine motion bound and exact reduction below \(512\).}
+Every nonidentity \(g\in Q\le\AGL(d,p)\) fixes at most \(b/p\) points,
+hence moves at least \(b-b/p\) points, giving
+\(m_2(g)\ge\lceil(b-b/p)/3\rceil\). For \(p=2\), any nonidentity map
+fixing a hyperplane is conjugate to a linear transvection \(I+N\)
+(\(\rank N=1, N^2=0\)) consisting of \(b/4\) disjoint transpositions,
+while any other nonidentity map moves at least \(3b/4\) points, so
+\(m_2(g)\ge\lceil b/4\rceil\). Putting
+\(m_{\min}(p,b):=\lceil b/4\rceil\) if \(p=2\) and
+\(\lceil(b-b/p)/3\rceil\) if \(p\ge 3\), the condition
+\(\abs{Q}\le (a+1)^{m_{\min}(p,b)}\) forces \(T_{a+1}(Q)\le 1\).
+For every \(b=p^d\ge 512\),
+\(\log_2\abs{Q}\le d(d+1)\log_2 p\le (1+\log_2 b)\log_2 b < 2b/9
+\le m_{\min}(p,b)\) (at \(b=512\), \(90<113\le 128\), and
+\((1+\log_2 b)\log_2 b/b\) decreases for \(b\ge 512\)).
+Below \(512\):
+\begin{itemize}
+\item For prime \(b=p\): \(2^{\lfloor(p-1)/3\rfloor}\ge p(p-1)\) for all
+\(p\ge 31\) (\(a=1\)), and \(3^{\lfloor(p-1)/3\rfloor}\ge p(p-1)\) for
+all \(p\ge 23\) (\(a\ge 2\)).
+\item For composite prime powers \(b=p^d<512\): comparing
+\(b\prod_{j=0}^{d-1}(b-p^j)\) with \(2^{m_{\min}(p,b)}\) leaves only the
+twelve degrees \(b\in\{4,8,9,16,25,27,32,49,64,81,128,256\}\). At each
+such \(b\), taking \(a=\lceil 512/b\rceil\) already yields
+\((1+a)^{m_{\min}(p,b)}>b\prod_{j=0}^{d-1}(b-p^j)\) (verified in
+\texttt{verifiers/verify\_90\_row\_ledger.py}).
+\end{itemize}
+Hence every solvable pair with \(b\ge 512\) or \(ab\ge 512\) passes
+\(T_{a+1}(Q)\le 1\), leaving an explicit finite census of exactly \(90\)
+raw-failing pairs \((a,Q)\) below degree \(512\).
+
+\section{Box-Free Proof of \(\Prop(S_2\wr S_4)\) via Sequential Fock Metric Lifts}\label{sec:s2wrs4}
+
+\paragraph{Design motivation.}
+Why does \(S_2\wr S_4\) evade both the frame-operator induction of
+Theorem~\ref{thm:frame} (where \(1+2\cdot 3=7<8\) misses by one) and
+single-metric Gram bounds? When pair \(i\) is contracted via a Fock
+metric lift \(L_1^{1/2}\), balancing a second pair \(j\) in the new
+metric \(L_1^{1/2}\) destroys its initial balance, so no single initial
+Hilbert--Schmidt Gram matrix \(C\) serves all twelve ordered
+eliminations \((i,j)\) simultaneously. The key idea is that the twelve
+eliminations need not share the same Gram \(C\): choosing a triangular
+pair-balancing schedule for each ordered \((i,j)\), propagating the two
+metric lifts in Loewner order via variational Schur compression, and
+passing entrywise from the resulting Gram \(S\) down to the
+scaling-invariant matrix \(T_i\) \emph{only at the final step} puts all
+twelve minorants back onto the same original matrix \(W\) with strictly
+positive excess coefficients \((2/99,\,1/12,\,1/2178)\).
+
+\subsection{Pairs as Hilbert--Schmidt Vectors and the Fock Metric Lift}
+
+Denote the two nonzero vectors in a pair by \(p,q\in\mathcal{H}\).
+Replacing \((p,q)\) by \((cp,\,c^{-1}q)\) with \(c>0\) preserves the
+product \(pq\), the pair permanent
+\(P=\norm{p}^2\norm{q}^2+\abs{p^*q}^2\), and every cross absolute block
+permanent \(W_{ij}\). Call the pair \emph{balanced} if
+\(\norm{p}=\norm{q}\); this is always achieved by \(c^2=\norm{q}/\norm{p}\),
+whether or not \(p,q\) are linearly independent. Set
+\[
+ E:=pp^*+qq^*, \qquad h:=\frac{E}{\sqrt 2}.
+\]
+For any pair scalings, the Hilbert--Schmidt Gram matrix
+\(C_{ij}:=\ip{h_i}{h_j}_{\mathrm{HS}}=\frac{1}{2}\tr(E_iE_j)\) has real
+nonnegative entries and satisfies
+\begin{equation}\label{eq:s2-CgeW}
+ C_{ij} = \tfrac{1}{2}\tr(E_iE_j) \;\ge\; W_{ij},
+\end{equation}
+by applying \(a^2+b^2\ge 2ab\) twice to the four squared cross inner
+products in \(\tr(E_iE_j)\). When pair \(i\) is balanced,
+\(C_{ii}=\frac{1}{2}\tr(E_i^2)=P_i\). Initially balancing all four pairs
+gives \(0\le w_{ij}\le 1\) by Hilbert--Schmidt Cauchy--Schwarz.
+
+\begin{lemma}[Fock metric lift]\label{lem:fock-lift}
+Let \((p,q)\) be a balanced pair with pair permanent \(P>0\), and let
+\(\nu\in\{4,6\}\). There exists a positive one-particle operator
+\(L\succeq I\) on \(\mathcal{H}\) such that, for every homogeneous form
+\(F\in\Sym^\nu(\mathcal{H})\),
+\begin{equation}\label{eq:s2-lift}
+ \norm{pqF}^2 \;\ge\; P\,\norm{\Gamma(L^{1/2})F}^2,
+\end{equation}
+where \(\Gamma(L^{1/2})\) applies \(L^{1/2}\) to each tensor slot, and
+simultaneously the operator \(K(H):=LHL\) on Hilbert--Schmidt space
+satisfies
+\begin{equation}\label{eq:s2-hs}
+ K \;\succeq\; I + t_\nu\,\frac{\ket{h}\bra{h}}{P},
+ \qquad t_6:=\frac{10}{11},\quad t_4:=\frac{6}{5}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Normal ordering \(a(q)a(p)a^*(p)a^*(q)\) with \([a(x),a^*(y)]=\ip{x}{y}\)
+gives
+\[
+ \norm{pqF}^2 = P\,\norm{F}^2 + \ip{F}{d\Gamma(D)F} + \norm{a(p)a(q)F}^2,
+\]
+where \(D=\norm{q}^2 pp^* + \norm{p}^2 qq^* + (p^*q)pq^* + (q^*p)qp^*\)
+and \(d\Gamma(D)\) sums \(D\) across the \(\nu\) slots. Balance
+(\(\norm{p}=\norm{q}\)) gives \(D=E^2\). Let \(e_1,e_2\ge 0\) be the
+eigenvalues of \(E\) on its at-most-two-dimensional support (padding
+with \(e_2=0\) if \(\rank E=1\)), and put \(\mu_s:=e_s^2/(2P)\), so
+\(\mu_1+\mu_2=1\). Define \(L\) in an eigenbasis of \(E\) to have
+eigenvalues \(\ell_s:=(1+2\nu\mu_s)^{1/\nu}\) on those directions and
+\(1\) on \(\ker E\). At occupation numbers \((n_1,n_2)\) with
+\(n_1+n_2\le \nu\), weighted AM--GM with weights \(n_s/\nu\) on
+\(1+2\nu\mu_s\) and \(1-(n_1+n_2)/\nu\) on \(1\) gives
+\(1+2\sum_s n_s\mu_s \ge \prod_s (1+2\nu\mu_s)^{n_s/\nu}
+= \prod_s\ell_s^{n_s}\), proving~\eqref{eq:s2-lift}.
+
+For~\eqref{eq:s2-hs}, \(K-I\succeq 0\) is diagonal in the matrix-unit
+basis with eigenvalue \(\ell_s\ell_t-1\) on the \((s,t)\) unit, while
+\(h/\sqrt{P}\) is supported strictly on the diagonal units with
+\(\mu_s>0\) and coordinates \(\sqrt{\mu_s}\). By Cauchy--Schwarz on that
+support, \eqref{eq:s2-hs} holds whenever
+\(t_\nu\sum_{\mu_s>0}\mu_s/(\ell_s^2-1)\le 1\). Rationalizing gives
+\[
+ \frac{x}{(1+2\nu x)^{2/\nu}-1}
+ = \begin{cases}
+    \bigl(\sqrt{1+8x}+1\bigr)/8, & \nu=4,\\
+    \bigl((1+12x)^{2/3}+(1+12x)^{1/3}+1\bigr)/12, & \nu=6.
+   \end{cases}
+\]
+Both functions are concave on \([0,1]\) with continuous positive limits
+at \(x=0\). Padding any zero coordinate only increases the sum, so
+Jensen's inequality bounds the sum above by twice the value at \(1/2\),
+namely \(1/((1+\nu)^{2/\nu}-1)\). Since \((1+t_4)^2=121/25<5\) and
+\((1+t_6)^3=9261/1331<7\), this proves~\eqref{eq:s2-hs}, including when
+\(\rank E=1\).
+\end{proof}
+
+Removing balanced pair \(i\) and applying \(L^{1/2}\) to all remaining
+one-particle vectors maps each remaining \(h_j\) to \(L^{1/2}h_jL^{1/2}\).
+Pulling back~\eqref{eq:s2-hs} gives the Loewner inequality
+\begin{equation}\label{eq:s2-loewner}
+ C_{\mathrm{new}} \;\succeq\; C_{-i,-i} + t_\nu\,\frac{C_{-i,i}C_{i,-i}}{P_i}.
+\end{equation}
+
+\subsection{Terminal Two-Pair Estimate and Variational Schur Compression}
+
+\begin{lemma}[Terminal two-pair lower bound]\label{lem:terminal}
+Suppose two pairs \(k,l\) are balanced in the current metric, with
+\(2\times 2\) Hilbert--Schmidt Gram matrix \(B\) and four-vector
+permanent \(P_{\mathrm{end}}\). Then for every Hermitian matrix \(Z\)
+satisfying \(0\preceq Z\preceq B\),
+\begin{equation}\label{eq:s2-terminal}
+ P_{\mathrm{end}} \;\ge\; \per(Z)+\tfrac{2}{3}\abs{Z_{kl}}^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Normal ordering pair \(k\) against \(p_lq_l\) gives
+\(P_{\mathrm{end}}\ge B_{kk}B_{ll}+\tr(E_k^2 E_l^2)\), since for a
+balanced pair \(l\), \(\norm{a(x)(p_lq_l)}^2=x^*E_l^2x\). Because
+\(\rank(E_kE_l)\le 2\), Cauchy--Schwarz on its singular values yields
+\(4\abs{B_{kl}}^2=\abs{\tr(E_kE_l)}^2\le 2\norm{E_kE_l}_{\mathrm{HS}}^2
+=2\tr(E_k^2E_l^2)\), so
+\(P_{\mathrm{end}}\ge B_{kk}B_{ll}+2\abs{B_{kl}}^2\).
+
+Put \(D:=B-Z\succeq 0\) and \(\rho:=\sqrt{Z_{kk}Z_{ll}}\).
+Cauchy--Schwarz gives
+\(\sqrt{B_{kk}B_{ll}}\ge \sqrt{Z_{kk}Z_{ll}}+\sqrt{D_{kk}D_{ll}}
+\ge \rho+\abs{B_{kl}-Z_{kl}}\).
+If \(\rho=0\) then \(Z_{kl}=0\) and \eqref{eq:s2-terminal} is immediate.
+For \(\rho>0\), set \(x:=\abs{Z_{kl}}/\rho\in[0,1]\) and
+\(y:=\abs{B_{kl}}/\rho\ge 0\). By the reverse triangle inequality it
+suffices that \((1+\abs{x-y})^2+2y^2\ge 1+\frac{5}{3}x^2\). For
+\(y\ge x\) the left side is at least \(1+2x^2\). On \(0\le y\le x\),
+\((1+x-y)^2+2y^2\) has unconstrained minimizer \(y=(1+x)/3\), so its
+minimum on \([0,x]\) is \(1+2x^2\) for \(x\le 1/2\) and
+\(\frac{2}{3}(1+x)^2\) for \(1/2\le x\le 1\); in the latter range
+\(\frac{2}{3}(1+x)^2-(1+\frac{5}{3}x^2)=(1-x)(3x-1)/3\ge 0\).
+\end{proof}
+
+\begin{lemma}[Variational Schur compression]\label{lem:schur-comp}
+Suppose \(B'\succeq S\succeq 0\), with \(s:=S_{jj}>0\) and
+\(B'_{jj}=rs\) (\(r\ge 1\)). For every \(t'>0\), setting
+\(\alpha:=t'/(1+t')\) and \(u:=\alpha/(r-\alpha)\),
+\begin{equation}\label{eq:s2-comp}
+ B'_{-j,-j}+t'\,\frac{B'_{-j,j}B'_{j,-j}}{B'_{jj}}
+ \;\succeq\;
+ S_{-j,-j}+u\,\frac{S_{-j,j}S_{j,-j}}{s}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Realize \(S\) and \(B'-S\) in orthogonal summands so that \(B'\) is the
+Gram matrix of vectors \(v_a\) whose orthogonal projections \(\Pi v_a\)
+realize \(S\). The left side of~\eqref{eq:s2-comp} is the Gram matrix of
+\(\{v_a\}_{a\ne j}\) in the strictly positive metric
+\(H:=I+t'\ket{v_j}\bra{v_j}/B'_{jj}\). For any \(x\in\ran\Pi\), the
+minimum of \(\ip{v}{Hv}\) over \(\Pi v=x\) equals the quadratic form of
+\((\Pi H^{-1}\Pi|_{\ran\Pi})^{-1}\) at \(x\) (attained at
+\(v=H^{-1}\Pi(\Pi H^{-1}\Pi|_{\ran\Pi})^{-1}x\)). Since
+\(H^{-1}=I-\alpha\ket{v_j}\bra{v_j}/B'_{jj}\), compressing to
+\(\ran\Pi\) yields
+\(I_{\ran\Pi}-\frac{\alpha}{rs}\ket{\Pi v_j}\bra{\Pi v_j}\). Because
+\(\norm{\Pi v_j}^2=s\), inverting on \(\ran\Pi\) gives
+\(I_{\ran\Pi}+u\ket{\Pi v_j}\bra{\Pi v_j}/s\), whose pullback along
+\(\{\Pi v_a\}_{a\ne j}\) is the right side of~\eqref{eq:s2-comp}.
+\end{proof}
+
+\subsection{Ordered Four-Pair Minorants and Proof of Theorem~\ref{thm:s2wrs4}}
+
+For each \(i\in\{0,1,2,3\}\), define the \(3\times 3\) entrywise
+nonnegative matrix
+\[
+ T_i := W_{-i,-i} + \frac{10}{11}\,\frac{W_{-i,i}W_{i,-i}}{P_i}.
+\]
+
+\begin{prop}[Twelve ordered minorants]\label{prop:12-minorants}
+For every ordered pair of distinct indices \(i,j\in\{0,1,2,3\}\) with
+complementary indices \(\{k,l\}=\{0,1,2,3\}\setminus\{i,j\}\),
+\begin{equation}\label{eq:s2-minorant}
+ \per(A) \;\ge\; P_i\Bigl[\per(T_i)+\tfrac{2}{3}(T_i)_{jj}(T_i)_{kl}^2\Bigr].
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Fix the elimination order \(i\), then \(j\), then terminal \(\{k,l\}\).
+Choose initial scalar pair rescalings sequentially in triangular order:
+balance pair \(i\) in the initial metric and compute \(L_1\) from
+Lemma~\ref{lem:fock-lift} (\(\nu=6\)); next balance pair \(j\) in the
+metric \(L_1^{1/2}\) and compute \(L_2\) (\(\nu=4\)); finally balance
+pairs \(k,l\) in the composite metric \(L_2^{1/2}L_1^{1/2}\). Because
+scalar rescalings commute with linear maps and each \(L_m\) depends only
+on the pair currently being removed, these choices determine a single
+valid initial scaling leaving \(A\)'s pair products, \(P_a\), and
+\(W_{ab}\) unchanged.
+
+Let \(C\) be the initial Hilbert--Schmidt Gram matrix for this scaling,
+and set \(S:=C_{-i,-i}+t_6 C_{-i,i}C_{i,-i}/P_i\). Then \(S\succeq 0\)
+is real entrywise nonnegative and dominates \(T_i\) entrywise
+by~\eqref{eq:s2-CgeW}. After the first lift \(L_1^{1/2}\), the actual
+three-pair Gram \(B'\) satisfies \(B'\succeq S\) by~\eqref{eq:s2-loewner};
+hence \(s:=S_{jj}\ge C_{jj}\ge P_j>0\) and \(B'_{jj}=rs\) with
+\(r\ge 1\). Since pair \(j\) is balanced in \(L_1^{1/2}\), \(B'_{jj}\)
+equals its current pair permanent. Applying Lemma~\ref{lem:fock-lift}
+(\(\nu=4\)) to pair \(j\) and Lemma~\ref{lem:schur-comp} with
+\(t'=t_4=6/5\) (\(\alpha=6/11\)) shows that the terminal balanced Gram
+\(B\) dominates
+\[
+ Z := S_{-j,-j} + u\,\frac{S_{-j,j}S_{j,-j}}{s},
+ \qquad u=\frac{\alpha}{r-\alpha},
+\]
+in Loewner order, with \(Z_{kl}\ge S_{kl}\ge 0\). Two applications
+of~\eqref{eq:s2-lift} followed by Lemma~\ref{lem:terminal} give
+\(\per(A)/P_i \ge rs[\per(Z)+\frac{2}{3}S_{kl}^2]\).
+
+Write \(p:=\per(S_{-j,-j})=S_{kk}S_{ll}+S_{kl}^2>0\) and
+\(Q:=\per(S)-sp\). Expanding \(\per(Z)\) in \(u\) gives
+\(\per(Z)\ge p+uQ/s\) (the quadratic term is nonnegative). Realizing
+\(S\) by Gram vectors \(z_j,z_k,z_l\), the one-creator identity gives
+\(Q=\norm{a(z_j)(z_kz_l)}^2\le 2\norm{z_j}^2\norm{z_kz_l}^2=2sp\), so
+\(b:=Q/(sp)\in[0,2]\). We claim \(r(1+ub)\ge 1+b\) on \([0,2]\). By
+affinity in \(b\), it suffices to check the endpoints: at \(b=0\) this
+is \(r\ge 1\); at \(b=2\), AM--GM on \(r-\alpha>0\) and
+\(2\alpha^2/(r-\alpha)\) yields
+\[
+ r+\frac{2r\alpha}{r-\alpha}
+ = (r-\alpha)+3\alpha+\frac{2\alpha^2}{r-\alpha}
+ \;\ge\; (3+2\sqrt 2)\alpha > 3,
+\]
+since \(\alpha=6/11\) reduces \(2\alpha\sqrt 2>3-3\alpha\) to
+\(4\sqrt 2>5\), i.e., \(32>25\). Thus \(rs\per(Z)\ge\per(S)\), and since
+\(rs\ge s=S_{jj}\),
+\[
+ \frac{\per(A)}{P_i} \;\ge\; \per(S)+\tfrac{2}{3}S_{jj}S_{kl}^2.
+\]
+The right-hand side is a polynomial with nonnegative coefficients in the
+entries of \(S\); replacing \(S\) entrywise by \(T_i\)
+proves~\eqref{eq:s2-minorant}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:s2wrs4}]
+Dividing~\eqref{eq:s2-minorant} by \(\prod_{a=0}^3 P_a\) replaces \(W\)
+by \(w\) (diagonal \(1\)) and \(T_i\) by
+\(T_i^0:=w_{-i,-i}+t\,w_{-i,i}w_{i,-i}\) with \(t=10/11\) and
+\(d:=1-t=1/11\). Averaging over the three choices of \(j\ne i\) and
+using \((T_i^0)_{jj}\ge 1\) gives
+\[
+ \frac{\per(A)}{\prod_a P_a}
+ \;\ge\; \per(T_i^0) + a\sum_{\substack{k<l\\k,l\ne i}}(w_{kl}+tw_{ki}w_{il})^2,
+ \qquad a:=\frac{2}{9}.
+\]
+Expanding \(\per(T_i^0)\) in \(t\), the linear term inserts index \(i\)
+onto an edge or fixed point of a permutation on
+\(\{0,1,2,3\}\setminus\{i\}\), counting each permutation of \(S_4\)
+moving \(i\) bijectively; hence \(\per(T_i^0)\ge \per(w_{-i,-i})+tQ_i\),
+where \(Q_i:=\per(w)-\per(w_{-i,-i})\). Let \(D\) sum \(w_{ab}^2w_{cd}^2\)
+over the three perfect matchings of \(K_4\), and let \(C_4\) sum twice
+the edge product over the three undirected \(4\)-cycles of \(K_4\), so
+\(\per(w)=1+X+T+D+C_4\). Summing \(Q_i\) over \(i=0,1,2,3\) counts each
+permutation once per moved point, giving \(\sum_i Q_i = 2X+3T+4D+4C_4\).
+Summing \((w_{kl}+tw_{ki}w_{il})^2\) over all \(i\) and \(k<l\)
+(\(k,l\ne i\)) gives \(2X+3tT+t^2 V\). Therefore
+\[
+ 4\Bigl(\frac{\per(A)}{\prod_a P_a}-\per(w)\Bigr)
+ \;\ge\; (2a-2d)X + 3(at-d)T + at^2 V - 4d(D+C_4).
+\]
+Since \(w_{ab}\le 1\), each matching term satisfies
+\(w_{ab}^2w_{cd}^2\le (w_{ab}^2+w_{cd}^2)/2\), so \(D\le X/2\). On each
+\(4\)-cycle \((a,b,c,d)\), AM--GM gives
+\(2w_{ab}w_{bc}w_{cd}w_{da}\le \frac{1}{2}\bigl((w_{ab}w_{bc})^2
++(w_{bc}w_{cd})^2+(w_{cd}w_{da})^2+(w_{da}w_{ab})^2\bigr)\). Each of the
+\(12\) two-edge wedges of \(K_4\) extends to a unique undirected
+\(4\)-cycle, so \(C_4\le V/2\). Substituting \(D\le X/2\) and
+\(C_4\le V/2\) leaves
+\[
+ 2a-4d=\frac{8}{99}, \qquad
+ 3(at-d)=\frac{1}{3}, \qquad
+ at^2-2d=\frac{2}{1089}.
+\]
+Dividing by \(4\) proves~\eqref{eq:s2wrs4-main}. The excess is
+nonnegative and strictly positive whenever \(X>0\); equality holds at
+\(I_8\) (\(1=1\)) and at four disjoint \(J_2\) blocks (\(16=16\)).
+
+Finally, fix any row of the full \(S_2\wr S_4\) orbit Gram
+\(M_{S_2\wr S_4}(A)\) and any top permutation \(\pi\in S_4\). Summing
+the moduli of the cross inner products over the two internal orders of
+each pair gives \(W_{i,\pi(i)}\) at pair \(i\), so the full absolute row
+sum of \(M_{S_2\wr S_4}(A)\) equals \(\per(W)\le\per(A)\). (Equivalently,
+the common cell Hadamard basis diagonalizes every \(2\times 2\) ordered
+cross Gram to \(B_{ij}^+=\per C_{ij}\) and \(B_{ij}^-=\det C_{ij}\) with
+\(\abs{B_{ij}^\pm}\le W_{ij}\), closing all five sign-weight sectors
+\(M^{(m)}\) simultaneously.) Including the zero-row case, this proves
+absolute monomial dominance and \(\Prop(S_2\wr S_4)\).
+\end{proof}
+
+\section{Frame-Operator Induction for Wreath Products}\label{sec:frame}
+
+\paragraph{Design motivation.}
+Rather than subdividing high-dimensional overlap polytopes for
+\(S_2\wr S_3\), \(S_3\wr S_4\), and \(S_4\wr S_4\), we split the
+unnormalized frame operator \(X_H:=\sum_{g\in H}\ket{v_g}\bra{v_g}\)
+(whose operator norm equals \(\norm{M_H(A)}_{\mathrm{op}}\)) by the
+tensor position receiving one chosen physical root cell, and rescale the
+complementary \(b-1\) cells by \(T^{1/2}\) with
+\(T=(I+c\rho_q)^{1/n}\). Pairing this one-particle metric against
+Hölder's inequality on the root cell reduces the entire wreath operator
+norm to a multiaffine corner maximum on \([0,1]^b\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:frame}]
+After discarding zero vectors (where \(X_{L\wr S_b}=0\) and
+\(\per(A)=0\)), assume all input vectors are nonzero; replacing \(A\) by
+\(A+\varepsilon I\) and letting \(\varepsilon\downarrow 0\) (all
+permanent ratios with nonzero vectors are continuous), assume first that
+the \(ab\) input vectors are linearly independent.
+
+Choose one physical cell as root with symmetric product \(q\) (degree
+\(a\), permanent \(P_q>0\), one-slot density \(\rho_q\)), and let \(p\)
+be the product of the remaining \(m:=b-1\) cells (degree \(n:=am\),
+permanent \(P_p>0\), one-slot density \(\rho_p\)). Write
+\(r:=P_{qp}/(P_qP_p)\). Retaining \(k=0,1\) in~\eqref{eq:fock-cut} gives
+\begin{equation}\label{eq:frame-cut}
+ r \;\ge\; 1+an\,\tr(\rho_q\rho_p).
+\end{equation}
+For \(T\succ 0\), write \(P_p(T):=P_p\ip{\psi_p}{T^{\otimes n}\psi_p}\)
+for the permanent after scaling every vector by \(T^{1/2}\).
+
+Fix \(c>0\) and set \(T:=(I+c\rho_q)^{1/n}\). In an eigenbasis of
+\(\rho_q\), AM--GM over the \(n\) slots gives
+\(T^{\otimes n}\preceq I+\frac{c}{n}\sum_{s=1}^n(\rho_q)_{(s)}\).
+Taking the expectation in \(\psi_p\) and applying~\eqref{eq:frame-cut}
+yields
+\begin{equation}\label{eq:frame-PpT}
+ P_p(T) \;\le\; P_p\Bigl(1+\frac{c}{an}(r-1)\Bigr).
+\end{equation}
+On the space \(\mathcal{H}^{\otimes a}\) of one ordered cell, put
+\(A_0:=X_{L,q}/P_q\), \(B:=(T^{-1})^{\otimes a}\), and
+\(v:=(1+c/a)^{-1/m}\). We claim that
+\begin{equation}\label{eq:frame-AB}
+ 0\preceq A_0\preceq I, \qquad B\preceq I-(1-v)A_0.
+\end{equation}
+The first bound is \(\Prop(L)\). For the second, define
+\(S:=(I-T^{-a})^{1/a}\succeq 0\). In a product eigenbasis of \(T^{-a}\)
+with eigenvalues \(z_1,\dots,z_a\in(0,1]\), Hölder's inequality gives
+\((\prod_i z_i)^{1/a}+(\prod_i(1-z_i))^{1/a}\le 1\), so
+\(S^{\otimes a}\preceq I-B\). Because the \(a\) root vectors are linearly
+independent, \(\rho_q\) has full support on their \(a\)-dimensional span
+\(V_q\) (contracting \(q\) along a nonzero \(x\in V_q\) yields a nonzero
+linear combination of linearly independent \((a-1)\)-fold products), so
+\(S\) is invertible on \(V_q\). Applying \(\Prop(L)\) to the root cell
+scaled by \(S^{-1/2}\) and conjugating back gives
+\(A_0\preceq \frac{P_q(S^{-1})}{P_q} S^{\otimes a}\) on \(V_q^{\otimes a}\).
+By slotwise AM--GM, \(P_q(S^{-1})/P_q\le \tr(\rho_q S^{-a})\). Each
+eigenvalue \(\lambda>0\) of \(\rho_q\) contributes
+\[
+ \frac{\lambda}{1-(1+c\lambda)^{-1/m}}
+ = \lambda + \frac{1}{c}\sum_{j=0}^{m-1}(1+c\lambda)^{j/m},
+\]
+which is concave in \(\lambda\). Summing over the \(a\) eigenvalues of
+\(\rho_q\) on \(V_q\) (mean \(1/a\)) bounds \(\tr(\rho_q S^{-a})\) above
+by \(1/(1-v)\). On the orthogonal complement of \(V_q^{\otimes a}\),
+\(A_0=0\) and \(B\preceq I\), establishing~\eqref{eq:frame-AB}.
+
+Decompose \(X:=X_{L\wr S_b}\) by the slot \(j\in\{1,\dots,b\}\)
+containing the physical root cell: within slot \(j\) permutations run
+over \(L\), and across the other \(b-1\) slots they run independently
+over \(L\wr S_{b-1}\). Scaling the complementary \(b-1\) slots by
+\(T^{1/2}\), applying \(\Prop(L\wr S_{b-1})\), and conjugating back
+bounds the complementary frame by \(P_p(T)\prod_{i\ne j} B_{(i)}\).
+Therefore
+\[
+ X \;\preceq\; P_q P_p(T)\sum_{j=1}^b (A_0)_{(j)}\prod_{i\ne j} B_{(i)}.
+\]
+Since the factors in each summand act on distinct slots, replacing each
+\(B_{(i)}\) by \(I-(1-v)(A_0)_{(i)}\) via~\eqref{eq:frame-AB} gives an
+operator diagonal in a product eigenbasis of \(A_0\), with eigenvalues
+\(\sum_{j=1}^b z_j\prod_{i\ne j}(1-(1-v)z_i)\) on \([0,1]^b\). This
+multiaffine polynomial attains its maximum on \(\{0,1\}^b\), where a
+vertex with \(k\ge 1\) ones has value \(k v^{k-1}\). Combining
+with~\eqref{eq:frame-PpT} gives, for every \(c>0\),
+\[
+ \frac{\norm{X}_{\mathrm{op}}}{P_qP_p}
+ \;\le\; \Bigl(1+\frac{c}{an}(r-1)\Bigr)
+         \max_{1\le k\le b} k(1+c/a)^{-(k-1)/m}.
+\]
+Setting \(c=an=a^2m\) turns the first factor into \(r=P_{qp}/(P_qP_p)\)
+and yields \(v=(1+am)^{-1/m}\). Under~\eqref{eq:frame-thresh},
+\(1+am\ge 2^m\), so \(v\le 1/2\) and \(k v^{k-1}\le k/2^{k-1}\le 1\) for
+all \(k\ge 1\), proving \(\norm{X}_{\mathrm{op}}\le P_{qp}=\per(A)\).
+
+Finally, \(1+a\ge 2\) holds for all \(a\ge 1\) (\(b=2\)), \(1+2a\ge 4\)
+holds for all \(a\ge 2\) (\(b=3\)), and \(1+3a\ge 8\) holds for all
+\(a\ge 3\) (\(b=4\)).
+\end{proof}
+
+\paragraph{Self-contained proof of the size-three base \(\Prop(S_3)\).}
+On a \(3\times 3\) PSD correlation matrix \(A\), let \(x_1,x_2,x_3\) be
+the squared edge moduli, \(s:=x_1+x_2+x_3\), \(Q:=x_1x_2+x_2x_3+x_3x_1\),
+and \(z:=A_{12}A_{23}A_{31}\) with \(t:=\mathrm{Re}\,z\). Then
+\(\per(A)=1+s+2t\), the sign block is \(1-s+2t=\det(A)\le\per(A)\), and
+diagonalizing the \(3\)-cycle shows the standard \(2\times 2\) block has
+largest eigenvalue \(1-t+\sqrt{s^2-3Q+3(\mathrm{Im}\,z)^2}\). Since
+\(\abs{z}\le(s/3)^{3/2}\le s/3\), we have \(s+3t\ge 0\), and squaring
+the required comparison reduces it to \(Q+2st+4t^2-\abs{z}^2\ge 0\).
+This is immediate if \(t\ge 0\) or \(z=0\) (since \(Q\ge\abs{z}^2\)).
+For \(t<0\), put \(u:=t/\abs{z}\); the real correlation matrix with
+off-diagonal entries \(u\sqrt{x_i}\) opposite index \(i\) has
+determinant \(1-u^2(s-2t)\ge 1-s+2t=\det(A)\ge 0\), so testing on
+\((x_1^{-1/2},x_2^{-1/2},x_3^{-1/2})\) (taking limits if any \(x_i=0\))
+yields \(Q+2st\ge 0\). This suffices whenever \(4t^2\ge\abs{z}^2\);
+otherwise \(s<1\) (from \(1-s+2t\ge 0\) and \(\abs{t}<\abs{z}/2\le s/6\)),
+whence \(Q\ge\sqrt{3s}\,\abs{z}\ge (s+\abs{z})\abs{z}\) and
+\(Q+2st-\abs{z}^2\ge s\abs{z}+2st\ge 0\).
+
+\section{Real-Orbit \(P_3\)-Forest Certificates for \(\AGammaL(1,8)\) and \(\AGL(2,3)\)}\label{sec:affine89}
+
+\paragraph{Design motivation.}
+In degrees \(8\) and \(9\), raw pair-matching transfer fails severely
+(\(T_2=3121/105\) and \(295/7\)), while pointwise row-routing intervals
+still leave intermediate permanent windows open. Projecting the entire
+\(S_n\)-polynomial space onto the real orbits under \(H\)-conjugation
+and inversion compresses \(8!=40{,}320\) and \(9!=362{,}880\) monomials
+to \(158\) and \(599\) real coordinates, allowing a single global exact
+rational certificate built from nonnegative spectral/block minorants and
+\(P_3\)-path forest majorants to bound \(\sum_{1\ne g\in H}\abs{f_A(g)}\)
+by a fixed fraction of \(\per(A)-1\) across all correlation matrices at
+once.
+
+\subsection{Real Orbit Algebra, Nonnegative Minorants, and \(P_3\)-Forest Majorants}
+
+Fix \(n\in\{8,9\}\) and \(H=H_n\le S_n\). Partition \(S_n\) into
+\emph{real orbits} \(O_1,\dots,O_R\) under the group generated by
+\(H\)-conjugation (\(\pi\mapsto h\pi h^{-1}\)) and inversion
+(\(\pi\mapsto\pi^{-1}\)); here \(R=158\) for \(n=8\) and \(R=599\) for
+\(n=9\). Because \(A\) is Hermitian, \(f_A(\pi^{-1})=\overline{f_A(\pi)}\),
+so each orbit mean \(E_r(A):=\abs{O_r}^{-1}\sum_{\pi\in O_r}f_A(\pi)\)
+is real. Any \(H\)-invariant, inversion-invariant permutation polynomial
+\(Q(A)=\sum_{\pi\in S_n}c_\pi f_A(\pi)\) is represented by its total
+orbit weights \(q_r:=\sum_{\pi\in O_r}c_\pi\), so
+\(Q(A)=\sum_{r=1}^R q_r E_r(A)\).
+
+\paragraph{Nonnegative lower atoms (minorants).}
+On any subset \(B\subset\{1,\dots,n\}\) of size \(d\), we use seven
+families of nonnegative permutation polynomials on PSD correlation
+matrices \(A_B\):
+\begin{enumerate}
+\item Identity \(\mathsf{I}_d\): \(1\ge 0\); principal permanent
+\(\mathsf{P}_d\): \(\per(A_B)\ge 0\); principal determinant
+\(\mathsf{D}_d\): \(\det(A_B)\ge 0\); \(k\)-matching sum
+\(\mathsf{M}_{d,k}\) (\(0\le 2k\le d\)): average over \(k\)-edge
+matchings in \(B\) of \(\prod_{e\in M}\abs{A_e}^2\ge 0\).
+\item Lieb two-block deficit \(\mathsf{L}_{d,k}\) (\(1\le k<d\)):
+\(S_d\)-average of \(\per(A_B)-\per(A_{B_1})\per(A_{B_2})\ge 0\)
+(by~\eqref{eq:fock-cut}).
+\item Fischer two-block deficit \(\mathsf{F}_{d,k}\) (\(1\le k<d\)):
+\(S_d\)-average of \(\det(A_{B_1})\det(A_{B_2})-\det(A_B)\ge 0\)
+(Fischer's inequality~\cite{Fischer}).
+\item \emph{Trace-simplex Lagrange spectral atoms} \(\mathsf{S}_{d,r}\)
+(\(1\le r\le d\)): let \(\lambda_1,\dots,\lambda_d\ge 0\) be the
+eigenvalues of \(A_B\), lying on the trace simplex
+\(\Delta_d:=\{\lambda\ge 0:\sum_{i=1}^d\lambda_i=d\}\). For each
+\(j\in\{0,2,3,\dots,d\}\), the \(S_d\)-average of \(\det((A_B)_J)\) over
+\(j\)-subsets \(J\subset B\) equals
+\(e_j(\lambda_1,\dots,\lambda_d)/\binom{d}{j}\). On the equal-support
+vertices \(\lambda^{(k)}=((d/k)^k,0^{d-k})\) (\(1\le k\le d\)), this
+evaluates to
+\(M_{k,j}=\frac{\binom{k}{j}}{\binom{d}{j}}\bigl(\frac{d}{k}\bigr)^j\).
+The \(d\times d\) matrix \((M_{k,j})\) is nonsingular over \(\Q\)
+(verified exactly in \texttt{verifiers/verify\_affine8\_affine9.py}), so
+its inverse defines unique symmetric multiaffine polynomials
+\(\mathsf{S}_{d,1},\dots,\mathsf{S}_{d,d}\) on \(\Delta_d\) satisfying
+\(\mathsf{S}_{d,r}(\lambda^{(k)})=\delta_{rk}\).
+\end{enumerate}
+
+\begin{lemma}[Symmetric multiaffine minimization on \(\Delta_d\)]\label{lem:simplex}
+Every symmetric multiaffine polynomial \(F(\lambda_1,\dots,\lambda_d)\)
+attains its minimum on \(\Delta_d\) at one of the equal-support vertices
+\(\lambda^{(k)}=((d/k)^k,0^{d-k})\), \(1\le k\le d\). In particular,
+\(\mathsf{S}_{d,r}(A_B)\ge 0\) for every PSD correlation matrix \(A_B\).
+\end{lemma}
+
+\begin{proof}
+Among all minimizers of \(F\) on the compact simplex \(\Delta_d\),
+choose one with the fewest positive coordinates, say \(k\) positive
+coordinates. If two positive coordinates \(\lambda_1,\lambda_2\) were
+distinct, holding all other coordinates fixed and varying
+\(\lambda_1+\lambda_2=s\) fixes \(e_1(\lambda_1,\lambda_2)=s\), so \(F\)
+depends on \((\lambda_1,\lambda_2)\) as \(c_0+c_1\lambda_1\lambda_2\).
+If \(c_1<0\), moving to \((s,0)\) decreases \(F\); if \(c_1=0\), moving
+to \((s,0)\) preserves the minimum while strictly reducing \(k\); if
+\(c_1>0\), replacing both by \((s/2,s/2)\) strictly decreases \(F\)
+unless \(\lambda_1=\lambda_2\). Hence all \(k\) positive coordinates are
+equal.
+\end{proof}
+
+Multiplying nonnegative local atoms across disjoint blocks of a
+partition \(B_1\sqcup\cdots\sqcup B_m=\{1,\dots,n\}\) (or taking a full
+Lieb cut deficit \(\per(A)-\prod_j\per(A_{B_j})\ge 0\)) and averaging
+over \(H\)-conjugation and inversion yields a real-orbit polynomial
+\(L(A)\ge 0\).
+
+\paragraph{Forest upper bounds (majorants).}
+For each nonidentity conjugacy class representative
+\(g\in H\setminus\{1\}\), let \(d_e\in\{1,2\}\) be the directed
+multiplicity of an undirected edge \(e=\{i,j\}\) traversed by \(g\)
+(\(2\) for a transposition, \(1\) on a cycle of length \(\ge 3\)), and
+put \(x_e:=\abs{A_e}^2\in[0,1]\). Given any probability distribution
+\(\{p_F\}\) on nonempty simple forests \(F\) of traversed edges of \(g\)
+whose connected components are all \(K_2\) or two-edge paths \(P_3\) and
+whose marginals satisfy \(\sum_{F\ni e}p_F\le d_e/2\), weighted AM--GM
+gives \(\abs{f_A(g)}=\prod_e x_e^{d_e/2}\le \sum_F p_F\prod_{e\in F}x_e\).
+On an isolated edge \(K_2=\{i,j\}\), \(x_{ij}=f_A((i,j))\ge 0\). On a
+two-edge path \(P_3=\{a,v,b\}\) with center \(v\), let
+\(x=\abs{A_{av}}^2\), \(y=\abs{A_{vb}}^2\), and
+\(c=A_{av}A_{vb}A_{ba}\). Rephasing \(A_{av}=\sqrt{x}\ge 0\) and
+\(A_{vb}=\sqrt{y}\ge 0\), the Schur complement of \(A_{vv}=1\) in
+\(A_{\{a,v,b\}}\succeq 0\) gives
+\(\abs{A_{ba}-\sqrt{xy}}\le\sqrt{(1-x)(1-y)}\), whence
+\[
+ x+y+2\,\mathrm{Re}(c)-4xy
+ \;\ge\; x(1-y)+y(1-x)-2\sqrt{x(1-y)\,y(1-x)}
+ \;=\; \bigl(\sqrt{x(1-y)}-\sqrt{y(1-x)}\bigr)^2 \;\ge\; 0.
+\]
+Thus
+\begin{equation}\label{eq:p3-bound}
+ \frac{1}{4}\bigl(f_A((a,v))+f_A((v,b))+f_A((a,v,b))+f_A((b,v,a))\bigr)
+ \;=\; \frac{x+y+2\,\mathrm{Re}(c)}{4} \;\ge\; xy \;\ge\; 0.
+\end{equation}
+Multiplying across vertex-disjoint components of \(F\), averaging over
+\(H\)-conjugation, and summing over all nonidentity conjugacy classes of
+\(H\) yields a real-orbit polynomial \(U(A)\ge \sum_{1\ne g\in H}\abs{f_A(g)}\).
+
+\subsection{Residual Debit and Proof of Theorem~\ref{thm:affine89}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine89}]
+For a rational budget \(w\in(0,1)\), expand the exact residual in the
+real-orbit basis:
+\[
+ w\bigl(\per(A)-1\bigr) - U(A) - L(A) \;=\; \sum_{r=1}^R v_r E_r(A).
+\]
+For every nonidentity \(\pi\in S_n\) with nontrivial cycles
+\(C_1,\dots,C_m\), Lieb's block inequality and
+\(\per(A_{C_j})\ge 1+\abs{f_A(C_j)}\) yield
+\(\per(A)\ge\prod_{j=1}^m(1+\abs{f_A(C_j)})\ge 1+\abs{f_A(\pi)}\), so
+\(\abs{E_r(A)}\le \per(A)-1\) for every \(r\ne r_{\mathrm{id}}\).
+Moreover, if every cycle of \(\pi\) has length at most \(2\) (a
+matching), then \(f_A(\pi)\ge 0\), so \(0\le E_r(A)\le \per(A)-1\).
+Hence, whenever \(v_{r_{\mathrm{id}}}=0\), defining the exact rational
+debit
+\[
+ \delta := \sum_{\substack{r\ne r_{\mathrm{id}}\\\max(\mathrm{shape}(r))\le 2}} \max(0,-v_r)
+          + \sum_{\substack{r\ne r_{\mathrm{id}}\\\max(\mathrm{shape}(r))\ge 3}} \abs{v_r}
+\]
+gives \(-\sum_{r\ne r_{\mathrm{id}}}v_r E_r(A)\le \delta(\per(A)-1)\),
+and therefore \(\sum_{1\ne g\in H}\abs{f_A(g)}\le (w+\delta)(\per(A)-1)\).
+
+The exact rational certificate script \texttt{verifiers/verify\_affine8\_affine9.py}
+checks the group orders, cycle histograms, real-orbit partitions,
+spectral-atom inversions, forest marginals, \(v_{r_{\mathrm{id}}}=0\),
+and final slope bounds in exact \texttt{Fraction} arithmetic, yielding
+the certified parameters in Table~\ref{tab:affine89}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact real-orbit \(P_3\)-forest certificates for \(\AGammaL(1,8)\) and \(\AGL(2,3)\).}
+\label{tab:affine89}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Group & \(n\) & \(\abs{H}\) & Orbits & Lower terms & Forests & Debit \(\delta\le\) & Slope \(w+\delta\le\) \\
+\midrule
+\(\AGammaL(1,8)\) & 8 & 168 & 158 & 26 & 44 & \(578/10^8\) & \(19/25\) \\
+\(\AGL(2,3)\)     & 9 & 432 & 599 & 75 & 103 & \(4263/10^8\) & \(23/25\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Rank-Two Plane Projection and Exact Interval Certificates for \(G(16,10)\), \(S_2\wr\AGammaL(1,8)\), and \(S_2\wr\AGL(2,3)\)}\label{sec:grid}
+
+\paragraph{Design motivation.}
+The three largest actions escaping Section~\ref{sec:census}---the
+\(16\)-point product grid \(G(16,10)=(S_4\times S_4)\rtimes C_2\),
+\(S_2\wr\AGammaL(1,8)\) (degree \(16\)), and \(S_2\wr\AGL(2,3)\)
+(degree \(18\))---have ambient symmetric groups too large for real-orbit
+expansion. Instead, we bound the sorted correlations of every row via a
+\emph{rank-two plane projection} of \(k\) pair cells onto the complex
+plane spanned by a single pivot pair, coupled with rotated cycle tilings
+and weak majorization of log-row prefixes. This collapses each action to
+a one-variable interval cover in \(R\) certified purely in exact integer
+arithmetic, without invoking Lavi's order-four theorem.
+
+\subsection{Tuned Three-Cell Bound and Rank-Two Plane Projection}
+
+\begin{lemma}[Tuned three-cell bound]\label{lem:three-cell}
+Assume \(\Prop(K)\) at cell size \(a\ge 1\). For three cells with cell
+\(3\) distinguished, \(k>0\), and \(\theta:=2a/(k(k+2))\in(0,1]\), put
+\(W:=a(1-\theta)\), \(U:=\theta k\), and \(V:=\theta k^2\). Then
+\begin{equation}\label{eq:three-cell}
+ R_{123} \;\ge\; 1 + W x_{12} + U(x_{13}+x_{23}) + V x_{13}x_{23}.
+\end{equation}
+In the limit \(\theta\downarrow 0\), \((W,U,V)\to(a,0,2a)\).
+\end{lemma}
+
+\begin{proof}
+Set \(c:=2a^2/\theta\), \(T:=(I+c\rho_3)^{1/(2a)}\), and
+\(h:=\sqrt{1+c\rho_3}-I\). In~\eqref{eq:fock-cut} between \(q_1q_2\)
+and \(q_3\), retaining \(k=0,1\) bounds \(\norm{q_1q_2q_3}^2/P_3\) below
+by the expectation of \(I+a\sum_{s=1}^{2a}(\rho_3)_{(s)}\) in \(q_1q_2\).
+Since \(\theta c/(2a)=a\), slotwise AM--GM gives
+\(I+a\sum_{s=1}^{2a}(\rho_3)_{(s)}\succeq (1-\theta)I+\theta T^{\otimes 2a}\).
+The unscaled term contributes \((1-\theta)(1+ax_{12})\)
+by~\eqref{eq:two-cell}. In the scaled term,
+\(\prod_{s=1}^a(1+v_s)\ge (1+(\prod_s v_s)^{1/a})^a\) in an eigenbasis
+of \(h\) yields \(T^{\otimes a}=(I+h)^{\otimes a}\succeq
+I+(h^{1/a})^{\otimes a}\). Applying~\eqref{eq:h-scale} to \(h\) and
+concavity of \(\lambda/h(\lambda)=(\sqrt{1+c\lambda}+1)/c\) (after
+padding the eigenvalues of \(\rho_3\) to length \(a\)) bounds the
+denominator by \(a(\sqrt{1+c/a}+1)/c=1/k\), so
+\(\ip{\psi_i}{T^{\otimes a}\psi_i}\ge 1+kx_{i3}\) for \(i=1,2\).
+Fock supermultiplicativity on the commonly scaled tensors yields
+\(\theta(1+kx_{13})(1+kx_{23})\), proving~\eqref{eq:three-cell}.
+\end{proof}
+
+\begin{lemma}[Rank-two plane projection for pair cells]\label{lem:plane-proj}
+For \(a=2\), \(2\le k\le 9\), any set \(S\) of \(k\) pair cells, and any
+pivot cell \(j\in S\),
+\begin{equation}\label{eq:plane-proj}
+ R_S \;\ge\; (2k+1)!\,e^{-2k}\prod_{i\in S\setminus\{j\}} x_{ij}.
+\end{equation}
+In particular, at \(k=3\) the constant \(7!\,e^{-6}>12\). For singleton
+cells (\(a=1\)), projection onto the pivot line gives
+\(P_S\ge k!\prod_{i\in S\setminus\{j\}} x_{ij}\).
+\end{lemma}
+
+\begin{proof}
+For \(a=1\), projecting onto the unit pivot vector \(u_j\) replaces each
+\(u_i\) by \(\ip{u_j}{u_i}u_j\), reducing the permanent to
+\(k!\prod_{i\ne j}\abs{A_{ij}}^2\) while contracting the Fock norm.
+
+For \(a=2\), normalize all \(2k\) vectors to unit norm; let the pivot
+vectors be \(p,q\) with \(c:=\abs{\ip{p}{q}}\in[0,1]\), contained in a
+complex two-plane \(\Pi\subset\mathcal{H}\) (enlarging \(\mathcal{H}\)
+if \(c=1\)), and put \(K:=(pp^*+qq^*)/\sqrt{1+c^2}\) on \(\Pi\). In the
+Hadamard basis, every \(2\times 2\) cross Gram \(K_{ij}\) has diagonal
+entries \(B_{ij}=\per C_{ij}\) and \(E_{ij}=\det C_{ij}\), so
+\(w_{ij}=\max(\abs{B_{ij}},\abs{E_{ij}})/\sqrt{P_iP_j}\). For any
+pair \((u,v)\) in cell \(i\), Cauchy--Schwarz on both signed sums gives
+\(\max(\abs{B_{ij}},\abs{E_{ij}})\le (\abs{u^*p}^2+\abs{u^*q}^2)^{1/2}
+(\abs{v^*p}^2+\abs{v^*q}^2)^{1/2}\), hence
+\(P_i x_{ij}\le (u^*Ku)(v^*Kv)\). For the pivot itself,
+\((p^*Kp)(q^*Kq)=1+c^2=P_j\). Orthogonally projecting all \(2k\) vectors
+onto \(\Pi\) contracts the symmetric Fock norm.
+
+Set \(m:=2k\). For any \(m\) vectors in \(\Pi\cong\C^2\) and any
+positive metric \(T\succ 0\) on \(\Pi\), we claim
+\begin{equation}\label{eq:angular-jensen}
+ P_S \;\ge\; (m+1)!\,e^{-m}\frac{\det T}{(\tr T/2)^{m+2}}
+             \prod_{u\text{ in }S}(u^*Tu).
+\end{equation}
+Indeed, for standard complex Gaussian \(g\sim\mathcal{CN}(0,I_2)\), Wick
+expansion gives \(P_S=\E\prod_u\abs{\ip{g}{u}}^2\); separating radius
+(gamma shape \(2\), \(m\)-th radial moment \((m+1)!\)) from Haar-uniform
+direction \(z\in S^3\subset\C^2\) gives
+\(P_S=(m+1)!\,\E_z\prod_u\abs{\ip{z}{u}}^2\). Under the spherical map
+\(F(z)=T^{1/2}z/\norm{T^{1/2}z}\) on \(S^3\), integrating the real
+volume change \(\det_{\mathbb R}(T^{1/2})=\det T\) along the radial
+direction yields the pullback Jacobian \(\det T/(z^*Tz)^2\). Thus
+\[
+ P_S = (m+1)!\,\E_z\biggl[\frac{\det T}{(z^*Tz)^{m+2}}
+       \prod_{u\text{ in }S}\abs{\ip{z}{T^{1/2}u}}^2\biggr].
+\]
+For any unit vector \(w\in\C^2\), \(\abs{\ip{z}{w}}^2\) is uniform on
+\([0,1]\) with \(\E\log\abs{\ip{z}{w}}^2=-1\), while
+\(\E\log(z^*Tz)\le\log\E(z^*Tz)=\log(\tr T/2)\). Applying Jensen's
+inequality to the logarithm gives~\eqref{eq:angular-jensen} (zero
+projections follow by continuity).
+
+The eigenvalues of \(K\) on \(\Pi\) are
+\(\alpha=(1+c)/\sqrt{1+c^2}\) and \(\beta=(1-c)/\sqrt{1+c^2}\). Choose
+\(T\) in the same eigenbasis with eigenvalues
+\(\alpha\) and \(\max(\beta,\alpha/(m+1))\), so \(T\succeq K\).
+If \(c\le k/(k+1)\), then \(\beta\ge\alpha/(m+1)\) (unclipped regime)
+and \(\det T/(\tr T/2)^{m+2}=(1-c^2)(1+c^2)^k\), whose derivative in
+\(c^2\) has sign \((k-1)-(k+1)c^2\), so its minimum on \([0,k/(k+1)]\)
+occurs at an endpoint: \(1\) at \(c=0\), and \(\ge 1\) at \(c=k/(k+1)\)
+(checked exactly for \(2\le k\le 9\)). If \(c>k/(k+1)\) (clipped regime),
+\(\det T/(\tr T/2)^{m+2}=2^{m+2}(m+1)^{m+1}/(\alpha^m(m+2)^{m+2})
+\ge 2^{k+2}(m+1)^{m+1}/(m+2)^{m+2}\ge 1\) (since \(\alpha\le\sqrt 2\),
+checked exactly for \(2\le k\le 9\)). Substituting \(T\succeq K\) and
+multiplying the cell inequalities proves~\eqref{eq:plane-proj}.
+\end{proof}
+
+\subsection{Cycle Tilings, Sorted-Row Majorization, and Exact Interval Covers}
+
+\begin{prop}[Grid and affine-wreath interval certificates]\label{prop:grid-wreath}
+The product action \(G(16,10)=(S_4\times S_4)\rtimes C_2\) on \(16\)
+points satisfies global absolute monomial dominance, and the imprimitive
+wreath actions \(S_2\wr\AGammaL(1,8)\) (degree \(16\)) and
+\(S_2\wr\AGL(2,3)\) (degree \(18\)) satisfy~\textup{(BD)}---and hence
+\(\Prop\) across all Hadamard sectors---on every complex Hermitian PSD
+matrix of arbitrary rank.
+\end{prop}
+
+\begin{proof}
+Let \((b,a)\in\{(16,1),(8,2),(9,2)\}\) with top group \(Q\le S_b\) of
+order \(1152,168,432\), respectively. For \(R\ge\abs{Q}\), \textup{(BD)}
+is immediate from \(w_{ij}\le 1\). We treat \([1,9/8]\) and
+\([9/8,\abs{Q}]\) separately.
+
+\emph{Step 1: Local path, triangle, and rotated cycle constants.}
+Write \(x=w^2\) on an edge, and let \(z\) be the geometric mean of
+squared weights on a two-edge path or triangle.
+\begin{itemize}
+\item For \(a=1\): a single edge has factor \(1+x\). On a triangle with
+squared-weight sum \(s\), \(\det A_T\ge 0\) gives \(P_T\ge 2s\), while
+\(P_T\ge 1+s-2(s/3)^{3/2}\); splitting at \(s=3/4\) yields
+\(P_T\ge\max(1+2z,6z)\) since \(z\le s/3\). On a two-edge path with
+squared weights \(u,v\) and \(z=\sqrt{uv}\), rephasing the two edges to
+\(\sqrt{u},\sqrt{v}\) places the third entry in the Schur disk around
+\(z\) of radius \(\sqrt{(1-u)(1-v)}\le 1-z\), so completing the square
+in the permanent yields
+\begin{equation}\label{eq:path-D}
+ P_{\mathrm{path}} \;\ge\; D_1(z):=1+2z-z^2+(3z-1)_+^2 \;\ge\; (1+z)^{3/2},
+\end{equation}
+where the second inequality compares \(D_1(z)\) against the Taylor upper
+bound \(1+\frac{3}{2}z+\frac{3}{8}z^2\) on \([0,1/3]\) and \([1/3,1]\).
+\item For \(a=2\): a single edge has factor \(1+2x\). Both paths and
+triangles have lower bound \(\max(1+2z,12z^2)\) by~\eqref{eq:two-cell}
+and Lemma~\ref{lem:plane-proj} (\(k=3\)). Moreover,
+Lemma~\ref{lem:three-cell} gives \(1+(W+2U)z+Vz^2\) on a triangle (by
+averaging roots) and \(\max(1+(W+U)z,\,1+2Uz+Vz^2)\) on a path (averaging
+outside roots or rooting at the middle), for every
+\(k\in\{5/4,3/2,2,3,4,6\}\).
+\end{itemize}
+For any cycle \(C\) of length \(\ell\ge 4\) tiled by \(q\) consecutive
+triples, \(p=\lfloor(\ell-3q)/2\rfloor\) disjoint pairs, and any
+leftover singleton, rotating the tiling uniformly and using
+\((1+ax)(1+ay)\ge(1+a\sqrt{xy})^2\) gives
+\(R_C\ge \prod_{i\in C}[D_a(z_i)^q(1+az_i)^p]^{1/\ell}\), where \(z_i\)
+is the geometric mean of the two squared edge weights at vertex \(i\)
+and \(\prod_{i\in C}z_i=f_C^2\). Hence any constant \(C>0\) satisfying
+\(D_a(z)^q(1+az)^p\ge C z^{\ell\delta/2}\) for all \(z\in(0,1]\)
+certifies \(R_C\ge C f_C^\delta\). For \(\delta=p'/8\) (\(1\le p'\le 24\)),
+evaluating the increasing left side at the left endpoint and the right
+power at the right endpoint on each of \(256\) equal subintervals of
+\([0,1]\) certifies rational constants \(C_{a,\ell,p'}\) by exact
+integer exponentiation. Multiplying across cycles of a cycle type \(C\)
+yields an exact rational upper bound \(N\le 1\) on \(\max_{g\in C}f(g)\)
+whenever \(R\le U\).
+
+\emph{Step 2: Complementary permanent and sorted-row majorization.}
+For a cycle type \(C\) of support size \(s\) and cardinality \(n_C\),
+let \(f_*:=\max_{g\in C}f(g)\). Deleting any \(j+1\) vertices leaves at
+least \(L:=\max(0,s-2(j+1))\) moved directed edges of the maximizing
+element \(g_*\in C\), with edge-modulus product at least \(f_*\). For
+\(a=1\), averaging alternating pair matchings on paths/even cycles and
+rotated triple-plus-pair tilings (using \(D_1(z)\ge(1+z)^{3/2}\)) on odd
+cycles gives, via convexity of \(v\mapsto\log(1+e^v)\), the
+complementary lower bound \(B_L(f_*):=(1+f_*^{2/L})^{L/2}\) for \(L>0\)
+(\(B_0=1\)). For \(a=2\), every path or cycle admits a distribution of
+disjoint edges with marginal \(1/3\) per directed occurrence (and \(2/3\)
+for a transposition), giving \(B_L(f_*):=(1+2f_*^{2/L})^{L/3}\) for
+\(L>0\).
+
+Suppose \(R\le U\) and \(f_*\ge t\ge 0\). Sort the off-diagonal squared
+weights in a fixed row \(i\) as \(y_1\ge\cdots\ge y_{b-1}\). Applying
+Lemma~\ref{lem:plane-proj} to the pivot \(i\) and its \(j\) strongest
+neighbors (constant \(C_{j+1}\)) multiplied by \(B_L(t)\) on the
+complement bounds the prefix products recursively by
+\[
+ v_0:=1, \qquad
+ v_j:=\min\Bigl\{v_{j-1},\,\frac{U}{C_{j+1}B_L(t)}\Bigr\},
+\]
+using the rational upper bound \(e<27183/10000\) (certified through
+degree \(9\) with geometric tail) inside \(C_{j+1}\) for \(a=2\).
+Sorting the ratios \(v_j/v_{j-1}\) in decreasing order as
+\(h_1\ge\cdots\ge h_{b-1}\) can only increase initial products, so
+\((\log h_j)\) weakly majorizes \((\log y_j)\). Fix
+\(\gamma\in\{1/4,1/2,3/4,1\}\) and put \(p_j:=h_j^{\gamma s/4}\). Let
+\(N_{uv}\) count \(g\in C\) sending \(u\mapsto 0\mapsto v\) at the
+transitive base point \(0\). Since the geometric mean of
+\((x_{i,g^{-1}i}x_{i,gi})^{\gamma s/4}\) over moved points \(i\) equals
+\(f(g)^\gamma\), averaging over moved centers and using weak
+majorization on the symmetric, convex, coordinatewise increasing
+assignment maximum gives
+\begin{equation}\label{eq:row-maj}
+ \sum_{g\in C} f(g)
+ \;\le\; N^{1-\gamma}\,\frac{b}{s}\,\max_\sigma\sum_{u,v} N_{uv}p_{\sigma u}p_{\sigma v}.
+\end{equation}
+For \(b\in\{8,16\}\) we upper-bound \(N_{uv}\) by its diagonal maximum
+\(d_C\) and off-diagonal maximum \(o_C\). For \(b=9\)
+(\(\AGL(2,3)\) on \(\F_3^2\)), \(N_{uv}\) takes exactly three values:
+diagonal (\(u=v\)), opposite line (\(v=-u\)), and independent
+directions, where opposite points form a perfect matching on the \(8\)
+nonzero vectors; by rearrangement, maximizing or minimizing the opposite
+matching according to the sign of \(N_{\mathrm{opp}}-N_{\mathrm{ind}}\)
+evaluates the right-hand side of~\eqref{eq:row-maj} exactly.
+
+Taking the minimum over \(\gamma\in\{1/4,1/2,3/4,1\}\), the cap
+\(n_C N\), and (when conditioned on a rational threshold \(t>0\))
+\(\max(n_C t,\text{RHS of~\eqref{eq:row-maj}})\) produces an exact
+rational upper bound valid for every input with \(R\le U\).
+
+\emph{Step 3: Small endpoint \([1,9/8]\) and exact interval covers.}
+For \(1\le R\le 1+\Delta\) (\(\Delta=1/8\)), concavity of \(R^{3/s}\)
+(\(s\ge 3\)) gives \(R^{3/s}-1\le 3(R-1)/s\), so
+\(f(g)\le (3(R-1)/(as))^{s/2}\); homogeneity in \(R-1\) reduces
+\([1,9/8]\) to checking \(\sum_C n_C(3\Delta/(as))^{s/2}\le\Delta\).
+On \([9/8,\abs{Q}]\), bisecting recursively until the sum of class upper
+bounds at \(U\) is at most \(L_0-1\) on each closed leaf \([L_0,U]\)
+certifies \textup{(BD)} everywhere. The standalone verifier
+\texttt{verifiers/verify\_grid\_and\_wreath\_intervals.py} executes all
+integer-power directed enclosures (\(2^{-24}\) grid) and accepts:
+\begin{itemize}
+\item \(G(16,10)\) (\(a=1\)): \([1,9/8]\) endpoint and \(17\) leaves on
+\([9/8,1152]\);
+\item \(S_2\wr\AGammaL(1,8)\) (\(a=2\)): \([1,9/8]\) endpoint and \(9\)
+leaves on \([9/8,168]\);
+\item \(S_2\wr\AGL(2,3)\) (\(a=2\)): \([1,9/8]\) endpoint and \(43\)
+leaves on \([9/8,432]\).
+\end{itemize}
+This completes the proof of Proposition~\ref{prop:grid-wreath}.
+\end{proof}
+
+\section{Solvable Census Below Degree \(512\) and Complete \(90\)-Row Closure}\label{sec:census}
+
+We now complete the census of all solvable primitive tops below degree
+\(512\), prove the remaining elementary and rational-certificate
+discharges, and assemble the induction proving Theorem~\ref{thm:main}.
+
+\subsection{The Exact Raw-Failure Census Below \(512\)}
+
+Write \(G(b,i):=\operatorname{PrimitiveGroup}(b,i)\) in the GAP
+\texttt{PrimGrp} numbering~\cite{PrimGrp} (pinned commit
+\texttt{af1283e6d9d733061db10e2045b79b59f3183c50}, whose data files
+\texttt{gps1.g} and \texttt{gps2.g} are cross-checked by SHA-256 digest
+and live GAP~4.16.1 enumeration). In prime degree \(p\), write
+\(F_{p,h}:=\F_p\rtimes C_h\) (\(h\mid p-1\)).
+
+In composite prime-power degrees \(b<512\), enumerating every solvable
+primitive class whose order exceeds \(2^{m_{\min}(p,b)}\) finds exactly
+\(25\) classes with \(T_2(Q)>1\) (listed in Table~\ref{tab:census}),
+generating \(25\) primitive and \(39\) imprimitive raw-failing pairs
+\((a,Q)\). In prime degrees \(p<512\), a nonidentity translation has a
+single \(p\)-cycle, while each multiplier of order \(k\mid h\) (\(k>1\))
+contributes \(p\varphi(k)\) elements with \((p-1)/k\) cycles of length
+\(k\); this yields exactly \(16\) prime-degree classes with \(T_2>1\):
+\begin{align*}
+ (p,h)\in\{&(3,1),(3,2),(5,1),(5,2),(5,4),(7,2),(7,3),(7,6),\\
+           &(11,5),(11,10),(13,3),(13,6),(13,12),(17,16),(19,9),(19,18)\},
+\end{align*}
+with \(a_{\mathrm{last}}=1\) except at \((3,2)\) (\(a_{\mathrm{last}}=4\)),
+\((5,2)\) (\(2\)), \((5,4)\) (\(3\)), \((7,3)\) (\(3\)), and \((7,6)\)
+(\(3\)), contributing \(16\) primitive and \(10\) imprimitive
+raw-failing pairs. Together, the raw transfer test \(T_{a+1}(Q)\le 1\)
+leaves exactly \(41+49=90\) parameter pairs \((a,Q)\).
+
+\begin{table}[htbp]
+\centering
+\caption{All \(25\) composite prime-power solvable primitive classes below degree \(512\) failing the raw test \(T_2(Q)\le 1\), with matching-exponent histograms \(j:n_j\) and last failing cell size \(a_{\mathrm{last}}\).}
+\label{tab:census}
+\scriptsize
+\begin{tabular}{rrlrr}
+\toprule
+\((b,i)\) & \(\abs{Q}\) & Matching histogram \(j:n_j\) & \(T_2(Q)\) & \(a_{\mathrm{last}}\) \\
+\midrule
+\((4,1)\)   & 12   & 1:8, 2:3                         & \(9\)                    & 8 \\
+\((4,2)\)   & 24   & 1:14, 2:9                        & \(17\)                   & 14 \\
+\((8,1)\)   & 56   & 3:48, 4:7                        & \(769/105\)              & 2 \\
+\((8,2)\)   & 168  & 2:56, 3:48, 4:63                 & \(3121/105\)             & 6 \\
+\((9,1)\)   & 36   & 3:8, 4:27                        & \(103/35\)               & 1 \\
+\((9,2)\)   & 72   & 3:20, 4:51                       & \(219/35\)               & 2 \\
+\((9,3)\)   & 72   & 3:8, 4:63                        & \(187/35\)               & 2 \\
+\((9,4)\)   & 72   & 3:8, 4:63                        & \(187/35\)               & 2 \\
+\((9,5)\)   & 144  & 3:20, 4:123                      & \(387/35\)               & 2 \\
+\((9,6)\)   & 216  & 2:24, 3:56, 4:135                & \(25\)                   & 5 \\
+\((9,7)\)   & 432  & 2:24, 3:92, 4:315                & \(295/7\)                & 5 \\
+\((16,1)\)  & 80   & 6:64, 8:15                       & \(1151/1071\)            & 1 \\
+\((16,2)\)  & 160  & 6:84, 8:75                       & \(83/51\)                & 1 \\
+\((16,3)\)  & 240  & 5:32, 6:64, 7:128, 8:15          & \(13133759/4216527\)     & 1 \\
+\((16,4)\)  & 288  & 4:16, 5:64, 6:12, 7:96, 8:99     & \(10461203/2342515\)     & 1 \\
+\((16,5)\)  & 320  & 6:84, 7:80, 8:155                & \(5551/2159\)            & 1 \\
+\((16,6)\)  & 480  & 5:32, 6:84, 7:288, 8:75          & \(989363/200787\)        & 1 \\
+\((16,7)\)  & 576  & 4:16, 5:64, 6:60, 7:192, 8:243   & \(9203717/1405509\)      & 1 \\
+\((16,8)\)  & 576  & 4:16, 5:64, 6:36, 7:144, 8:315   & \(42669593/7027545\)     & 1 \\
+\((16,9)\)  & 960  & 5:32, 6:84, 7:528, 8:315         & \(1557779/200787\)       & 1 \\
+\((16,10)\) & 1152 & 4:28, 5:64, 6:156, 7:336, 8:567  & \(26415539/2342515\)     & 2 \\
+\((25,18)\) & 1200 & 8:200, 10:54, 12:945             & \(241427/226083\)        & 1 \\
+\((25,19)\) & 2400 & 8:200, 10:114, 12:2085           & \(741127/527527\)        & 1 \\
+\((27,7)\)  & 1053 & 8:234, 9:26, 12:792              & \(656092/564655\)        & 1 \\
+\((27,9)\)  & 2106 & 8:234, 9:26, 12:792, 13:1053     & \(5968631287/4625089105\) & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Triangle-Improved Transfer, Rational Block Covers, and Twelve Primitive Row Certificates}
+
+\paragraph{1. Triangle-improved transfer.}
+Let \(F=w_{12}w_{23}w_{31}\) on a \(3\)-cycle of \(Q\). For \(a=1\),
+Section~\ref{sec:grid} gives \(P_{123}\ge\max(1+3F^{2/3}-2F,\,6F^{2/3})\),
+which is at least \(1+4F\) on \([0,1]\) (checking \(F\le 1/8\) via the
+first bound and \([1/8,1]\) by concavity of \(6F^{2/3}-1-4F\)). For
+\(2\le a\le 4\), averaging~\eqref{eq:three-cell} at \(k=4\),
+\(\theta=a/12\) over the three roots and applying AM--GM yields
+\(R_{123}-1\ge A F^{2/3}+B F^{4/3}\ge (A+B)F=c_a F\) with
+\(c_a:=a(3-a/12)\) (since \(A=a(5/3-a/12)\ge 4a/3=B\) and \(F\le 1\));
+for \(a\ge 5\), \(c_a:=\max(a,32/3)\) remains valid by monotonicity in
+\(a\). Replacing the \(3\)-cycle factor \(1+a\) by \(1+c_a\) in the
+cycle product yields the sufficient transfer criterion
+\begin{equation}\label{eq:tri-transfer}
+ \sum_{1\ne g\in Q}\frac{1}{\displaystyle\prod_{\ell\in\mathrm{cycles}(g)}
+  \begin{cases}
+   1+c_a, & \ell=3,\\
+   (1+a)^{\lfloor\ell/2\rfloor}, & \ell\ne 3
+  \end{cases} - 1} \;\le\; 1.
+\end{equation}
+Evaluated in exact rational arithmetic by
+\texttt{verifiers/verify\_solvable\_census.py},
+\eqref{eq:tri-transfer} discharges:
+\begin{itemize}
+\item all four composite singleton failures in degrees \(25\) and \(27\):
+\(G(25,18)\), \(G(25,19)\), \(G(27,7)\), and \(G(27,9)\) (sums
+\(4729817/16650348\), \(72391471/116552436\),
+\(215868704549/1112616617840\), and \(2939765857546379/9113442716727440\));
+\item fifteen imprimitive raw failures: \((2,G(16,10))\),
+\((2,G(9,2))\), \((2,G(9,3))\), \((2,G(9,4))\), \((2,F_{7,3})\),
+\((3,F_{7,3})\), \((3,F_{7,6})\), \((4\text{--}6,G(8,2))\),
+\((3\text{--}5,G(9,6))\), and \((4\text{--}5,G(9,7))\).
+\end{itemize}
+
+\paragraph{2. Eight rational block covers (monotone in \(a\)).}
+For a pair \((Q,a_0)\), partition \(\{1,\dots,b\}\) into singletons
+(factor \(1\)), pairs (factor \(1+a_0 x_e\)), and triples (factor
+\eqref{eq:three-cell} at rational \(k\ge 0\), with \(k=0\) denoting the
+limit \(\theta\downarrow 0\), either rooted or averaged over the three
+roots). Multiply across disjoint blocks, subtract \(1\), average over
+\(Q\), and take a nonnegative rational combination of total weight
+\(\le 1\); this yields a \(Q\)-invariant multiaffine lower polynomial
+\(L(x)\le R-1\). On the upper side, for each nonidentity conjugacy class
+representative \(g\in Q\setminus\{1\}\), assign rational probabilities
+\(p_S\) to nonempty subsets \(S\) of traversed edges of \(g\) with
+marginals \(\sum_{S\ni e}p_S\le d_e/2\), so weighted AM--GM bounds
+\(f(g)\le\sum_S p_S\prod_{e\in S}x_e\); summing the \(Q\)-conjugation
+averages yields \(U(x)\ge\sum_{1\ne g\in Q}f(g)\). Because all lower
+coefficients are nondecreasing in \(a\), a valid cover at \(a=a_0\)
+proves \textup{(BD)} for every \(a\ge a_0\).
+
+In \texttt{verifiers/verify\_solvable\_census.py}, seven parameter pairs
+are certified by comparing exact rational orbit-sum coefficients
+(\(U\le L\) on every squarefree monomial orbit), while the eighth pair
+\((F_{5,4},a=2)\) is certified by evaluating the multiaffine difference
+\(L(x)-U(x)\) at all \(2^{10}=1024\) vertices of \([0,1]^{10}\) via
+exact Boolean subset summation (every vertex value is nonnegative, so
+multiaffine interpolation proves \(L\ge U\) on \([0,1]^{10}\)):
+\begin{center}
+\small
+\begin{tabular}{lrrc}
+\toprule
+Top \(Q\) & Threshold \(a_0\) & Exact total weight \(\le 1\) & Verification method \\
+\midrule
+\(F_{5,2}\) & 2 & \(69350011/100000000\) & Orbit-sum dominance \\
+\(F_{5,4}\) & 2 & \(96065643/100000000\) & All \(1024\) vertices of \([0,1]^{10}\) \\
+\(F_{5,4}\) & 3 & \(34287129/50000000\)  & Orbit-sum dominance \\
+\(F_{7,6}\) & 2 & \(99074213/100000000\) & Orbit-sum dominance \\
+\(G(8,1)\)  & 2 & \(94048561/100000000\) & Orbit-sum dominance \\
+\(G(8,2)\)  & 3 & \(14414383/20000000\)  & Orbit-sum dominance \\
+\(G(9,5)\)  & 2 & \(91359737/100000000\) & Orbit-sum dominance \\
+\(G(9,7)\)  & 3 & \(77273607/100000000\) & Orbit-sum dominance \\
+\bottomrule
+\end{tabular}
+\end{center}
+By subgroup containment (\(F_{5,2}\le F_{5,4}\), \(F_{7,3}\le F_{7,6}\),
+\(G(9,6)\le G(9,7)\)) and monotonicity in \(a\), these covers close all
+remaining imprimitive rows with top in degrees \(5,7,8,9\) except
+\((2,G(8,2))\) and \((2,G(9,6\text{--}7))\) (closed by
+Proposition~\ref{prop:grid-wreath}).
+
+\paragraph{3. Twelve primitive row-routing absolute certificates.}
+For \(a=1\) and the twelve primitive classes \(G(8,1)\), \(G(9,1)\),
+\(G(9,3)\), and \(G(16,1\text{--}9)\), we apply the singleton version of
+the sorted-row majorization bound of Section~\ref{sec:grid} directly
+with \(\gamma=1\): on \([1,2]\), concavity gives
+\(\sum_C n_C(2/s)^{s/2}\le 1\), and on \([2,\abs{Q}]\), bisecting on the
+\(2^{-24}\) directed rational power grid certifies absolute monomial
+dominance in \(12,12,17\) leaves for \(G(8,1),G(9,1),G(9,3)\) and
+\(3,5,5,6,6,7,14,21,14\) leaves for \(G(16,1\text{--}9)\) (\(122\)
+intervals total, verified in
+\texttt{verifiers/verify\_solvable\_census.py}). Prior to applying
+Theorems~\ref{thm:s2wrs4}--\ref{thm:frame} and
+Proposition~\ref{prop:grid-wreath}, this leaves an exact singleton
+residual of \emph{seven} classes (with \(G(9,3)\) already discharged
+above),
+\[
+ \{G(8,2),\,G(9,2),\,G(9,4),\,G(9,5),\,G(9,6),\,G(9,7),\,G(16,10)\},
+\]
+and an imprimitive residual of \emph{eight} pairs,
+\[
+ \{(2,S_3),\,(2,A_4),\,(2,S_4),\,(3,S_4),\,(4,S_4),\,(2,G(8,2)),\,
+   (2,G(9,6)),\,(2,G(9,7))\}.
+\]
+
+\subsection{Assembly of Theorem~\ref{thm:main} and Unconditional Corollaries}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We induct on the degree \(n\ge 1\) of \(H\le S_n\). The base \(n=1\) is
+equality. For \(n\ge 2\), if \(H\) is intransitive, apply the
+intransitive orbit-product rule of Section~\ref{sec:prelim} together
+with the induction hypothesis on each strictly smaller orbit. If \(H\)
+is transitive, choose a coarsest proper block system \(n=ab\) with
+primitive solvable top \(Q\le S_b\) and block-stabilizer image
+\(K\le S_a\). When \(a\ge 2\), \(\Prop(K)\) holds by the induction
+hypothesis since \(a<ab=n\).
+
+If \(b\ge 512\) or \(ab\ge 512\) or \(T_{a+1}(Q)\le 1\),
+Section~\ref{sec:prelim} proves \textup{(BD)} and hence \(\Prop(H)\).
+Otherwise \((a,Q)\) belongs to the exact \(90\)-row raw-failure census
+below degree \(512\). Table~\ref{tab:90rows} records the complete,
+disjoint accounting of all \(90\) rows (\(41\) primitive and \(49\)
+imprimitive, zero uncovered):
+\begin{itemize}
+\item The \(16\) prime-degree primitive affine groups \(F_{p,h}\) are
+supersolvable and satisfy \(\Prop(F_{p,h})\) by~\cite[Theorem~1]{PWSupersolvable}.
+\item The \(2\) degree-four primitive groups \(A_4\le S_4\) satisfy
+\(\Prop(S_4)\) by Lavi~\cite[Theorem~3.1]{Lavi} (and subgroup heredity
+for \(A_4\)).
+\item The \(4\) composite primitive groups in degrees \(25,27\) satisfy
+\eqref{eq:tri-transfer}.
+\item All \(9\) primitive groups in degrees \(8\) and \(9\) embed into
+\(\AGammaL(1,8)\) or \(\AGL(2,3)\) and satisfy global absolute monomial
+dominance by Theorem~\ref{thm:affine89}.
+\item The \(9\) groups \(G(16,1\text{--}9)\) satisfy absolute monomial
+dominance by the twelve primitive row-routing certificates above, and
+\(G(16,10)\) satisfies absolute monomial dominance by
+Proposition~\ref{prop:grid-wreath}.
+\item Of the \(49\) imprimitive rows (\(a\ge 2\)), the \(21\) rows with
+\((b=3,a\ge 2)\) or \((b=4,a\ge 3)\) are closed by Theorem~\ref{thm:frame}
+starting from \(\Prop(K)\); the \(2\) rows \((2,A_4)\) and \((2,S_4)\)
+embed into \(S_2\wr S_4\) and are closed by Theorem~\ref{thm:s2wrs4};
+the \(15\) rows closed by~\eqref{eq:tri-transfer} and the \(8\) rows
+covered by the Boolean and orbit-sum rational block certificates above
+satisfy \textup{(BD)}; and the final \(3\) rows \((2,G(8,2))\) and
+\((2,G(9,6\text{--}7))\) embed into \(S_2\wr\AGammaL(1,8)\) and
+\(S_2\wr\AGL(2,3)\) and are closed by Proposition~\ref{prop:grid-wreath}.
+\end{itemize}
+This closes every case of the induction and proves Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete accounting of all \(90\) raw-failing solvable parameter pairs \((a,Q)\) below degree \(512\) (verified offline and cross-checked verbatim against live GAP~4.16.1 \texttt{PrimGrp}).}
+\label{tab:90rows}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrr}
+\toprule
+Type & Proof route & Rows & Direct Lavi? \\
+\midrule
+Prim.\ (\(a=1\)) & Prime-degree affine supersolvable~\cite[Theorem~1]{PWSupersolvable} & 16 & No \\
+Prim.\ (\(a=1\)) & Order-four base \(A_4\le S_4\)~\cite[Theorem~3.1]{Lavi} & 2 & Yes \\
+Prim.\ (\(a=1\)) & Triangle-improved transfer~\eqref{eq:tri-transfer} (\(b=25,27\)) & 4 & No \\
+Prim.\ (\(a=1\)) & Real-orbit \(P_3\)-forest slopes (Theorem~\ref{thm:affine89}, \(b=8,9\)) & 9 & No \\
+Prim.\ (\(a=1\)) & Row-routing certificates (Section~\ref{sec:census}, \(G(16,1\text{--}9)\)) & 9 & No \\
+Prim.\ (\(a=1\)) & Grid interval cover (Proposition~\ref{prop:grid-wreath}, \(G(16,10)\)) & 1 & No \\
+\midrule
+Imprim.\ (\(a\ge 2\)) & Box-free \(S_2\wr S_4\) (Theorem~\ref{thm:s2wrs4}, \(a=2, Q\in\{A_4,S_4\}\)) & 2 & No \\
+Imprim.\ (\(a\ge 2\)) & Frame-operator induction (Theorem~\ref{thm:frame}, \(b=3, a\ge 2\)) & 3 & No \\
+Imprim.\ (\(a\ge 2\)) & Frame-operator induction (Theorem~\ref{thm:frame}, \(b=4, a\ge 3\)) & 18 & No \\
+Imprim.\ (\(a\ge 2\)) & Triangle-improved transfer~\eqref{eq:tri-transfer} (Section~\ref{sec:census}) & 15 & No \\
+Imprim.\ (\(a\ge 2\)) & Boolean \(1024\)-vertex cover (Section~\ref{sec:census}, \(a=2, F_{5,2}, F_{5,4}\)) & 2 & No \\
+Imprim.\ (\(a\ge 2\)) & Orbit-sum rational block covers (Section~\ref{sec:census}) & 6 & No \\
+Imprim.\ (\(a\ge 2\)) & Pair-projection intervals (Proposition~\ref{prop:grid-wreath}, \(a=2, b=8,9\)) & 3 & No \\
+\midrule
+\textbf{Total} & \textbf{All raw-failing pairs below degree \(512\) (Uncovered: \(0\))} & \textbf{90} & \textbf{2 (base \(b=4\))} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{cor}[All composite-degree primitive solvable groups of degree \(\ge 8\)]\label{cor:prim-abs}
+Every primitive solvable subgroup \(H\le S_n\) of composite degree
+\(n\ge 8\) satisfies global absolute monomial dominance
+\(\sum_{g\in H}\abs{f_A(g)}\le\per(A)\) on every \(n\times n\) complex
+Hermitian PSD matrix \(A\). (By contrast, \(S_3\) in degree \(3\) and
+\(A_4,S_4\) in degree \(4\) fail absolute monomial dominance on
+\(\frac{3}{2}I_3-\frac{1}{2}J_3\) and on the unit tetrahedron,
+respectively, and satisfy the vector-state property \(\Prop\) instead.)
+\end{cor}
+
+\begin{cor}[Unconditional theorem for all groups of odd order]\label{cor:odd-order}
+Without invoking Lavi's order-four theorem~\cite{Lavi}, every finite
+group \(H\le S_n\) of odd order, in every degree \(n\ge 1\) and every
+permutation action, satisfies \(\Prop(H)\) and Lieb's permanental
+dominance inequality on every complex Hermitian PSD matrix.
+\end{cor}
+
+\begin{proof}
+By the Feit--Thompson theorem~\cite{FeitThompson}, \(H\) is solvable,
+and every orbit image, block stabilizer \(K\), and primitive top \(Q\)
+has odd order (forcing odd cell size \(a\) and odd \(\abs{Q}\)). Every
+odd-order prime-degree affine group is supersolvable and settled
+unconditionally in~\cite[Theorem~1]{PWSupersolvable}. In the entire
+\(90\)-row census, the only composite-degree primitive class of odd order
+is \(G(27,7)\) (order \(1053\)), closed by~\eqref{eq:tri-transfer}, and
+the only imprimitive raw-failing pair with both \(a\) and \(\abs{Q}\)
+odd is \((a=3, F_{7,3})\) (sum \(52/105<1\) under~\eqref{eq:tri-transfer},
+since \(F_{7,3}\) has \(6\) seven-cycles and \(14\) pairs of disjoint
+three-cycles). In particular, \(A_4\) and \(S_4\) (orders \(12\) and
+\(24\)) never occur, so Lavi's theorem is never invoked.
+\end{proof}
+
+\section{Exact Computational Verification}\label{sec:verify}
+
+All finite rational certificates and census enumerations used in
+Theorems~\ref{thm:main}--\ref{thm:frame},
+Proposition~\ref{prop:grid-wreath}, and Section~\ref{sec:census} are
+bundled in the companion pure-Python-standard-library suite
+\texttt{verify\_all.py}, consisting of six modules under
+\texttt{verifiers/}:
+\begin{enumerate}
+\item \texttt{verifiers/verify\_s2\_wr\_s4\_exact.py}: exact
+\texttt{Fraction} verification of every numerical constant and
+combinatorial count in Section~\ref{sec:s2wrs4} (\(t_4=6/5\),
+\(t_6=10/11\), Lemma~\ref{lem:terminal}'s polynomial identity,
+\(\alpha=6/11\), \(32>25\), \(c_X=2/99\), \(c_T=1/12\),
+\(c_V=1/2178\), \(S_4\) moved-point multiplicities, and the \(12\)-wedge
+partition of \(K_4\)'s four-cycles), together with an exact
+directed-integer finite-instance diagnostic (\texttt{check\_g} and the
+rational denominator-clearing wrapper \texttt{integerize}/\texttt{check\_matrix})
+tested on seven structured edge cases (including \(I_8\), \(4\times J_2\),
+\(45^\circ\)-rotated planes, a rank-two same-plane configuration, an
+exact rational PSD chamber matrix, and a rational \(G\oplus H\) Chollet
+direct sum) plus \(1{,}024\) Gaussian-integer Gram draws across ambient
+dimensions \(1,\dots,8\). The operator inequalities of
+Theorem~\ref{thm:s2wrs4} themselves are proved analytically for all
+complex PSD matrices; the matrix loop serves strictly as a
+finite-instance diagnostic.
+\item \texttt{verifiers/verify\_frame\_induction.py}: exact rational
+checks of the threshold \(1+a(b-1)\ge 2^{b-1}\) and multiaffine corners
+\(k\le 2^{k-1}\), plus exact verification of the \(S_3\) non-absolute
+witness \(\frac{3}{2}I_3-\frac{1}{2}J_3\) (\(\per=3/2<2=\sum\abs{f_A}\))
+and its \(\Prop(S_3)\) spectrum.
+\item \texttt{verifiers/verify\_affine8\_affine9.py}: exact
+\texttt{Fraction} certification of the \(158\)- and \(599\)-orbit
+\(P_3\)-forest bounds proving Theorem~\ref{thm:affine89}
+(\(19/25\) and \(23/25\)).
+\item \texttt{verifiers/verify\_grid\_and\_wreath\_intervals.py}: exact
+integer-power certification of the rank-two plane projection constants
+(\(2\le k\le 9\)), the small endpoints \([1,9/8]\), and the
+\(17+9+43\) closed rational leaves proving
+Proposition~\ref{prop:grid-wreath}, plus nine exact corank-one
+\(nI-J\) checks.
+\item \texttt{verifiers/verify\_solvable\_census.py}: exact census of
+all \(25\) composite and \(16\) prime raw-failing solvable classes below
+degree \(512\), triangle-improved transfer~\eqref{eq:tri-transfer},
+\(12\) primitive row-routing certificates (\(122\) intervals), \(7\)
+orbit-sum rational block covers and the \(1024\)-vertex Boolean cube
+cover, the exact \(7\)-class singleton and \(8\)-pair imprimitive
+residual check, and exact \(\Z[\sqrt{-3}]\) tetrahedral spectra for
+\(S_4/A_4\) (with optional \texttt{--catalog} SHA-256 verification of
+GAP \texttt{PrimGrp} \texttt{gps1.g}/\texttt{gps2.g} and optional
+\texttt{--lavi-archive} verification of~\cite{LaviZip}).
+\item \texttt{verifiers/verify\_90\_row\_ledger.py}: exact verification
+of the \(b\ge 512\) and \(ab\ge 512\) cutoffs and the complete offline
+\(90/90\) closure ledger of Table~\ref{tab:90rows} (with optional
+\texttt{--gap-bin} live GAP \texttt{PrimGrp} cross-check, which matches
+all \(90/90\) rows verbatim against GAP~4.16.1).
+\end{enumerate}
+
+Every Python file in the suite is automatically audited via
+\texttt{ast.parse} to contain zero \texttt{assert} statements (all
+checks raise \texttt{RuntimeError} explicitly). Running
+\texttt{python3 -I -B verify\_all.py} and
+\texttt{python3 -O -I -B verify\_all.py} executes in approximately six
+seconds on a single CPU thread and produces byte-identical passing
+output.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the
+all-solvable permanental dominance problem, directed the proof strategy,
+and take responsibility for the content of the paper. AI assistants
+(Codex and Antigravity) contributed to proof exploration, exact rational
+verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{BapatSunder} R. B. Bapat and V. S. Sunder,
+An extremal property of the permanent and the determinant,
+\emph{Linear Algebra Appl.} \textbf{76} (1986), 153--163.
+\doi{10.1016/0024-3795(86)90220-X}.
+
+\bibitem{Chollet} J. Chollet, Is there a permanental analogue to
+Oppenheim's inequality?, \emph{Amer. Math. Monthly} \textbf{89}
+(1982), no.~1, 57--58. \doi{10.1080/00029890.1982.11995380}.
+
+\bibitem{FeitThompson} W. Feit and J. G. Thompson,
+Solvability of groups of odd order,
+\emph{Pacific J. Math.} \textbf{13} (1963), no.~3, 775--1029.
+\doi{10.2140/pjm.1963.13.775}.
+
+\bibitem{Fischer} E. Fischer,
+\"Uber den Hadamardschen Determinanten-Satz,
+\emph{Arch. Math. Phys.} (3) \textbf{13} (1908), 32--40.
+
+\bibitem{PrimGrp} A. Hulpke, J. Lansdown, C. M. Roney-Dougal, and R. Russell,
+\emph{PrimGrp --- GAP Primitive Permutation Groups Library},
+pinned commit \texttt{af1283e6d9d733061db10e2045b79b59f3183c50}.
+\url{https://github.com/gap-packages/primgrp}.
+
+\bibitem{Lavi} Y. Lavi,
+\emph{A Conjecture on the Permanent of Positive Semidefinite Matrices},
+Hexagon preprint \texttt{2611.00429v1}, September 26, 2026.
+\url{https://hexagonmath.org/pdf/2611.00429v1}.
+
+\bibitem{LaviZip} Y. Lavi,
+\emph{Verification supplement for ``A Conjecture on the Permanent of Positive Semidefinite Matrices''},
+Zenodo dataset, 2026. \doi{10.5281/zenodo.22976216}.
+
+\bibitem{Lieb} E. H. Lieb, Proofs of some conjectures on permanents,
+\emph{J. Math. Mech.} \textbf{16} (1966), no.~2, 127--134.
+\doi{10.1512/iumj.1967.16.16008}.
+
+\bibitem{MerrisSurvey} R. Merris, The permanental dominance conjecture,
+in \emph{Current Trends in Matrix Theory}, North-Holland, New York,
+1987, 213--223.
+
+\bibitem{MerrisBook} R. Merris, \emph{Multilinear Algebra},
+Gordon and Breach, Amsterdam, 1997.
+
+\bibitem{PWPrimitive} Q. Peng and P. Wu,
+\emph{Lieb's Permanental Dominance Conjecture for Primitive Groups,
+All Subgroups of \(S_7\), and Large-Degree Alternating and Symmetric
+Characters}, Zenodo preprint, December 10, 2026.
+\doi{10.5281/zenodo.25053876}.
+
+\bibitem{PWShapes} Q. Peng and P. Wu,
+\emph{Lieb's Permanental Dominance Conjecture for All Self-Conjugate
+Alternating Characters, Column-Heavy Symmetric Immanants, and
+Polynomial Co-Degree Shapes}, Zenodo preprint, December 10, 2026.
+\doi{10.5281/zenodo.25058819}.
+
+\bibitem{PWSupersolvable} Q. Peng and P. Wu,
+\emph{Lieb's Permanental Dominance Conjecture for All Supersolvable
+Subgroups, Hereditary Wreath Transfer, and Non-Giant Primitive Tops},
+Zenodo preprint, December 11, 2026.
+\doi{10.5281/zenodo.25069955}.
+
+\bibitem{Rodtes} K. Rodtes,
+Chollet's permanent conjecture for \(4\times 4\) matrices,
+\emph{Linear Multilinear Algebra} \textbf{72} (2024), no.~16, 2633--2638.
+\doi{10.1080/03081087.2023.2279150}.
+
+\bibitem{Shchesnovich} V. S. Shchesnovich,
+The permanent-on-top conjecture is false, \emph{Linear Algebra Appl.}
+\textbf{490} (2016), 196--201. \doi{10.1016/j.laa.2015.10.034}.
+
+\bibitem{YuAffine} Y. Yu, \emph{Lieb's permanental dominance conjecture
+for \(\AGL(1,p)\), \(\PSL(2,7)\), \(\mathrm{PGL}(2,7)\),
+dihedral groups and large \(\PSL(2,q)\), \(\mathrm{PGL}(2,q)\)},
+Zenodo preprint, December 2, 2026. \doi{10.5281/zenodo.24764429}.
+
+\bibitem{YuSix} Y. Yu, \emph{Lieb's permanental dominance conjecture
+holds for all subgroups of \(S_6\)}, Zenodo preprint, December 5, 2026.
+\doi{10.5281/zenodo.24867124}.
+
+\bibitem{YuOrbits} Y. Yu, \emph{Notes on Lieb's permanental dominance
+conjecture for groups with small or regular orbits (unreviewed)},
+Zenodo preprint, December 9, 2026. \doi{10.5281/zenodo.25021393}.
+
+\bibitem{ZhangChollet} T. Zhang,
+\emph{A solution to Chollet's permanent conjecture},
+preprint, arXiv:2612.07595, December 2026.
+\url{https://arxiv.org/abs/2612.07595}.
+
+\end{thebibliography}
+\end{document}

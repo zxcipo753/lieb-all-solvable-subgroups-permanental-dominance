@@ -1,0 +1,48 @@
+{
+  "resource_type": {"id": "publication-preprint"},
+  "title": "Lieb's Permanental Dominance Conjecture for All Solvable Subgroups of Symmetric Groups",
+  "publication_date": "2026-12-11",
+  "version": "1.0.0",
+  "publisher": "Zenodo",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Peng, Qian",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [{"scheme": "orcid", "identifier": "0009-0009-2486-2485"}]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Wu, Peiwei",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [{"scheme": "orcid", "identifier": "0009-0008-3096-1669"}]
+      },
+      "affiliations": []
+    }
+  ],
+  "description": "We prove Lieb's permanental dominance conjecture in its stronger vector-state form for every solvable subgroup H <= S_n, in every degree n >= 1, on every n x n complex Hermitian positive semidefinite matrix A of arbitrary rank (singular inputs included): M_H(A) <= per(A) I_|H|, and hence d_chi^H(A)/chi(1) <= per(A) for every irreducible character chi of H. The proof uses our companion supersolvable and hereditary transfer framework, Yair Lavi's computer-assisted order-four Schur-power theorem (invoked solely at the degree-four primitive base A_4 <= S_4 and propagated by degree induction), and the GAP PrimGrp classification of primitive solvable groups below degree 512; no four-block permanent inequality is used anywhere. For every finite group of odd order in any permutation action, the result holds unconditionally via Feit-Thompson without invoking the order-four theorem. The ninety raw-failing parameter pairs below degree 512 are discharged by: (i) a self-contained two-page, box-free proof of per(A)/prod(P_i) >= per(w) + (2/99)X + (1/12)T + (1/2178)V for S_2 wr S_4 via sequential Fock metric lifts and variational Schur compression (whose specialization to A = G + H also recovers an elementary proof of the order-four complex absolute Chollet inequality); (ii) a frame-operator induction closing 1 + a(b - 1) >= 2^(b - 1) (settling K wr S_3 for all a >= 2 and K wr S_4 for all a >= 3); (iii) exact real-orbit P_3-forest certificates proving global absolute monomial dominance for AGammaL(1,8) with slope 19/25 and for AGL(2,3) with slope 23/25; and (iv) a rank-two plane projection bound paired with exact integer-power interval covers closing G(16,10) = (S_4 x S_4) rtimes C_2, S_2 wr AGammaL(1,8), and S_2 wr AGL(2,3), together with triangle-improved transfer, eight rational block covers (including a 1024-vertex Boolean cube), and twelve primitive row-routing certificates.",
+  "rights": [{"id": "mit"}],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/zxcipo753/lieb-all-solvable-subgroups-permanental-dominance/releases/tag/v1.0.0",
+      "relation_type": {"id": "issupplementto"}
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.25069955",
+      "relation_type": {"id": "references"}
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.22976216",
+      "relation_type": {"id": "references"}
+    }
+  ]
+}
