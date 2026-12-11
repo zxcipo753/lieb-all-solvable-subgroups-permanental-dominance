@@ -5,9 +5,11 @@ Checks:
   1. Large-degree affine motion/order cutoffs: b >= 512 and ab >= 512 (exact integer checks).
   2. Every single one of the 90 raw-failing parameter pairs (a >= 1, b, Q) across all
      solvable primitive groups in degrees 2 <= b < 512 (41 primitive + 49 imprimitive).
-  3. Maps each row to its exact proof theorem in this paper (and cited Paper 3 / Lavi Thm 3.1),
-     verifying 0 uncovered rows, 0 four-block permanent dependencies, and Lavi Theorem 3.1 entered ONLY
-     at the degree-4 primitive base (A_4 <= S_4) and propagated by degree induction.
+  3. Maps each row to its exact proof theorem in this paper (and companion supersolvable Thm 1),
+     verifying 0 uncovered rows, 0 external unrefereed preprint dependencies (the degree-4 base
+     A_4 <= S_4 is proved internally in Sec 3 via the 4-piece self-contained proof of P(S_4)),
+     0 four-block permanent dependencies, and confirming that odd-order groups avoid the degree-4
+     base, real-orbit certificates, and pair-projection intervals completely.
 
 Pure Python 3 standard library; zero AST Assert nodes.
 Optional flag:
@@ -82,52 +84,52 @@ def verify_large_degree_cutoffs():
 
 
 def classify_row(a, b, idx, ch):
-    """Return (proof_route_label, direct_lavi_flag, tubbenhauer_flag) for raw-failing (a, b, idx)."""
+    """Return (proof_route_label, order_four_base_flag, four_block_flag) for raw-failing (a, b, idx)."""
     t_eq3 = improved_sum(ch, a)
     if a == 1:
         if isinstance(idx, str):
-            return ("Prime-affine supersolvable (Paper 3, Thm 1)", False, False)
+            return ("Prime-affine supersolvable (companion Thm 1)", False, False)
         if (b, idx) in ((4, 1), (4, 2)):
-            return ("Order-four Schur-power base (Lavi Thm 3.1)", True, False)
+            return ("Self-contained order-four base P(S_4) (Sec 3, Thm 2)", True, False)
         if b == 8 and idx in (1, 2):
-            return ("Real-orbit P_3-forest (Sec 5, AGammaL(1,8) slope 19/25)", False, False)
+            return ("Real-orbit P_3-forest (Sec 6, AGammaL(1,8) slope 19/25)", False, False)
         if b == 9 and 1 <= idx <= 7:
-            return ("Real-orbit P_3-forest (Sec 5, AGL(2,3) slope 23/25)", False, False)
+            return ("Real-orbit P_3-forest (Sec 6, AGL(2,3) slope 23/25)", False, False)
         if b == 16 and 1 <= idx <= 9:
-            return ("Row-routing absolute dominance (Sec 7)", False, False)
+            return ("Row-routing absolute dominance (Sec 8)", False, False)
         if (b, idx) == (16, 10):
-            return ("Grid interval certificate (Sec 6, 17 leaves)", False, False)
+            return ("Grid interval certificate (Sec 7, 17 leaves)", False, False)
         if t_eq3 <= 1:
-            return ("Triangle-improved transfer Eq. (3) (Sec 7)", False, False)
+            return ("Triangle-improved transfer (Sec 8)", False, False)
         return ("UNCOVERED", False, False)
 
     # Imprimitive a >= 2: H <= K wr Q with P(K) available by degree induction (a < ab).
     if b == 3 and idx == "h2":
-        return ("Frame-operator induction (Sec 4: 1+2a >= 4)", False, False)
+        return ("Frame-operator induction (Sec 5: 1+2a >= 4)", False, False)
     if b == 4 and idx in (1, 2):
         if a == 2:
-            return ("Box-free S_2 wr S_4 proof (Sec 3, Eq. (1))", False, False)
-        return ("Frame-operator induction (Sec 4: 1+3a >= 8)", False, False)
+            return ("Box-free S_2 wr S_4 proof (Sec 4, Thm 3)", False, False)
+        return ("Frame-operator induction (Sec 5: 1+3a >= 8)", False, False)
     if t_eq3 <= 1:
-        return ("Triangle-improved transfer Eq. (3) (Sec 7)", False, False)
+        return ("Triangle-improved transfer (Sec 8)", False, False)
     if b == 5 and idx in ("h2", "h4"):
         if a == 2:
-            return ("Boolean 1024-vertex cover (Sec 7, F_{5,4} a=2)", False, False)
-        return ("Orbit-sum rational block cover (Sec 7, F_{5,4} a>=3)", False, False)
+            return ("Boolean 1024-vertex cover (Sec 8, F_{5,4} a=2)", False, False)
+        return ("Orbit-sum rational block cover (Sec 8, F_{5,4} a>=3)", False, False)
     if b == 7 and idx in ("h3", "h6"):
-        return ("Orbit-sum rational block cover (Sec 7, F_{7,6} a>=2)", False, False)
+        return ("Orbit-sum rational block cover (Sec 8, F_{7,6} a>=2)", False, False)
     if (b, idx) == (8, 1) and a == 2:
-        return ("Orbit-sum rational block cover (Sec 7, G(8,1) a>=2)", False, False)
+        return ("Orbit-sum rational block cover (Sec 8, G(8,1) a>=2)", False, False)
     if (b, idx) == (8, 2):
         if a == 2:
-            return ("Pair-projection interval cover (Sec 6, 9 leaves)", False, False)
-        return ("Orbit-sum rational block cover (Sec 7, G(8,2) a>=3)", False, False)
+            return ("Pair-projection interval cover (Sec 7, 9 leaves)", False, False)
+        return ("Orbit-sum rational block cover (Sec 8, G(8,2) a>=3)", False, False)
     if (b, idx) == (9, 5) and a == 2:
-        return ("Orbit-sum rational block cover (Sec 7, G(9,5) a>=2)", False, False)
+        return ("Orbit-sum rational block cover (Sec 8, G(9,5) a>=2)", False, False)
     if b == 9 and idx in (6, 7):
         if a == 2:
-            return ("Pair-projection interval cover (Sec 6, 43 leaves)", False, False)
-        return ("Orbit-sum rational block cover (Sec 7, G(9,7) a>=3)", False, False)
+            return ("Pair-projection interval cover (Sec 7, 43 leaves)", False, False)
+        return ("Orbit-sum rational block cover (Sec 8, G(9,7) a>=3)", False, False)
     return ("UNCOVERED", False, False)
 
 
@@ -147,14 +149,16 @@ def verify_90_rows_offline(verbose=False):
 
     n_prim = sum(1 for r in ledger if r[0] == 1)
     n_imprim = sum(1 for r in ledger if r[0] >= 2)
-    n_lavi = sum(1 for r in ledger if r[5])
-    n_tubb = sum(1 for r in ledger if r[6])
+    n_ord4 = sum(1 for r in ledger if r[5])
+    n_fourblk = sum(1 for r in ledger if r[6])
+    odd_rows = [r for r in ledger if (r[0] % 2 == 1 and r[3] % 2 == 1)]
 
     check(len(ledger) == 90, ("expected 90 ledger rows", len(ledger)))
     check(n_prim == 41 and n_imprim == 49, ("expected 41 prim + 49 imprim", n_prim, n_imprim))
     check(not uncovered, ("UNCOVERED ROWS", uncovered))
-    check(n_lavi == 2, ("expected exactly 2 direct Lavi rows (A_4, S_4 at a=1)", n_lavi))
-    check(n_tubb == 0, ("four-block permanent dependency must be 0", n_tubb))
+    check(n_ord4 == 2, ("expected exactly 2 order-4 base rows (A_4, S_4 at a=1)", n_ord4))
+    check(n_fourblk == 0, ("four-block permanent dependency must be 0", n_fourblk))
+    check(all(not r[5] for r in odd_rows), "odd-order rows must never invoke the degree-4 base")
 
     counts = Counter((1 if r[0] == 1 else 2, r[4]) for r in ledger)
     if verbose:
@@ -163,7 +167,7 @@ def verify_90_rows_offline(verbose=False):
             print(f"  {tag} [{cnt:2d}]: {route}")
     print(
         f"PASS 90-row offline ledger: {len(ledger)} rows ({n_prim} prim + {n_imprim} imprim), "
-        f"uncovered=0, direct_lavi={n_lavi} (A_4,S_4 at b=4), four_block_dep=0"
+        f"uncovered=0, order4_internal_base={n_ord4} (A_4,S_4 at b=4), external_lavi_dep=0, four_block_dep=0"
     )
     return ledger, counts
 

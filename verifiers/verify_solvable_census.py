@@ -4,9 +4,8 @@ covers (including the 1024-vertex Boolean cube), 12 primitive row-routing interv
 certificates, and order-four tetrahedral/Gaussian-integer Fourier checks.
 
 Pure Python 3 standard library; zero AST Assert nodes; deterministic under -I -B and -O.
-Optional flags:
+Optional flag:
   --catalog PATH       Verify embedded generators against pinned GAP PrimGrp gps1.g/gps2.g.
-  --lavi-archive ZIP   Verify Lavi's Zenodo supplement (DOI 10.5281/zenodo.22976216).
 """
 import argparse
 import base64
@@ -15,7 +14,6 @@ import json
 import math
 import random
 import re
-import zipfile
 import zlib
 from ast import literal_eval
 from collections import Counter
@@ -121,37 +119,6 @@ def stream_digest(stream):
     for chunk in iter(lambda: stream.read(1024 * 1024), b""):
         digest.update(chunk)
     return digest.hexdigest()
-
-
-def check_lavi_archive(path):
-    with path.open("rb") as archive_file:
-        check(
-            stream_digest(archive_file)
-            == "8e85c86caeac2b99d001789763d9ee63d5bcaf47ff469f730a4d97e65cae2947",
-            "Lavi archive SHA-256 mismatch",
-        )
-    with zipfile.ZipFile(path) as archive:
-        manifest = "supplement/SHA256SUMS"
-        files = {entry.filename for entry in archive.infolist() if not entry.is_dir()}
-        seen = set()
-        for line in archive.read(manifest).decode().splitlines():
-            digest, relative = line.split("  ", 1)
-            name = "supplement/" + relative
-            check(name not in seen, ("duplicate manifest entry", name))
-            with archive.open(name) as data:
-                check(stream_digest(data) == digest, ("manifest digest mismatch", relative))
-            seen.add(name)
-        check(len(seen) == 277 and files == seen | {manifest}, "manifest file set mismatch")
-        reports = "supplement/reports/soules/"
-        receipt = json.loads(archive.read(reports + "summary.json"))
-        check(receipt["passed"] and len(receipt["components"]) == 6, "receipt summary mismatch")
-        for relative, digest in receipt["components"].items():
-            data = archive.read(reports + relative)
-            check(
-                hashlib.sha256(data).hexdigest() == digest and json.loads(data)["passed"],
-                ("receipt component mismatch", relative),
-            )
-    print("PASS published Lavi archive, 277 manifest files and 6 receipt components")
 
 
 def motion(p, b):
@@ -660,7 +627,7 @@ def verify_covers():
 
 def fourier_tests():
     """Exact S_4 and A_4 Fourier spectra on the unit tetrahedron over Z[sqrt(-3)] plus
-    640 Gaussian-integer Gram diagnostics (confirming sharpness of Lavi Theorem 3.1)."""
+    640 Gaussian-integer Gram diagnostics (confirming sharpness of Theorem 2)."""
     perms = list(permutations(range(4)))
     matches = [{tuple(sorted((0, i))), tuple(sorted(set(range(4)) - {0, i}))} for i in (1, 2, 3)]
     signs = [(-1) ** sum(g[i] > g[j] for i, j in combinations(range(4), 2)) for g in perms]
@@ -820,12 +787,10 @@ def remaining(hist, covers):
     print("PASS exact 7-class singleton residual + 8-pair imprimitive residual + 24-divisibility audit")
 
 
-def run_all(catalog=None, lavi_archive=None, verbose=False):
+def run_all(catalog=None, verbose=False):
     fourier_tests()
     if catalog:
         check_catalog(catalog)
-    if lavi_archive:
-        check_lavi_archive(lavi_archive)
     hist = census(verbose=verbose)
     verify_rows()
     covers = verify_covers()
@@ -835,10 +800,9 @@ def run_all(catalog=None, lavi_archive=None, verbose=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, help="directory containing pinned gps1.g and gps2.g")
-    parser.add_argument("--lavi-archive", type=Path, help="ZIP supplement from Zenodo DOI 10.5281/zenodo.22976216")
     parser.add_argument("--verbose", action="store_true", help="print full 25-row composite census")
     args = parser.parse_args()
-    run_all(catalog=args.catalog, lavi_archive=args.lavi_archive, verbose=args.verbose)
+    run_all(catalog=args.catalog, verbose=args.verbose)
     print("100% PASS [verify_solvable_census]")
 
 

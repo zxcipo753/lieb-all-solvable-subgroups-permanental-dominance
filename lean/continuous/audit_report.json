@@ -1,0 +1,166 @@
+{
+  "project": "lieb-solvable-e2e",
+  "purpose": "End-to-end Mathlib Lean 4.35.0 formalization of the continuous complex Hermitian PSD matrix engine for permanental dominance over solvable subgroups (Lieb 1966 block permanent, Marcus inequality, baselines, first-order Fock cut, frame-operator induction for wreath products K ≀ S_b, box-free pure-analytic P(S_2 ≀ S_4), and analytic P(S_3) + P(S_4) Fourier-block reduction).",
+  "timestamp_utc": "2026-12-11T01:11:04Z",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "v4.35.0",
+  "total_lean_files": 14,
+  "total_lean_lines": 10617,
+  "source_hygiene": {
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0,
+    "custom_axiom_count": 0,
+    "grep_note": "Zero occurrences in code; 4 matches of the word 'sorry' occur strictly inside module docstrings."
+  },
+  "verifiers": {
+    "lake_build": {
+      "command": "LEAN_NUM_THREADS=4 lake build",
+      "jobs": 3338,
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    "leanchecker": {
+      "command": "lake env leanchecker LiebSolvable",
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    "nanoda_bin": {
+      "version": "nanoda_bin 0.4.19",
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unpermitted_axiom_hard_error": true,
+      "lean_trust_compiler_permitted": false,
+      "exported_headline_theorems": 30,
+      "export_json_size_human": "486M",
+      "declarations_checked": 38162,
+      "wall_time_seconds": 72.262,
+      "exit_code": 0,
+      "output": "Checked 38162 declarations with no errors",
+      "status": "PASS"
+    }
+  },
+  "modules": [
+    {
+      "path": "LiebSolvable.lean",
+      "lines": 15,
+      "sha256": "26bfd0c1997f30c9cf593b95d943e5c82f60e8257774175d0edde12e4ba1c145",
+      "role": "Root library aggregator (public import of all 13 modules)"
+    },
+    {
+      "path": "LiebSolvable/LiebCore.lean",
+      "lines": 1011,
+      "sha256": "79effc4e8ea62bf98354bf2bde5ce731be744713daac9121cb71a4eb4ace876d",
+      "role": "Definitions (permanent, permWeight, orbitGram, normImmanant, HasPropertyP), Fock cut, Lieb 1966 block permanent, Marcus inequality, subgroup & direct-product heredity"
+    },
+    {
+      "path": "LiebSolvable/LiebBaselines.lean",
+      "lines": 1407,
+      "sha256": "24df53849cf5f026b6b1870e0bcbbcbe51eb4688f48fdf22371825b09de7f8b5",
+      "role": "Correlation normalization, P(S_1), P(S_2), cycle permanent lower bound, semiregular & transitive abelian P(H)"
+    },
+    {
+      "path": "LiebSolvable/FirstOrderFockCut.lean",
+      "lines": 430,
+      "sha256": "3eba28a5f4dea9e57e85325e2592995ad45eaf23fd2c4eabb1bcfa32bdfa0a04",
+      "role": "First-order Fock cut theorem (one-slot density lower bound)"
+    },
+    {
+      "path": "LiebSolvable/FrameInduction.lean",
+      "lines": 258,
+      "sha256": "612b5a984c76c528c64fb761135483cfdeb28e8b729b059c80b4811384ac6353",
+      "role": "Wreath product subgroup setup & frame-operator primitives"
+    },
+    {
+      "path": "LiebSolvable/FrameInductionStep2.lean",
+      "lines": 320,
+      "sha256": "058bbccfb3e9ad919d89c81a1abda0a3b2f99edb4da1d3201fe2edd9a0bd69e3",
+      "role": "Frame-operator spectral step & Loewner bounds"
+    },
+    {
+      "path": "LiebSolvable/FrameInductionStep3.lean",
+      "lines": 187,
+      "sha256": "1b75141693f95b74d54493f20ab3e300c780f536f3af11974b806000a3123369",
+      "role": "Fiber tensor contraction and inductive reduction step"
+    },
+    {
+      "path": "LiebSolvable/FrameInductionClosure.lean",
+      "lines": 1768,
+      "sha256": "b9bdda1d2cdc5a538f29f252aaa796ae9e096b10442b5c5b080aa40fc476d278",
+      "role": "Complete frame-operator induction theorem: P(K) + 1 + a(b-1) >= 2^(b-1) => P(K ≀ S_b), plus S_1/S_2/S_3/S_4 corollaries"
+    },
+    {
+      "path": "LiebSolvable/S2WrS4Analytic.lean",
+      "lines": 379,
+      "sha256": "a85ca0226ead70ce13741ab8850de438c4be5acb014298979f581f564f0f6ae1",
+      "role": "S_2 ≀ S_4 subgroup definition, pair invariants wrPairP/wrPairW/wrPairNormalized, row-sum reduction"
+    },
+    {
+      "path": "LiebSolvable/S2WrS4Step2.lean",
+      "lines": 281,
+      "sha256": "56f8a82b4d361fde5c66a625193af224fe51a0a873b0e8955fe2ba2521df2295",
+      "role": "12-permutation averaging algebra (Eq. (1) from ordered minorant Eq. (8)) and positive slack X, T, V"
+    },
+    {
+      "path": "LiebSolvable/S2WrS4Step3.lean",
+      "lines": 344,
+      "sha256": "15624c11f8df2f349438745c5bfec6ddae0bdf75f9b00e012f6cc79ea70ce79c",
+      "role": "Balanced pair operator spectral support, terminal 2-pair Fock bound, 3x3 matrix compression & elimination"
+    },
+    {
+      "path": "LiebSolvable/S2WrS4Complete.lean",
+      "lines": 1636,
+      "sha256": "5fb45ae6f387c5fa5e1452fcb7570ac6d591f59f03727cf21b518687c588c579",
+      "role": "Complete box-free pure-analytic P(S_2 ≀ S_4): ordered minorant (Eq. (8)), main minorant (Eq. (1)), unconditional hasPropertyP_s2WrS4"
+    },
+    {
+      "path": "LiebSolvable/PS4Analytic.lean",
+      "lines": 1009,
+      "sha256": "ff14dc57b90be2a6903e1f881a4a8197558b33db416aefe4b5064c5216ca91ff",
+      "role": "Unitary Fourier-block engine, Cholesky/word-orbit PSD theorem F_ρ(H) - det(H)I >= 0, diagonal-complement identity for n <= 4"
+    },
+    {
+      "path": "LiebSolvable/PS4Closure.lean",
+      "lines": 1572,
+      "sha256": "7cc13833e1608a64c6de0f6b8c5c54ad53f508a137b4a9d1587e610aa543a3dd",
+      "role": "Zero-Lavi analytic P(S_3), S_4 diagonal-subtraction singular-correlation reduction, full (2,2) & (2,1,1) blocks, (3,1) outside 2 < a < 3, exact window reduction"
+    }
+  ],
+  "headline_theorems_verified": [
+    "LiebSolvable.lieb_block_permanent_sum",
+    "LiebSolvable.lieb_block_permanent_finset",
+    "LiebSolvable.marcus_permanent_ineq",
+    "LiebSolvable.hasPropertyP_of_le",
+    "LiebSolvable.hasPropertyP_directProduct",
+    "LiebSolvable.hasPropertyP_of_correlation",
+    "LiebSolvable.hasPropertyP_S1",
+    "LiebSolvable.hasPropertyP_S2",
+    "LiebSolvable.cycle_permanent_ge",
+    "LiebSolvable.hasPropertyP_semiregular",
+    "LiebSolvable.hasPropertyP_abelian_transitive",
+    "LiebSolvable.first_order_fock_cut",
+    "LiebSolvable.hasPropertyP_congr_equiv",
+    "LiebSolvable.hasPropertyP_wreath_S1",
+    "LiebSolvable.hasPropertyP_wreath_step",
+    "LiebSolvable.hasPropertyP_wreath_induction",
+    "LiebSolvable.hasPropertyP_wreath_S2",
+    "LiebSolvable.hasPropertyP_wreath_S3",
+    "LiebSolvable.hasPropertyP_wreath_S4",
+    "LiebSolvable.s2WrS4_ordered_minorant",
+    "LiebSolvable.s2WrS4_main_minorant",
+    "LiebSolvable.hasPropertyP_s2WrS4",
+    "LiebSolvable.hasPropertyP_S3",
+    "LiebSolvable.fourierBlock_S4_of_singular_correlation",
+    "LiebSolvable.posSemidef_S4_of_singular_correlation",
+    "LiebSolvable.fourierBlock_match22_le_permanent",
+    "LiebSolvable.fourierBlock_stdSign211_le_permanent",
+    "LiebSolvable.fourierBlock_std31_le_permanent_of_complement",
+    "LiebSolvable.fourierBlock_std31_le_permanent_of_singular_ge3",
+    "LiebSolvable.hasPropertyP_S4_of_std31_window"
+  ],
+  "axioms_per_theorem": "ALL 30 headline theorems strictly depend only on [propext, Classical.choice, Quot.sound]",
+  "remaining_scope_note": "Within the continuous analytic engine, P(S_1), P(S_2), P(S_3), semiregular/abelian transitive P(H), Lieb 1966 block permanent, Marcus inequality, first-order Fock cut, frame-operator induction for K ≀ S_b (1 + a(b-1) >= 2^(b-1)), and box-free P(S_2 ≀ S_4) are 100% unconditional. For P(S_4), hasPropertyP_S4_of_std31_window unconditionally closes (1^4), (4), (2,2), (2,1,1), and (3,1) outside 2 < lambda_max(E) < 3, reducing full P(S_4) strictly to the single rank-2/3 singular correlation (3,1) window 2 < lambda_max(E) < 3, which is closed independently by our self-contained 4-piece proof and pure-Python exact-Q verifier verifiers/verify_ps4_hwin_master.py (not yet kernel-checked inside PS4Closure.lean)."
+}

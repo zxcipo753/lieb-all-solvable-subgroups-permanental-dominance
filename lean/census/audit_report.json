@@ -1,0 +1,1708 @@
+{
+  "axioms": {
+    "LiebSolvable.Affine8.aff8_certificate_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Affine8.aff8_group_size_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine8.aff8_orbits_lexmin_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine8.aff8_orbits_totals_ok": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Affine89.affine89_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Affine89.affine8_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Affine89.affine9_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut0_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut2_merge_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut2_s0_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut2_s1_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut3_merge_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut3_s0_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut3_s1_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut3_s2_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut4_merge_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut4_s0_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut4_s1_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut4_s2_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut5_merge_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut5_s0_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut5_s1_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut6_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_cut7_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_gen_pairs_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_group_size_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_lower1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_lower2_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_lower3_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s00_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s01_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s02_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s03_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s04_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s05_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s06_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s07_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s08_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s09_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s10_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s11_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s12_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s13_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_s14_ok": [
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_orbits_totals_ok": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_residual_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Affine9.aff9_upper_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.IntTree.brecOn.eq": [],
+    "LiebSolvable.AffineCommon.IntTree.leaf.inj": [],
+    "LiebSolvable.AffineCommon.IntTree.leaf.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.IntTree.leaf.sizeOf_spec": [],
+    "LiebSolvable.AffineCommon.IntTree.node.inj": [],
+    "LiebSolvable.AffineCommon.IntTree.node.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.IntTree.node.sizeOf_spec": [],
+    "LiebSolvable.AffineCommon.LocalAtom.D.inj": [],
+    "LiebSolvable.AffineCommon.LocalAtom.D.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.LocalAtom.D.sizeOf_spec": [],
+    "LiebSolvable.AffineCommon.LocalAtom.F.inj": [],
+    "LiebSolvable.AffineCommon.LocalAtom.F.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.LocalAtom.F.sizeOf_spec": [],
+    "LiebSolvable.AffineCommon.LocalAtom.I.inj": [],
+    "LiebSolvable.AffineCommon.LocalAtom.I.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.LocalAtom.I.sizeOf_spec": [],
+    "LiebSolvable.AffineCommon.LocalAtom.L.inj": [],
+    "LiebSolvable.AffineCommon.LocalAtom.L.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.LocalAtom.L.sizeOf_spec": [],
+    "LiebSolvable.AffineCommon.LocalAtom.M.inj": [],
+    "LiebSolvable.AffineCommon.LocalAtom.M.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.LocalAtom.M.sizeOf_spec": [],
+    "LiebSolvable.AffineCommon.LocalAtom.P.inj": [],
+    "LiebSolvable.AffineCommon.LocalAtom.P.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.LocalAtom.P.sizeOf_spec": [],
+    "LiebSolvable.AffineCommon.LocalAtom.S.inj": [],
+    "LiebSolvable.AffineCommon.LocalAtom.S.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.LocalAtom.S.sizeOf_spec": [],
+    "LiebSolvable.AffineCommon.NatTree.brecOn.eq": [],
+    "LiebSolvable.AffineCommon.NatTree.leaf.inj": [],
+    "LiebSolvable.AffineCommon.NatTree.leaf.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.NatTree.leaf.sizeOf_spec": [],
+    "LiebSolvable.AffineCommon.NatTree.node.inj": [],
+    "LiebSolvable.AffineCommon.NatTree.node.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.NatTree.node.sizeOf_spec": [],
+    "LiebSolvable.AffineCommon.P9.mk.inj": [],
+    "LiebSolvable.AffineCommon.P9.mk.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.P9.mk.sizeOf_spec": [],
+    "LiebSolvable.AffineCommon.allEdges.go._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.allEdges.go.eq_def": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.instDecidableEqIntTree.decEq._proof_1": [],
+    "LiebSolvable.AffineCommon.instDecidableEqIntTree.decEq._proof_2": [],
+    "LiebSolvable.AffineCommon.instDecidableEqIntTree.decEq._proof_3": [],
+    "LiebSolvable.AffineCommon.instDecidableEqIntTree.decEq._proof_4": [],
+    "LiebSolvable.AffineCommon.instDecidableEqIntTree.decEq._proof_5": [],
+    "LiebSolvable.AffineCommon.instDecidableEqIntTree.decEq._proof_6": [],
+    "LiebSolvable.AffineCommon.instDecidableEqIntTree.decEq._proof_7": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_1": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_10": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_11": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_12": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_13": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_14": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_15": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_16": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_17": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_18": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_19": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_2": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_20": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_21": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_22": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_23": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_24": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_25": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_26": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_27": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_28": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_29": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_3": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_30": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_31": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_32": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_33": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_34": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_35": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_36": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_37": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_38": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_39": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_4": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_40": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_41": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_42": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_43": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_44": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_45": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_46": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_47": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_48": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_49": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_5": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_50": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_51": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_52": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_53": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_54": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_55": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_56": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_57": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_58": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_59": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_6": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_60": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_7": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_8": [],
+    "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_9": [],
+    "LiebSolvable.AffineCommon.instDecidableEqNatTree.decEq._proof_1": [],
+    "LiebSolvable.AffineCommon.instDecidableEqNatTree.decEq._proof_2": [],
+    "LiebSolvable.AffineCommon.instDecidableEqNatTree.decEq._proof_3": [],
+    "LiebSolvable.AffineCommon.instDecidableEqNatTree.decEq._proof_4": [],
+    "LiebSolvable.AffineCommon.instDecidableEqNatTree.decEq._proof_5": [],
+    "LiebSolvable.AffineCommon.instDecidableEqNatTree.decEq._proof_6": [],
+    "LiebSolvable.AffineCommon.instDecidableEqNatTree.decEq._proof_7": [],
+    "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_1": [],
+    "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_10": [],
+    "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_11": [],
+    "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_3": [],
+    "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_4": [],
+    "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_5": [],
+    "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_6": [],
+    "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_7": [],
+    "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_8": [],
+    "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_9": [],
+    "LiebSolvable.AffineCommon.isEmptyChunkStream._proof_1": [
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.isEmptyChunkStream.eq_def": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.p3_path_algebra_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.sortPackedUnique.go._sparseCasesOn_1.else_eq": [
+      "propext"
+    ],
+    "LiebSolvable.AffineCommon.spectral_inverses_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Audit.affine89_spec_rfl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Audit.affine8_params_spec_rfl": [],
+    "LiebSolvable.Audit.affine9_params_spec_rfl": [],
+    "LiebSolvable.Audit.boolean_cover_meta_spec_rfl": [],
+    "LiebSolvable.Audit.bundle_spec_rfl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Audit.field_table_spec_rfl": [],
+    "LiebSolvable.Audit.frame_induction_spec_rfl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Audit.grid_wreath_spec_rfl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Audit.prime_raw_fails_spec_rfl": [],
+    "LiebSolvable.Audit.s2_wr_s4_spec_rfl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Audit.s2wrs4_constants_spec_rfl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Audit.s2wrs4_derived_constants_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Audit.solvable_census90_spec_rfl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Audit.verified_bundle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.FrameInduction.corner_le_pow2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.FrameInduction.frame_induction_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.FrameInduction.s3_base_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.FrameInduction.telescoping_identities_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.FrameInduction.threshold_theorem_ok": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.CycleConstWit.mk.inj": [],
+    "LiebSolvable.GridWreath.CycleConstWit.mk.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.CycleConstWit.mk.sizeOf_spec": [],
+    "LiebSolvable.GridWreath.LeafWit.mk.inj": [],
+    "LiebSolvable.GridWreath.LeafWit.mk.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.LeafWit.mk.sizeOf_spec": [],
+    "LiebSolvable.GridWreath.RouteClass.mk.inj": [],
+    "LiebSolvable.GridWreath.RouteClass.mk.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.RouteClass.mk.sizeOf_spec": [],
+    "LiebSolvable.GridWreath.RowWit.mk.inj": [],
+    "LiebSolvable.GridWreath.RowWit.mk.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.RowWit.mk.sizeOf_spec": [],
+    "LiebSolvable.GridWreath.corank_one_ok": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.cycle_constants_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.cycle_consts_a1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.cycle_consts_a2_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.cycle_consts_a2_p1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.cycle_consts_a2_p2_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.cycle_consts_a2_p3_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.grid_wreath_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.groups_and_routes_16_ok": [
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.groups_and_routes_8_ok": [
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.groups_and_routes_9_ok": [
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.groups_and_routes_ok": [
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.instDecidableEqCycleConstWit.decEq._proof_1": [],
+    "LiebSolvable.GridWreath.instDecidableEqCycleConstWit.decEq._proof_3": [],
+    "LiebSolvable.GridWreath.instDecidableEqCycleConstWit.decEq._proof_4": [],
+    "LiebSolvable.GridWreath.instDecidableEqCycleConstWit.decEq._proof_5": [],
+    "LiebSolvable.GridWreath.instDecidableEqCycleConstWit.decEq._proof_6": [],
+    "LiebSolvable.GridWreath.instDecidableEqCycleConstWit.decEq._proof_7": [],
+    "LiebSolvable.GridWreath.instDecidableEqCycleConstWit.decEq._proof_8": [],
+    "LiebSolvable.GridWreath.instDecidableEqLeafWit.decEq._proof_1": [],
+    "LiebSolvable.GridWreath.instDecidableEqLeafWit.decEq._proof_3": [],
+    "LiebSolvable.GridWreath.instDecidableEqLeafWit.decEq._proof_4": [],
+    "LiebSolvable.GridWreath.instDecidableEqLeafWit.decEq._proof_5": [],
+    "LiebSolvable.GridWreath.instDecidableEqLeafWit.decEq._proof_6": [],
+    "LiebSolvable.GridWreath.instDecidableEqLeafWit.decEq._proof_7": [],
+    "LiebSolvable.GridWreath.instDecidableEqRouteClass.decEq._proof_1": [],
+    "LiebSolvable.GridWreath.instDecidableEqRouteClass.decEq._proof_3": [],
+    "LiebSolvable.GridWreath.instDecidableEqRouteClass.decEq._proof_4": [],
+    "LiebSolvable.GridWreath.instDecidableEqRouteClass.decEq._proof_5": [],
+    "LiebSolvable.GridWreath.instDecidableEqRouteClass.decEq._proof_6": [],
+    "LiebSolvable.GridWreath.instDecidableEqRouteClass.decEq._proof_7": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_1": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_10": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_11": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_12": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_13": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_14": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_15": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_16": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_17": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_3": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_4": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_5": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_6": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_7": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_8": [],
+    "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_9": [],
+    "LiebSolvable.GridWreath.leaves_grid16_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.leaves_s2aff8_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.leaves_s2aff9_chain_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.leaves_s2aff9_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.leaves_s2aff9_p1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.leaves_s2aff9_p2_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.plane_projection_constants_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.GridWreath.small_endpoints_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Q.add_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Q.denominator_positive": [],
+    "LiebSolvable.Q.div_cancels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Q.eq_cross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Q.fraction_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Q.le_cross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Q.lt_cross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.Q.mul_distributes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.S2WrS4.averaging_algebra_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.S2WrS4.boundary_checks_ok": [],
+    "LiebSolvable.S2WrS4.combinatorial_counts_ok": [
+      "propext"
+    ],
+    "LiebSolvable.S2WrS4.compression_identities_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.S2WrS4.excess_coefficients_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.S2WrS4.rationalization_identities_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.S2WrS4.s2_wr_s4_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.S2WrS4.spectral_constants_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.S2WrS4.terminal_identities_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.BlockCoverRecord.mk.inj": [],
+    "LiebSolvable.SolvableCensus.BlockCoverRecord.mk.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.BlockCoverRecord.mk.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.BlockPartSpec.mk.inj": [],
+    "LiebSolvable.SolvableCensus.BlockPartSpec.mk.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.BlockPartSpec.mk.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.Mat5.mk.inj": [],
+    "LiebSolvable.SolvableCensus.Mat5.mk.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.Mat5.mk.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.booleanCube1024.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.boxFreeS2WrS4.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.frameInduction.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.gridInterval16.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.ofNat_ctorIdx": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.orbitBlockCover.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.orderFourLaviBase.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.pairProjectionAff8.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.pairProjectionAff9.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.primeAffineSupersolvable.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.realOrbitAff8.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.realOrbitAff9.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.rowRouting12.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.triangleEq26.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.ProofRoute.uncovered.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.UpperClassSpec.mk.inj": [],
+    "LiebSolvable.SolvableCensus.UpperClassSpec.mk.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.UpperClassSpec.mk.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensus.block_covers_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.boolean_cover_1024_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.comp25_0_11_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.comp25_11_5_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.comp25_16_3_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.comp25_19_1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.comp25_20_1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.comp25_21_1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.comp25_22_1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.comp25_23_1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.comp25_24_1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.composite_25_census_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_1": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_10": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_11": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_12": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_3": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_4": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_5": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_6": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_7": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_8": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_9": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockPartSpec.decEq._proof_1": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockPartSpec.decEq._proof_3": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockPartSpec.decEq._proof_4": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqBlockPartSpec.decEq._proof_5": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqMat5.decEq._proof_1": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqMat5.decEq._proof_3": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqMat5.decEq._proof_4": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqMat5.decEq._proof_5": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqMat5.decEq._proof_6": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqMat5.decEq._proof_7": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqProofRoute._proof_1": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqProofRoute._proof_2": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqUpperClassSpec.decEq._proof_1": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqUpperClassSpec.decEq._proof_3": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqUpperClassSpec.decEq._proof_4": [],
+    "LiebSolvable.SolvableCensus.instDecidableEqUpperClassSpec.decEq._proof_5": [],
+    "LiebSolvable.SolvableCensus.large_degree_cutoffs_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.ledger_90_and_residuals_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.nonfail_0_6_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.nonfail_12_4_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.nonfail_16_3_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.nonfail_19_2_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.nonfail_21_2_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.nonfail_23_1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.nonfail_24_1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.nonfail_6_6_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.nonfail_small_census_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.orbit_cover_5_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.orbit_cover_6_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.orbit_covers_0_to_4_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.prime_512_census_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.prime_cutoff_a1_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.prime_cutoff_a2_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.solvable_census_90_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.tetrahedral_fourier_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensus.triangle_transfers_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.RowLeafWit.mk.inj": [],
+    "LiebSolvable.SolvableCensusRows.RowLeafWit.mk.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.RowLeafWit.mk.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensusRows.RowParam.mk.inj": [],
+    "LiebSolvable.SolvableCensusRows.RowParam.mk.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.RowParam.mk.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensusRows.RowStepWit.mk.inj": [],
+    "LiebSolvable.SolvableCensusRows.RowStepWit.mk.injEq": [
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.RowStepWit.mk.sizeOf_spec": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowLeafWit.decEq._proof_1": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowLeafWit.decEq._proof_3": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowLeafWit.decEq._proof_4": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowLeafWit.decEq._proof_5": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowLeafWit.decEq._proof_6": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowLeafWit.decEq._proof_7": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowParam.decEq._proof_1": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowParam.decEq._proof_3": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowParam.decEq._proof_4": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowParam.decEq._proof_5": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowParam.decEq._proof_6": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_1": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_10": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_11": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_12": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_3": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_4": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_5": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_6": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_7": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_8": [],
+    "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_9": [],
+    "LiebSolvable.SolvableCensusRows.row_g16_1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g16_2_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g16_3_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g16_4_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g16_5_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g16_6_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g16_7_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g16_8_leaves1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g16_8_leaves2_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g16_8_meta_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g16_8_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g16_9_leaves1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g16_9_leaves2_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g16_9_meta_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g16_9_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g8_1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g9_1_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_g9_3_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.SolvableCensusRows.row_routing_12_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.choose.eq_1": [],
+    "LiebSolvable.choose_zero": [
+      "propext"
+    ],
+    "LiebSolvable.factorial.eq_1": [],
+    "LiebSolvable.factorial.eq_2": [],
+    "LiebSolvable.factorial.eq_def": [],
+    "LiebSolvable.factorial_succ": [],
+    "LiebSolvable.falling.eq_1": [],
+    "LiebSolvable.falling.eq_2": [],
+    "LiebSolvable.falling.eq_def": [],
+    "LiebSolvable.natPow._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.natPow.eq_def": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "build": {
+    "exit_code": 0,
+    "seconds": 0.13,
+    "warnings": 0
+  },
+  "elapsed_seconds": 2369.06,
+  "explicit_audit_targets": [
+    "LiebSolvable.Affine89.affine89_verified",
+    "LiebSolvable.Affine89.affine8_verified",
+    "LiebSolvable.Affine89.affine9_verified",
+    "LiebSolvable.AffineCommon.p3_path_algebra_ok",
+    "LiebSolvable.AffineCommon.spectral_inverses_ok",
+    "LiebSolvable.Audit.affine89_spec_rfl",
+    "LiebSolvable.Audit.affine8_params_spec_rfl",
+    "LiebSolvable.Audit.affine9_params_spec_rfl",
+    "LiebSolvable.Audit.boolean_cover_meta_spec_rfl",
+    "LiebSolvable.Audit.bundle_spec_rfl",
+    "LiebSolvable.Audit.field_table_spec_rfl",
+    "LiebSolvable.Audit.frame_induction_spec_rfl",
+    "LiebSolvable.Audit.grid_wreath_spec_rfl",
+    "LiebSolvable.Audit.prime_raw_fails_spec_rfl",
+    "LiebSolvable.Audit.s2_wr_s4_spec_rfl",
+    "LiebSolvable.Audit.s2wrs4_constants_spec_rfl",
+    "LiebSolvable.Audit.s2wrs4_derived_constants_ok",
+    "LiebSolvable.Audit.solvable_census90_spec_rfl",
+    "LiebSolvable.Audit.verified_bundle",
+    "LiebSolvable.FrameInduction.corner_le_pow2",
+    "LiebSolvable.FrameInduction.frame_induction_verified",
+    "LiebSolvable.GridWreath.grid_wreath_verified",
+    "LiebSolvable.S2WrS4.s2_wr_s4_verified",
+    "LiebSolvable.SolvableCensus.block_covers_verified",
+    "LiebSolvable.SolvableCensus.composite_25_census_ok",
+    "LiebSolvable.SolvableCensus.large_degree_cutoffs_ok",
+    "LiebSolvable.SolvableCensus.ledger_90_and_residuals_ok",
+    "LiebSolvable.SolvableCensus.nonfail_small_census_ok",
+    "LiebSolvable.SolvableCensus.prime_512_census_ok",
+    "LiebSolvable.SolvableCensus.prime_cutoff_a1_all",
+    "LiebSolvable.SolvableCensus.prime_cutoff_a2_all",
+    "LiebSolvable.SolvableCensus.solvable_census_90_verified",
+    "LiebSolvable.SolvableCensus.tetrahedral_fourier_ok",
+    "LiebSolvable.SolvableCensus.triangle_transfers_ok",
+    "LiebSolvable.SolvableCensusRows.row_routing_12_verified"
+  ],
+  "export": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bytes": 31104813,
+    "decl_counts": {
+      "axiom": 3,
+      "ctors": 263,
+      "def": 2814,
+      "opaque": 2,
+      "quot": 4,
+      "recs": 200,
+      "thm": 2657,
+      "types": 198
+    },
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "lines": 618500,
+    "seconds": 1.83,
+    "sha256": "b52607aa10c078ce84837ff1ac8d2f2ceb43974a3c32c753d2fd5468ebd1b498",
+    "targets": [
+      "LiebSolvable.Affine8.aff8_certificate_ok",
+      "LiebSolvable.Affine8.aff8_group_size_ok",
+      "LiebSolvable.Affine8.aff8_orbits_lexmin_ok",
+      "LiebSolvable.Affine8.aff8_orbits_totals_ok",
+      "LiebSolvable.Affine89.affine89_verified",
+      "LiebSolvable.Affine89.affine8_verified",
+      "LiebSolvable.Affine89.affine9_verified",
+      "LiebSolvable.Affine9.aff9_cut0_ok",
+      "LiebSolvable.Affine9.aff9_cut1_ok",
+      "LiebSolvable.Affine9.aff9_cut2_merge_ok",
+      "LiebSolvable.Affine9.aff9_cut2_s0_ok",
+      "LiebSolvable.Affine9.aff9_cut2_s1_ok",
+      "LiebSolvable.Affine9.aff9_cut3_merge_ok",
+      "LiebSolvable.Affine9.aff9_cut3_s0_ok",
+      "LiebSolvable.Affine9.aff9_cut3_s1_ok",
+      "LiebSolvable.Affine9.aff9_cut3_s2_ok",
+      "LiebSolvable.Affine9.aff9_cut4_merge_ok",
+      "LiebSolvable.Affine9.aff9_cut4_s0_ok",
+      "LiebSolvable.Affine9.aff9_cut4_s1_ok",
+      "LiebSolvable.Affine9.aff9_cut4_s2_ok",
+      "LiebSolvable.Affine9.aff9_cut5_merge_ok",
+      "LiebSolvable.Affine9.aff9_cut5_s0_ok",
+      "LiebSolvable.Affine9.aff9_cut5_s1_ok",
+      "LiebSolvable.Affine9.aff9_cut6_ok",
+      "LiebSolvable.Affine9.aff9_cut7_ok",
+      "LiebSolvable.Affine9.aff9_gen_pairs_ok",
+      "LiebSolvable.Affine9.aff9_group_size_ok",
+      "LiebSolvable.Affine9.aff9_lower1_ok",
+      "LiebSolvable.Affine9.aff9_lower2_ok",
+      "LiebSolvable.Affine9.aff9_lower3_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s00_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s01_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s02_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s03_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s04_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s05_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s06_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s07_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s08_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s09_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s10_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s11_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s12_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s13_ok",
+      "LiebSolvable.Affine9.aff9_orbits_s14_ok",
+      "LiebSolvable.Affine9.aff9_orbits_totals_ok",
+      "LiebSolvable.Affine9.aff9_residual_ok",
+      "LiebSolvable.Affine9.aff9_upper_ok",
+      "LiebSolvable.AffineCommon.IntTree.brecOn.eq",
+      "LiebSolvable.AffineCommon.IntTree.leaf.inj",
+      "LiebSolvable.AffineCommon.IntTree.leaf.injEq",
+      "LiebSolvable.AffineCommon.IntTree.leaf.sizeOf_spec",
+      "LiebSolvable.AffineCommon.IntTree.node.inj",
+      "LiebSolvable.AffineCommon.IntTree.node.injEq",
+      "LiebSolvable.AffineCommon.IntTree.node.sizeOf_spec",
+      "LiebSolvable.AffineCommon.LocalAtom.D.inj",
+      "LiebSolvable.AffineCommon.LocalAtom.D.injEq",
+      "LiebSolvable.AffineCommon.LocalAtom.D.sizeOf_spec",
+      "LiebSolvable.AffineCommon.LocalAtom.F.inj",
+      "LiebSolvable.AffineCommon.LocalAtom.F.injEq",
+      "LiebSolvable.AffineCommon.LocalAtom.F.sizeOf_spec",
+      "LiebSolvable.AffineCommon.LocalAtom.I.inj",
+      "LiebSolvable.AffineCommon.LocalAtom.I.injEq",
+      "LiebSolvable.AffineCommon.LocalAtom.I.sizeOf_spec",
+      "LiebSolvable.AffineCommon.LocalAtom.L.inj",
+      "LiebSolvable.AffineCommon.LocalAtom.L.injEq",
+      "LiebSolvable.AffineCommon.LocalAtom.L.sizeOf_spec",
+      "LiebSolvable.AffineCommon.LocalAtom.M.inj",
+      "LiebSolvable.AffineCommon.LocalAtom.M.injEq",
+      "LiebSolvable.AffineCommon.LocalAtom.M.sizeOf_spec",
+      "LiebSolvable.AffineCommon.LocalAtom.P.inj",
+      "LiebSolvable.AffineCommon.LocalAtom.P.injEq",
+      "LiebSolvable.AffineCommon.LocalAtom.P.sizeOf_spec",
+      "LiebSolvable.AffineCommon.LocalAtom.S.inj",
+      "LiebSolvable.AffineCommon.LocalAtom.S.injEq",
+      "LiebSolvable.AffineCommon.LocalAtom.S.sizeOf_spec",
+      "LiebSolvable.AffineCommon.NatTree.brecOn.eq",
+      "LiebSolvable.AffineCommon.NatTree.leaf.inj",
+      "LiebSolvable.AffineCommon.NatTree.leaf.injEq",
+      "LiebSolvable.AffineCommon.NatTree.leaf.sizeOf_spec",
+      "LiebSolvable.AffineCommon.NatTree.node.inj",
+      "LiebSolvable.AffineCommon.NatTree.node.injEq",
+      "LiebSolvable.AffineCommon.NatTree.node.sizeOf_spec",
+      "LiebSolvable.AffineCommon.P9.mk.inj",
+      "LiebSolvable.AffineCommon.P9.mk.injEq",
+      "LiebSolvable.AffineCommon.P9.mk.sizeOf_spec",
+      "LiebSolvable.AffineCommon.allEdges.go._proof_1",
+      "LiebSolvable.AffineCommon.allEdges.go.eq_def",
+      "LiebSolvable.AffineCommon.instDecidableEqIntTree.decEq._proof_1",
+      "LiebSolvable.AffineCommon.instDecidableEqIntTree.decEq._proof_2",
+      "LiebSolvable.AffineCommon.instDecidableEqIntTree.decEq._proof_3",
+      "LiebSolvable.AffineCommon.instDecidableEqIntTree.decEq._proof_4",
+      "LiebSolvable.AffineCommon.instDecidableEqIntTree.decEq._proof_5",
+      "LiebSolvable.AffineCommon.instDecidableEqIntTree.decEq._proof_6",
+      "LiebSolvable.AffineCommon.instDecidableEqIntTree.decEq._proof_7",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_1",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_10",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_11",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_12",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_13",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_14",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_15",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_16",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_17",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_18",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_19",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_2",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_20",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_21",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_22",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_23",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_24",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_25",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_26",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_27",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_28",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_29",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_3",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_30",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_31",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_32",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_33",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_34",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_35",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_36",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_37",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_38",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_39",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_4",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_40",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_41",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_42",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_43",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_44",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_45",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_46",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_47",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_48",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_49",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_5",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_50",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_51",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_52",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_53",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_54",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_55",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_56",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_57",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_58",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_59",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_6",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_60",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_7",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_8",
+      "LiebSolvable.AffineCommon.instDecidableEqLocalAtom.decEq._proof_9",
+      "LiebSolvable.AffineCommon.instDecidableEqNatTree.decEq._proof_1",
+      "LiebSolvable.AffineCommon.instDecidableEqNatTree.decEq._proof_2",
+      "LiebSolvable.AffineCommon.instDecidableEqNatTree.decEq._proof_3",
+      "LiebSolvable.AffineCommon.instDecidableEqNatTree.decEq._proof_4",
+      "LiebSolvable.AffineCommon.instDecidableEqNatTree.decEq._proof_5",
+      "LiebSolvable.AffineCommon.instDecidableEqNatTree.decEq._proof_6",
+      "LiebSolvable.AffineCommon.instDecidableEqNatTree.decEq._proof_7",
+      "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_1",
+      "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_10",
+      "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_11",
+      "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_3",
+      "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_4",
+      "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_5",
+      "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_6",
+      "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_7",
+      "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_8",
+      "LiebSolvable.AffineCommon.instDecidableEqP9.decEq._proof_9",
+      "LiebSolvable.AffineCommon.isEmptyChunkStream._proof_1",
+      "LiebSolvable.AffineCommon.isEmptyChunkStream.eq_def",
+      "LiebSolvable.AffineCommon.p3_path_algebra_ok",
+      "LiebSolvable.AffineCommon.sortPackedUnique.go._sparseCasesOn_1.else_eq",
+      "LiebSolvable.AffineCommon.spectral_inverses_ok",
+      "LiebSolvable.Audit.affine89_spec_rfl",
+      "LiebSolvable.Audit.affine8_params_spec_rfl",
+      "LiebSolvable.Audit.affine9_params_spec_rfl",
+      "LiebSolvable.Audit.boolean_cover_meta_spec_rfl",
+      "LiebSolvable.Audit.bundle_spec_rfl",
+      "LiebSolvable.Audit.field_table_spec_rfl",
+      "LiebSolvable.Audit.frame_induction_spec_rfl",
+      "LiebSolvable.Audit.grid_wreath_spec_rfl",
+      "LiebSolvable.Audit.prime_raw_fails_spec_rfl",
+      "LiebSolvable.Audit.s2_wr_s4_spec_rfl",
+      "LiebSolvable.Audit.s2wrs4_constants_spec_rfl",
+      "LiebSolvable.Audit.s2wrs4_derived_constants_ok",
+      "LiebSolvable.Audit.solvable_census90_spec_rfl",
+      "LiebSolvable.Audit.verified_bundle",
+      "LiebSolvable.FrameInduction.corner_le_pow2",
+      "LiebSolvable.FrameInduction.frame_induction_verified",
+      "LiebSolvable.FrameInduction.s3_base_ok",
+      "LiebSolvable.FrameInduction.telescoping_identities_ok",
+      "LiebSolvable.FrameInduction.threshold_theorem_ok",
+      "LiebSolvable.GridWreath.CycleConstWit.mk.inj",
+      "LiebSolvable.GridWreath.CycleConstWit.mk.injEq",
+      "LiebSolvable.GridWreath.CycleConstWit.mk.sizeOf_spec",
+      "LiebSolvable.GridWreath.LeafWit.mk.inj",
+      "LiebSolvable.GridWreath.LeafWit.mk.injEq",
+      "LiebSolvable.GridWreath.LeafWit.mk.sizeOf_spec",
+      "LiebSolvable.GridWreath.RouteClass.mk.inj",
+      "LiebSolvable.GridWreath.RouteClass.mk.injEq",
+      "LiebSolvable.GridWreath.RouteClass.mk.sizeOf_spec",
+      "LiebSolvable.GridWreath.RowWit.mk.inj",
+      "LiebSolvable.GridWreath.RowWit.mk.injEq",
+      "LiebSolvable.GridWreath.RowWit.mk.sizeOf_spec",
+      "LiebSolvable.GridWreath.corank_one_ok",
+      "LiebSolvable.GridWreath.cycle_constants_ok",
+      "LiebSolvable.GridWreath.cycle_consts_a1_ok",
+      "LiebSolvable.GridWreath.cycle_consts_a2_ok",
+      "LiebSolvable.GridWreath.cycle_consts_a2_p1_ok",
+      "LiebSolvable.GridWreath.cycle_consts_a2_p2_ok",
+      "LiebSolvable.GridWreath.cycle_consts_a2_p3_ok",
+      "LiebSolvable.GridWreath.grid_wreath_verified",
+      "LiebSolvable.GridWreath.groups_and_routes_16_ok",
+      "LiebSolvable.GridWreath.groups_and_routes_8_ok",
+      "LiebSolvable.GridWreath.groups_and_routes_9_ok",
+      "LiebSolvable.GridWreath.groups_and_routes_ok",
+      "LiebSolvable.GridWreath.instDecidableEqCycleConstWit.decEq._proof_1",
+      "LiebSolvable.GridWreath.instDecidableEqCycleConstWit.decEq._proof_3",
+      "LiebSolvable.GridWreath.instDecidableEqCycleConstWit.decEq._proof_4",
+      "LiebSolvable.GridWreath.instDecidableEqCycleConstWit.decEq._proof_5",
+      "LiebSolvable.GridWreath.instDecidableEqCycleConstWit.decEq._proof_6",
+      "LiebSolvable.GridWreath.instDecidableEqCycleConstWit.decEq._proof_7",
+      "LiebSolvable.GridWreath.instDecidableEqCycleConstWit.decEq._proof_8",
+      "LiebSolvable.GridWreath.instDecidableEqLeafWit.decEq._proof_1",
+      "LiebSolvable.GridWreath.instDecidableEqLeafWit.decEq._proof_3",
+      "LiebSolvable.GridWreath.instDecidableEqLeafWit.decEq._proof_4",
+      "LiebSolvable.GridWreath.instDecidableEqLeafWit.decEq._proof_5",
+      "LiebSolvable.GridWreath.instDecidableEqLeafWit.decEq._proof_6",
+      "LiebSolvable.GridWreath.instDecidableEqLeafWit.decEq._proof_7",
+      "LiebSolvable.GridWreath.instDecidableEqRouteClass.decEq._proof_1",
+      "LiebSolvable.GridWreath.instDecidableEqRouteClass.decEq._proof_3",
+      "LiebSolvable.GridWreath.instDecidableEqRouteClass.decEq._proof_4",
+      "LiebSolvable.GridWreath.instDecidableEqRouteClass.decEq._proof_5",
+      "LiebSolvable.GridWreath.instDecidableEqRouteClass.decEq._proof_6",
+      "LiebSolvable.GridWreath.instDecidableEqRouteClass.decEq._proof_7",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_1",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_10",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_11",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_12",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_13",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_14",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_15",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_16",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_17",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_3",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_4",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_5",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_6",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_7",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_8",
+      "LiebSolvable.GridWreath.instDecidableEqRowWit.decEq._proof_9",
+      "LiebSolvable.GridWreath.leaves_grid16_ok",
+      "LiebSolvable.GridWreath.leaves_s2aff8_ok",
+      "LiebSolvable.GridWreath.leaves_s2aff9_chain_ok",
+      "LiebSolvable.GridWreath.leaves_s2aff9_ok",
+      "LiebSolvable.GridWreath.leaves_s2aff9_p1_ok",
+      "LiebSolvable.GridWreath.leaves_s2aff9_p2_ok",
+      "LiebSolvable.GridWreath.plane_projection_constants_ok",
+      "LiebSolvable.GridWreath.small_endpoints_ok",
+      "LiebSolvable.Q.add_associative",
+      "LiebSolvable.Q.denominator_positive",
+      "LiebSolvable.Q.div_cancels",
+      "LiebSolvable.Q.eq_cross",
+      "LiebSolvable.Q.fraction_le",
+      "LiebSolvable.Q.le_cross",
+      "LiebSolvable.Q.lt_cross",
+      "LiebSolvable.Q.mul_distributes",
+      "LiebSolvable.S2WrS4.averaging_algebra_ok",
+      "LiebSolvable.S2WrS4.boundary_checks_ok",
+      "LiebSolvable.S2WrS4.combinatorial_counts_ok",
+      "LiebSolvable.S2WrS4.compression_identities_ok",
+      "LiebSolvable.S2WrS4.excess_coefficients_ok",
+      "LiebSolvable.S2WrS4.rationalization_identities_ok",
+      "LiebSolvable.S2WrS4.s2_wr_s4_verified",
+      "LiebSolvable.S2WrS4.spectral_constants_ok",
+      "LiebSolvable.S2WrS4.terminal_identities_ok",
+      "LiebSolvable.SolvableCensus.BlockCoverRecord.mk.inj",
+      "LiebSolvable.SolvableCensus.BlockCoverRecord.mk.injEq",
+      "LiebSolvable.SolvableCensus.BlockCoverRecord.mk.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.BlockPartSpec.mk.inj",
+      "LiebSolvable.SolvableCensus.BlockPartSpec.mk.injEq",
+      "LiebSolvable.SolvableCensus.BlockPartSpec.mk.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.Mat5.mk.inj",
+      "LiebSolvable.SolvableCensus.Mat5.mk.injEq",
+      "LiebSolvable.SolvableCensus.Mat5.mk.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.ProofRoute.booleanCube1024.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.ProofRoute.boxFreeS2WrS4.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.ProofRoute.frameInduction.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.ProofRoute.gridInterval16.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.ProofRoute.ofNat_ctorIdx",
+      "LiebSolvable.SolvableCensus.ProofRoute.orbitBlockCover.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.ProofRoute.orderFourLaviBase.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.ProofRoute.pairProjectionAff8.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.ProofRoute.pairProjectionAff9.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.ProofRoute.primeAffineSupersolvable.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.ProofRoute.realOrbitAff8.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.ProofRoute.realOrbitAff9.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.ProofRoute.rowRouting12.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.ProofRoute.triangleEq26.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.ProofRoute.uncovered.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.UpperClassSpec.mk.inj",
+      "LiebSolvable.SolvableCensus.UpperClassSpec.mk.injEq",
+      "LiebSolvable.SolvableCensus.UpperClassSpec.mk.sizeOf_spec",
+      "LiebSolvable.SolvableCensus.block_covers_verified",
+      "LiebSolvable.SolvableCensus.boolean_cover_1024_ok",
+      "LiebSolvable.SolvableCensus.comp25_0_11_ok",
+      "LiebSolvable.SolvableCensus.comp25_11_5_ok",
+      "LiebSolvable.SolvableCensus.comp25_16_3_ok",
+      "LiebSolvable.SolvableCensus.comp25_19_1_ok",
+      "LiebSolvable.SolvableCensus.comp25_20_1_ok",
+      "LiebSolvable.SolvableCensus.comp25_21_1_ok",
+      "LiebSolvable.SolvableCensus.comp25_22_1_ok",
+      "LiebSolvable.SolvableCensus.comp25_23_1_ok",
+      "LiebSolvable.SolvableCensus.comp25_24_1_ok",
+      "LiebSolvable.SolvableCensus.composite_25_census_ok",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_1",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_10",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_11",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_12",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_3",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_4",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_5",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_6",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_7",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_8",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockCoverRecord.decEq._proof_9",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockPartSpec.decEq._proof_1",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockPartSpec.decEq._proof_3",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockPartSpec.decEq._proof_4",
+      "LiebSolvable.SolvableCensus.instDecidableEqBlockPartSpec.decEq._proof_5",
+      "LiebSolvable.SolvableCensus.instDecidableEqMat5.decEq._proof_1",
+      "LiebSolvable.SolvableCensus.instDecidableEqMat5.decEq._proof_3",
+      "LiebSolvable.SolvableCensus.instDecidableEqMat5.decEq._proof_4",
+      "LiebSolvable.SolvableCensus.instDecidableEqMat5.decEq._proof_5",
+      "LiebSolvable.SolvableCensus.instDecidableEqMat5.decEq._proof_6",
+      "LiebSolvable.SolvableCensus.instDecidableEqMat5.decEq._proof_7",
+      "LiebSolvable.SolvableCensus.instDecidableEqProofRoute._proof_1",
+      "LiebSolvable.SolvableCensus.instDecidableEqProofRoute._proof_2",
+      "LiebSolvable.SolvableCensus.instDecidableEqUpperClassSpec.decEq._proof_1",
+      "LiebSolvable.SolvableCensus.instDecidableEqUpperClassSpec.decEq._proof_3",
+      "LiebSolvable.SolvableCensus.instDecidableEqUpperClassSpec.decEq._proof_4",
+      "LiebSolvable.SolvableCensus.instDecidableEqUpperClassSpec.decEq._proof_5",
+      "LiebSolvable.SolvableCensus.large_degree_cutoffs_ok",
+      "LiebSolvable.SolvableCensus.ledger_90_and_residuals_ok",
+      "LiebSolvable.SolvableCensus.nonfail_0_6_ok",
+      "LiebSolvable.SolvableCensus.nonfail_12_4_ok",
+      "LiebSolvable.SolvableCensus.nonfail_16_3_ok",
+      "LiebSolvable.SolvableCensus.nonfail_19_2_ok",
+      "LiebSolvable.SolvableCensus.nonfail_21_2_ok",
+      "LiebSolvable.SolvableCensus.nonfail_23_1_ok",
+      "LiebSolvable.SolvableCensus.nonfail_24_1_ok",
+      "LiebSolvable.SolvableCensus.nonfail_6_6_ok",
+      "LiebSolvable.SolvableCensus.nonfail_small_census_ok",
+      "LiebSolvable.SolvableCensus.orbit_cover_5_ok",
+      "LiebSolvable.SolvableCensus.orbit_cover_6_ok",
+      "LiebSolvable.SolvableCensus.orbit_covers_0_to_4_ok",
+      "LiebSolvable.SolvableCensus.prime_512_census_ok",
+      "LiebSolvable.SolvableCensus.prime_cutoff_a1_all",
+      "LiebSolvable.SolvableCensus.prime_cutoff_a2_all",
+      "LiebSolvable.SolvableCensus.solvable_census_90_verified",
+      "LiebSolvable.SolvableCensus.tetrahedral_fourier_ok",
+      "LiebSolvable.SolvableCensus.triangle_transfers_ok",
+      "LiebSolvable.SolvableCensusRows.RowLeafWit.mk.inj",
+      "LiebSolvable.SolvableCensusRows.RowLeafWit.mk.injEq",
+      "LiebSolvable.SolvableCensusRows.RowLeafWit.mk.sizeOf_spec",
+      "LiebSolvable.SolvableCensusRows.RowParam.mk.inj",
+      "LiebSolvable.SolvableCensusRows.RowParam.mk.injEq",
+      "LiebSolvable.SolvableCensusRows.RowParam.mk.sizeOf_spec",
+      "LiebSolvable.SolvableCensusRows.RowStepWit.mk.inj",
+      "LiebSolvable.SolvableCensusRows.RowStepWit.mk.injEq",
+      "LiebSolvable.SolvableCensusRows.RowStepWit.mk.sizeOf_spec",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowLeafWit.decEq._proof_1",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowLeafWit.decEq._proof_3",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowLeafWit.decEq._proof_4",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowLeafWit.decEq._proof_5",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowLeafWit.decEq._proof_6",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowLeafWit.decEq._proof_7",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowParam.decEq._proof_1",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowParam.decEq._proof_3",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowParam.decEq._proof_4",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowParam.decEq._proof_5",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowParam.decEq._proof_6",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_1",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_10",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_11",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_12",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_3",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_4",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_5",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_6",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_7",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_8",
+      "LiebSolvable.SolvableCensusRows.instDecidableEqRowStepWit.decEq._proof_9",
+      "LiebSolvable.SolvableCensusRows.row_g16_1_ok",
+      "LiebSolvable.SolvableCensusRows.row_g16_2_ok",
+      "LiebSolvable.SolvableCensusRows.row_g16_3_ok",
+      "LiebSolvable.SolvableCensusRows.row_g16_4_ok",
+      "LiebSolvable.SolvableCensusRows.row_g16_5_ok",
+      "LiebSolvable.SolvableCensusRows.row_g16_6_ok",
+      "LiebSolvable.SolvableCensusRows.row_g16_7_ok",
+      "LiebSolvable.SolvableCensusRows.row_g16_8_leaves1_ok",
+      "LiebSolvable.SolvableCensusRows.row_g16_8_leaves2_ok",
+      "LiebSolvable.SolvableCensusRows.row_g16_8_meta_ok",
+      "LiebSolvable.SolvableCensusRows.row_g16_8_ok",
+      "LiebSolvable.SolvableCensusRows.row_g16_9_leaves1_ok",
+      "LiebSolvable.SolvableCensusRows.row_g16_9_leaves2_ok",
+      "LiebSolvable.SolvableCensusRows.row_g16_9_meta_ok",
+      "LiebSolvable.SolvableCensusRows.row_g16_9_ok",
+      "LiebSolvable.SolvableCensusRows.row_g8_1_ok",
+      "LiebSolvable.SolvableCensusRows.row_g9_1_ok",
+      "LiebSolvable.SolvableCensusRows.row_g9_3_ok",
+      "LiebSolvable.SolvableCensusRows.row_routing_12_verified",
+      "LiebSolvable.choose.eq_1",
+      "LiebSolvable.choose_zero",
+      "LiebSolvable.factorial.eq_1",
+      "LiebSolvable.factorial.eq_2",
+      "LiebSolvable.factorial.eq_def",
+      "LiebSolvable.factorial_succ",
+      "LiebSolvable.falling.eq_1",
+      "LiebSolvable.falling.eq_2",
+      "LiebSolvable.falling.eq_def",
+      "LiebSolvable.natPow._proof_1",
+      "LiebSolvable.natPow.eq_def"
+    ],
+    "total_exported_decls": 6141
+  },
+  "external_packages": [],
+  "file_count": 78,
+  "forbidden_constructs": 0,
+  "leanchecker-paranoid_from_export": {
+    "exit_code": 0,
+    "output": "Lean default kernel accepts the solution",
+    "seconds": 763.0
+  },
+  "leanchecker_fresh": {
+    "exit_code": 0,
+    "output": "",
+    "seconds": 733.34
+  },
+  "leanchecker_from_export": {
+    "exit_code": 0,
+    "output": "Lean default kernel accepts the solution",
+    "seconds": 585.21
+  },
+  "nanoda_bin": {
+    "declarations": 6141,
+    "errors": 0,
+    "exit_code": 0,
+    "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 6141 declarations with no errors",
+    "seconds": 277.54,
+    "threads": 2
+  },
+  "per_file_lines": {
+    "LiebSolvable.lean": 2,
+    "LiebSolvable/Affine8Affine9.lean": 146,
+    "LiebSolvable/Affine8Cert.lean": 15,
+    "LiebSolvable/Affine8Data.lean": 193,
+    "LiebSolvable/Affine8Orbits.lean": 21,
+    "LiebSolvable/Affine9Cut2.lean": 25,
+    "LiebSolvable/Affine9Cut3.lean": 30,
+    "LiebSolvable/Affine9Cut4.lean": 30,
+    "LiebSolvable/Affine9Cut5.lean": 25,
+    "LiebSolvable/Affine9CutSmall.lean": 28,
+    "LiebSolvable/Affine9Data.lean": 1348,
+    "LiebSolvable/Affine9Lower1.lean": 612,
+    "LiebSolvable/Affine9Lower2.lean": 612,
+    "LiebSolvable/Affine9Lower3.lean": 612,
+    "LiebSolvable/Affine9LowerCore.lean": 82,
+    "LiebSolvable/Affine9Orb00.lean": 22,
+    "LiebSolvable/Affine9Orb01.lean": 13,
+    "LiebSolvable/Affine9Orb02.lean": 13,
+    "LiebSolvable/Affine9Orb03.lean": 13,
+    "LiebSolvable/Affine9Orb04.lean": 13,
+    "LiebSolvable/Affine9Orb05.lean": 13,
+    "LiebSolvable/Affine9Orb06.lean": 13,
+    "LiebSolvable/Affine9Orb07.lean": 13,
+    "LiebSolvable/Affine9Orb08.lean": 13,
+    "LiebSolvable/Affine9Orb09.lean": 13,
+    "LiebSolvable/Affine9Orb10.lean": 13,
+    "LiebSolvable/Affine9Orb11.lean": 13,
+    "LiebSolvable/Affine9Orb12.lean": 13,
+    "LiebSolvable/Affine9Orb13.lean": 13,
+    "LiebSolvable/Affine9Orb14.lean": 13,
+    "LiebSolvable/Affine9Residual.lean": 73,
+    "LiebSolvable/Affine9Tables.lean": 1219,
+    "LiebSolvable/Affine9Upper.lean": 54,
+    "LiebSolvable/AffineCommon.lean": 1035,
+    "LiebSolvable/AffineSpectralData.lean": 71,
+    "LiebSolvable/Audit.lean": 145,
+    "LiebSolvable/FrameInduction.lean": 84,
+    "LiebSolvable/GridWreathCore.lean": 451,
+    "LiebSolvable/GridWreathCycles.lean": 41,
+    "LiebSolvable/GridWreathData.lean": 913,
+    "LiebSolvable/GridWreathIntervals.lean": 28,
+    "LiebSolvable/GridWreathLeaves16_8.lean": 17,
+    "LiebSolvable/GridWreathLeaves9.lean": 33,
+    "LiebSolvable/RatExact.lean": 87,
+    "LiebSolvable/S2WrS4Rational.lean": 160,
+    "LiebSolvable/SolvableCensus90.lean": 141,
+    "LiebSolvable/SolvableCensusBoolCover.lean": 23,
+    "LiebSolvable/SolvableCensusComp25.lean": 30,
+    "LiebSolvable/SolvableCensusComp25A.lean": 57,
+    "LiebSolvable/SolvableCensusComp25B.lean": 9,
+    "LiebSolvable/SolvableCensusComp25C.lean": 9,
+    "LiebSolvable/SolvableCensusComp25C2.lean": 9,
+    "LiebSolvable/SolvableCensusComp25C3.lean": 9,
+    "LiebSolvable/SolvableCensusComp25D.lean": 10,
+    "LiebSolvable/SolvableCensusComp25E.lean": 9,
+    "LiebSolvable/SolvableCensusComp25E2.lean": 9,
+    "LiebSolvable/SolvableCensusCoset27.lean": 73,
+    "LiebSolvable/SolvableCensusCovers.lean": 292,
+    "LiebSolvable/SolvableCensusCovers5.lean": 10,
+    "LiebSolvable/SolvableCensusCovers6.lean": 110,
+    "LiebSolvable/SolvableCensusCutoffs.lean": 525,
+    "LiebSolvable/SolvableCensusData.lean": 435,
+    "LiebSolvable/SolvableCensusNonFail.lean": 30,
+    "LiebSolvable/SolvableCensusNonFailA.lean": 15,
+    "LiebSolvable/SolvableCensusNonFailB.lean": 10,
+    "LiebSolvable/SolvableCensusNonFailB2.lean": 10,
+    "LiebSolvable/SolvableCensusNonFailB3.lean": 10,
+    "LiebSolvable/SolvableCensusNonFailC.lean": 10,
+    "LiebSolvable/SolvableCensusNonFailD1.lean": 10,
+    "LiebSolvable/SolvableCensusNonFailD2.lean": 123,
+    "LiebSolvable/SolvableCensusRows12A.lean": 174,
+    "LiebSolvable/SolvableCensusRows12B.lean": 10,
+    "LiebSolvable/SolvableCensusRows12C.lean": 19,
+    "LiebSolvable/SolvableCensusRows12C2.lean": 20,
+    "LiebSolvable/SolvableCensusRows12D.lean": 54,
+    "LiebSolvable/SolvableCensusRows12D1.lean": 51,
+    "LiebSolvable/SolvableCensusRowsData.lean": 1051,
+    "LiebSolvable/SpecGate.lean": 30
+  },
+  "public_theorems": 427,
+  "source_sha256": {
+    "LiebSolvable.lean": "88ded4a32a2cd3324b7473085e8e2c27d4e56f82199e8b6483b46197e54102e4",
+    "LiebSolvable/Affine8Affine9.lean": "fa830e6323a0ef7fc63e9caff9ac12df528e95f5a9e2c17d0c9c72277e3581ad",
+    "LiebSolvable/Affine8Cert.lean": "f66d4223dbad91fbfd4ac4bd413dcfa369dffa4aefc3934cf4ff1068c4d7a24b",
+    "LiebSolvable/Affine8Data.lean": "fcd21cf5aa8152cf846d9738085b494f73b9c1f107da1b65be37a25e5b534ad8",
+    "LiebSolvable/Affine8Orbits.lean": "750a7fe1942c57112a30edccf322ffa829bc8c802f0f3b4c9389830952639556",
+    "LiebSolvable/Affine9Cut2.lean": "556824ecab0e6924b49e710287c490649e4541f0a7fbb4b08ed651667e6ab9d6",
+    "LiebSolvable/Affine9Cut3.lean": "a635e27063e151ca4561724431eb306c0b846ff694633fd78dc5e0f8a7fa6e17",
+    "LiebSolvable/Affine9Cut4.lean": "30b58bc2742e1fb273514c1260d30521a44ea6d2b4c686580d4cb6c4e7de4b11",
+    "LiebSolvable/Affine9Cut5.lean": "8d653169be1483d80fcf7f99825ca034d81c4968e150519942a59aa200800258",
+    "LiebSolvable/Affine9CutSmall.lean": "546c9847afe2e8fee94483a86852d345fe1a9b07e03cd06b01c23ec2c8e3b545",
+    "LiebSolvable/Affine9Data.lean": "0143e0f35115dba67ac1fb6e2e3cf0ee8b0d140a34d775076c6f04acb14669f1",
+    "LiebSolvable/Affine9Lower1.lean": "fb51cd5dd152178cc0efb940249286a5ab4aaf7dd2ea68f04767b8fa298cdd97",
+    "LiebSolvable/Affine9Lower2.lean": "80eee34e73faa8ae7e1d8e1ecabb289c578e016c87bd1ce58822bfdb4abf0b8f",
+    "LiebSolvable/Affine9Lower3.lean": "dd05fcb86166a1bbee7fed1562a6ac76a1c1c47a508fdc25b01435a93f4dea4e",
+    "LiebSolvable/Affine9LowerCore.lean": "469b03018d721120207690e608985177f104781965b248f6350df1b1a5b2a3c1",
+    "LiebSolvable/Affine9Orb00.lean": "220fd52fc5cc3b8247f3902142b4cdd1003db4b3a7c386e1041b01b3a0920787",
+    "LiebSolvable/Affine9Orb01.lean": "aa63a1a266857926594a56fe8fbff95c3b6f863f1434b8deb11bee23aacde8ea",
+    "LiebSolvable/Affine9Orb02.lean": "c28eddae304e4b67a196fcc7d0e21a641756be84e2c2ea4b90b186ef4772a2e8",
+    "LiebSolvable/Affine9Orb03.lean": "6dd1d8d658507b8ab301a4a356c07d8dc1f88f258eb6c1d7fc90b8b31c5149ae",
+    "LiebSolvable/Affine9Orb04.lean": "1a1f1e94b40aebc1c33a3bdc46c9f5a309d45a8dd487476f6f49da6a1e93e9e7",
+    "LiebSolvable/Affine9Orb05.lean": "d8d9d6e2c63c62009a227fc755f3918a774e50a46bf75904c9b7461e3f885cdd",
+    "LiebSolvable/Affine9Orb06.lean": "ad518fdcf1b0342af790cccdc315de0fa3f70884651f77389fbf971604852d3b",
+    "LiebSolvable/Affine9Orb07.lean": "5bf58442a2aa3641c1967e01978989cff03279161243f9d42d673deb7e58f246",
+    "LiebSolvable/Affine9Orb08.lean": "c7b643b17fa1ad1f8ac2ebdf68c97ff92f5180084d4e86e52bd56a7fbab88e15",
+    "LiebSolvable/Affine9Orb09.lean": "2a75b2da4389128e7852201bcacc2143f25f13ecdfdc84558716f7702c0b56d0",
+    "LiebSolvable/Affine9Orb10.lean": "0c95291ea4bb807655484dfd1a46126119b55d5079c84bf76043919bbe75bb90",
+    "LiebSolvable/Affine9Orb11.lean": "c11783f0555046b4227d512fc8d12cd12e2798347f6dc5b6ad92998d3020d951",
+    "LiebSolvable/Affine9Orb12.lean": "4f693ba36f9a02ce719ea552108aae1cf7620dcaa34464d198049a8ae83a9ae4",
+    "LiebSolvable/Affine9Orb13.lean": "5ce28520dd5d137d82b5945c4a883ef4ea93035bb41ca84279316386228421dc",
+    "LiebSolvable/Affine9Orb14.lean": "b99919b9d9d81a6766a5a88237f5de8c631b4a68823532e626bfd7cf34a8aefe",
+    "LiebSolvable/Affine9Residual.lean": "7a448d4f57e0efd6315d3f222b7fdaf6df144d0bf18cfa07e84c08f081b3955d",
+    "LiebSolvable/Affine9Tables.lean": "f002c3b027aff0be8dbc38a8d99461e116110682d21d2ca82c606d210f57c916",
+    "LiebSolvable/Affine9Upper.lean": "d78529732f059b46b8330d11d9fd498e9da4497b9e8fd9ac29330c8557f29e12",
+    "LiebSolvable/AffineCommon.lean": "634e101bc58355d18cdecb04f62dc59f2fac06101a0daff10bd761b212cbba7a",
+    "LiebSolvable/AffineSpectralData.lean": "71e4d29580e12e840ffdcb30c49bee5a8a9a6d42799e32da3986f1526d2d1788",
+    "LiebSolvable/Audit.lean": "fd4f0e0521e5b64118d2e8a11261dfbf1513672e24a8f50095459a3706b37c44",
+    "LiebSolvable/FrameInduction.lean": "731e431fe5404a4c7d2e7590892cb31a4e5e3fcc03cd18aeb42163146af1d7eb",
+    "LiebSolvable/GridWreathCore.lean": "7cf2fd9cc13964cf92b1821bb3eae6c3bef0651e3d7125d4b0cc5ee7caa1d010",
+    "LiebSolvable/GridWreathCycles.lean": "39e753a60de37a627175372f5b5bd288c9c6652936d077377211172d33ed28e4",
+    "LiebSolvable/GridWreathData.lean": "6d21eb53b5f5ccd04b69becdfd3bfda8f65bd4cd01f5d54a1f531a1587fedea0",
+    "LiebSolvable/GridWreathIntervals.lean": "9e4487644fdac14735d17053d64f24da163cba2fe1ffc37c3ed8076f7b68b190",
+    "LiebSolvable/GridWreathLeaves16_8.lean": "f85f974eb4a47bd63d99b4d303f840d499c3fe950f9baad978bd9c0611a3f770",
+    "LiebSolvable/GridWreathLeaves9.lean": "61ee2375cfbf47d3fc731a95ccb42e927612108b49ac61cfa4be591563a3ee2e",
+    "LiebSolvable/RatExact.lean": "f92c391c291d76ad0c7f07e6da82ef724dc98f72d15dd31d802eecefe92856b0",
+    "LiebSolvable/S2WrS4Rational.lean": "e43a95559020430f314cfd7e332a1ca4803548adb5b6ab7bfcc5863b99a9e294",
+    "LiebSolvable/SolvableCensus90.lean": "6976f066c8b43c74f89cbf5e056522a49714a5b4ba38953fefe46668e7b5a977",
+    "LiebSolvable/SolvableCensusBoolCover.lean": "83f2fc14e4645b8c01c08c3bdb4d606f2df8366a817100a522dd881423512ae9",
+    "LiebSolvable/SolvableCensusComp25.lean": "b45d15f443ade08f8d24084b4de202e46be78d779ccf8000881f50f38dbe4e41",
+    "LiebSolvable/SolvableCensusComp25A.lean": "4d5e9015f2ca802dffeccfc26dc7215a5496d37267f12655ae038b5a38f53aa2",
+    "LiebSolvable/SolvableCensusComp25B.lean": "d1901f0bdb4930f2df167acc05fde5a00f1c70a84956bacc6daf8950e880091c",
+    "LiebSolvable/SolvableCensusComp25C.lean": "8ec4fd0eab1b05fa042a20f953d6da3bd6926fdee047681d65d2b503011a2db4",
+    "LiebSolvable/SolvableCensusComp25C2.lean": "2c9f27db715cce061d84cdf80bd0c98ac0069b823e003cd8227f305ca1646ea8",
+    "LiebSolvable/SolvableCensusComp25C3.lean": "10c759c88dff4634423cbb7f4f2a9c1bad774c9ffb802d9da6795d9fa27b1d52",
+    "LiebSolvable/SolvableCensusComp25D.lean": "a80543e33e14784a3af0c163279dbeab2ce4aa6ea882f82339f5df77e73aee85",
+    "LiebSolvable/SolvableCensusComp25E.lean": "07da3aac1ac42bf8c64ae532b4b509c5913f2f4f67539072b183b4ea510689bc",
+    "LiebSolvable/SolvableCensusComp25E2.lean": "a50eae14dc924ce26889a61f9f2cda48a3e47c8a7fa178b34b6312e4a75a5d52",
+    "LiebSolvable/SolvableCensusCoset27.lean": "cbbda20b59f4bfedfc1a67cfad7d3360995a6b31a1364bbb0cea2fcd332f3cf1",
+    "LiebSolvable/SolvableCensusCovers.lean": "fda14c045c98e9b8c964876f5c5b4131dfd9d886cde6220a91600db7bcfe2103",
+    "LiebSolvable/SolvableCensusCovers5.lean": "299b250feecb317480ae2d1856279504c8943f365ed0fe512c9d62a005389666",
+    "LiebSolvable/SolvableCensusCovers6.lean": "765ce6fa932f49c46eece40792827c1ec6ec2e72e189b2340bfa1ea4373d39a8",
+    "LiebSolvable/SolvableCensusCutoffs.lean": "c34b5de6e82f3c1cd4e8e7cb3f3f958de3705b4b99ea6876ac5042049c5c2633",
+    "LiebSolvable/SolvableCensusData.lean": "ca7329bfbd379c6de8411280a333266590e3b585ca44ad3b3ee7bf5d955969d9",
+    "LiebSolvable/SolvableCensusNonFail.lean": "0d03d2a42cf1d39ccdaae3ac68bfb8691f644ecd78c1f5420cc0d4364776826e",
+    "LiebSolvable/SolvableCensusNonFailA.lean": "f191290dfe9cd6879a214ba5ad637f205056a1cce74bd97900e1b720239df0aa",
+    "LiebSolvable/SolvableCensusNonFailB.lean": "6cb9ec2290477f21ffba0a6c1ba0fc033c046634e2e0ce9c96c64cdb3d1402a5",
+    "LiebSolvable/SolvableCensusNonFailB2.lean": "f08c8675626c2dbbef805157ba51ac661062cf1f3b4a511785025ee6a8539cd5",
+    "LiebSolvable/SolvableCensusNonFailB3.lean": "32665bc524e8ea6c73f4a255c18dfa4c06448acce5de3806492b25e494289ed6",
+    "LiebSolvable/SolvableCensusNonFailC.lean": "62f2d87efcf336c795cbd12227d472cac91540d61defbc2c0ac9d90ba7b91817",
+    "LiebSolvable/SolvableCensusNonFailD1.lean": "8bc2ec2cb2248c4f242f0f3f4de2af4a3e05c382424c4b96a3974e9a1877b9db",
+    "LiebSolvable/SolvableCensusNonFailD2.lean": "421cdd8f942f24dd8a5ebef9ae00a657c9694dc1aa1d2dafa70737bb4d372a03",
+    "LiebSolvable/SolvableCensusRows12A.lean": "e5f1e107c4ca79bdc04f729618440fd6e9dd9a951fe4ea596dcd71508f0e22d7",
+    "LiebSolvable/SolvableCensusRows12B.lean": "d62800b62afc3f8f6cacb638a83af92149498b208deb9e9a477d6f6bd13e2be3",
+    "LiebSolvable/SolvableCensusRows12C.lean": "4fb884a0325a051560d254aee6e87d9ebbcc65b768b2e5ee53cc2ffb380b1ba8",
+    "LiebSolvable/SolvableCensusRows12C2.lean": "8549491d12b9779a4f5f0db8a91a58017e3d2e702336d9b5e0f97ce59681bda2",
+    "LiebSolvable/SolvableCensusRows12D.lean": "ec1b821eb08825a1601f0b64cfc0aabc49efec166a5a6427ab0e78f6888bffa8",
+    "LiebSolvable/SolvableCensusRows12D1.lean": "8a2214199278358b9e68db9e3c0d8e85e633b0e993460b81c7e91cf51ff2ca06",
+    "LiebSolvable/SolvableCensusRowsData.lean": "1d28c019f8ae82b49bb9003ebfcd7697554ccb592c0438a9fcf51d48864ee4b4",
+    "LiebSolvable/SpecGate.lean": "cedd77cef25e08a71bd6d53333aafd78c7c59a5ee94965d58f309a2dfcf3fa2b"
+  },
+  "total_lines": 11783
+}

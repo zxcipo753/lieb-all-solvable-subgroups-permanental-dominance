@@ -1,0 +1,12 @@
+name = "lieb_solvable"
+version = "0.1.0"
+defaultTargets = ["LiebSolvable"]
+moreLeanArgs = ["-M4096"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "LiebSolvable"

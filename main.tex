@@ -26,8 +26,14 @@
 \DeclareMathOperator{\im}{im}
 \DeclareMathOperator{\ran}{ran}
 \DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Gram}{Gram}
+\DeclareMathOperator{\proj}{proj}
 
 \newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
@@ -39,6 +45,7 @@
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\bra}[1]{\langle #1\rvert}
 \newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
+\newcommand{\code}[1]{{\ttfamily\nolinkurl{#1}}}
 
 \hypersetup{
  pdftitle={Lieb's Permanental Dominance Conjecture for All Solvable Subgroups of Symmetric Groups},
@@ -59,48 +66,51 @@ for All Solvable Subgroups of Symmetric Groups}
 We prove Lieb's permanental dominance conjecture in its stronger
 vector-state form for every solvable subgroup \(H\le S_n\), in every
 degree \(n\ge 1\), on every \(n\times n\) complex Hermitian positive
-semidefinite matrix \(A\) of arbitrary rank (singular inputs included).
-Specifically, for every unitary representation \(\rho\) of \(H\) and
-every vector \(v\),
+semidefinite matrix \(A\) of arbitrary rank (singular inputs included):
+for every unitary representation \(\rho\) of \(H\) and every vector
+\(v\),
 \[
  \ip{v}{\sum_{g\in H}\Bigl(\prod_{i=1}^n A_{i,g(i)}\Bigr)\rho(g)\,v}
  \;\le\; \per(A)\,\norm{v}^2,
 \]
-and taking normalized traces yields
-\(d_\chi^H(A)/\chi(1)\le \per(A)\) for every irreducible character
-\(\chi\) of \(H\). The proof uses the supersolvable and hereditary
-transfer framework of our companion paper, Yair Lavi's computer-assisted
-order-four Schur-power theorem (invoked solely at the degree-four
-primitive base \(A_4\le S_4\) and propagated by degree induction), and
-the GAP \texttt{PrimGrp} classification of primitive solvable groups
-below degree \(512\); no four-block permanent inequality is used
-anywhere. For every finite group of odd order in every permutation
-action, the theorem follows unconditionally via Feit--Thompson without
-invoking the order-four theorem at all.
+yielding \(d_\chi^H(A)/\chi(1)\le \per(A)\) for all
+\(\chi\in\mathrm{Irr}(H)\). The proof is self-contained at order four---
+eliminating any dependence on external unrefereed preprints---and uses
+only our companion supersolvable and hereditary transfer framework with
+the GAP \texttt{PrimGrp} classification below degree \(512\); no
+four-block permanent inequality is used anywhere. For every finite group
+of odd order in any permutation action, the result follows via
+Feit--Thompson without the order-four, real-orbit, or pair-projection
+certificates.
 
 The all-degree reduction isolates ninety parameter pairs below degree
-\(512\), which are discharged by four main analytic and exact-rational
-ingredients: (i)~a self-contained two-page, box-free proof of absolute
-block-permanent dominance for \(S_2\wr S_4\) via sequential Fock metric
-lifts and variational Schur compression,
+\(512\), discharged by five main ingredients: (i)~a self-contained proof
+of \(\Prop(S_4)\) (and \(\Prop(S_3)\)) reducing to the singular window
+\(\mathcal{W}_4=\{\det E=0,\;2<\lambda_{\max}(E)<3\}\) via diagonal
+subtraction, a diagonal-complement identity, and exact trace bounds, then
+closing \(\mathcal{W}_4\) by two computer-free collars and two
+exact-rational degree-\(6\) Hermitian matrix SOS certificates (\(229\)
+blocks, \(2{,}592\) positive \(LDL^\top\) pivots); (ii)~a two-page,
+box-free proof for \(S_2\wr S_4\) via sequential Fock metric lifts and
+variational Schur compression,
 \[
  \frac{\per(A)}{\prod_{i=0}^3 P_i}
  \;\ge\; \per(w)+\frac{2}{99}X+\frac{1}{12}T+\frac{1}{2178}V,
 \]
-whose specialization to orthogonal direct sums \(A=G\oplus H\) also
-recovers a short box-free proof of the order-four complex absolute
-Chollet inequality; (ii)~a frame-operator induction showing that
-\(1+a(b-1)\ge 2^{b-1}\) propagates the vector-state bound from
-\(L\le S_a\) to \(L\wr S_b\) (closing \(K\wr S_3\) for all \(a\ge 2\)
-and \(K\wr S_4\) for all \(a\ge 3\)); (iii)~exact real-orbit
-\(P_3\)-forest certificates proving global absolute monomial dominance
-for \(\AGammaL(1,8)\) with slope \(19/25\) and for \(\AGL(2,3)\) with
-slope \(23/25\); and (iv)~a rank-two plane projection bound paired with
-exact rational interval certificates closing the \(16\)-point product
-grid \(G(16,10)=(S_4\times S_4)\rtimes C_2\), \(S_2\wr\AGammaL(1,8)\),
-and \(S_2\wr\AGL(2,3)\), together with triangle-improved transfer, eight
-rational block covers (including a \(1024\)-vertex Boolean cube), and
-twelve primitive row-routing certificates.
+recovering order-four complex absolute Chollet on \(A=G\oplus H\);
+(iii)~a frame-operator induction showing \(1+a(b-1)\ge 2^{b-1}\)
+propagates \(\Prop\) from \(L\le S_a\) to \(L\wr S_b\) (closing
+\(K\wr S_3\) for \(a\ge 2\) and \(K\wr S_4\) for \(a\ge 3\));
+(iv)~exact real-orbit \(P_3\)-forest slopes \(19/25\) for
+\(\AGammaL(1,8)\) and \(23/25\) for \(\AGL(2,3)\); and (v)~rank-two
+plane projection interval covers for \(G(16,10)=(S_4\times S_4)\rtimes C_2\),
+\(S_2\wr\AGammaL(1,8)\), and \(S_2\wr\AGL(2,3)\), plus triangle-improved
+transfer, eight rational block covers (including a \(1024\)-vertex
+Boolean cube), and twelve row-routing certificates. A standalone
+pure-Python suite verifies all rational certificates, and a dual-layer
+Lean~4 formalization (\(44{,}303\) Rust \texttt{nanoda\_bin}-checked
+declarations) formalizes the continuous PSD wreath/operator engine up to
+\(\mathcal{W}_4\) and the \(90\)-row census layer.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -151,9 +161,11 @@ cycle permanent bound (not from Schur's determinant inequality; see
 Section~\ref{sec:prelim}). For \(H=S_3\), Bapat and
 Sunder~\cite{BapatSunder} established \(\Prop(S_3)\) (which is strictly
 weaker than absolute monomial dominance, since \(S_3\) violates absolute
-dominance on \(A=\frac{3}{2}I_3-\frac{1}{2}J_3\)). For \(H=S_4\),
-Yair Lavi~\cite{Lavi} gave a computer-assisted proof of \(\Prop(S_4)\)
-via rational matrix sums of squares on singular Gram charts. Recent
+dominance on \(A=\frac{3}{2}I_3-\frac{1}{2}J_3\)). For \(H=S_4\), Lavi~\cite{Lavi} recently gave a computer-assisted proof
+of \(\Prop(S_4)\) via rational matrix sums of squares on singular Gram
+charts; in Section~\ref{sec:ps4} below we provide a completely
+independent, self-contained proof of \(\Prop(S_4)\) (Theorem~\ref{thm:ps4})
+that eliminates any reliance on~\cite{Lavi} from our main theorem. Recent
 preprints by Yu~\cite{YuAffine,YuSix,YuOrbits} treated prime-degree
 affine groups, dihedral groups, all subgroups of \(S_6\), and
 small-orbit classes; in our companion papers~\cite{PWPrimitive,
@@ -167,13 +179,11 @@ The main result of this paper closes every remaining solvable action in
 every degree.
 
 \begin{mainthm}[All solvable permutation groups]\label{thm:main}
-Assume Yair Lavi's order-four Schur-power theorem~\cite[Theorem~3.1]{Lavi}
-for \(S_4\) and the completeness of the GAP \texttt{PrimGrp}
-classification of primitive solvable permutation groups below degree
-\(512\)~\cite{PrimGrp}. Then for every degree \(n\ge 1\), every solvable
-subgroup \(H\le S_n\), and every \(n\times n\) complex Hermitian positive
-semidefinite matrix \(A\) of arbitrary rank, the vector-state property
-\(\Prop(H)\) holds:
+Assume the completeness of the GAP \texttt{PrimGrp} classification of
+primitive solvable permutation groups below degree \(512\)~\cite{PrimGrp}.
+Then for every degree \(n\ge 1\), every solvable subgroup \(H\le S_n\),
+and every \(n\times n\) complex Hermitian positive semidefinite matrix
+\(A\) of arbitrary rank, the vector-state property \(\Prop(H)\) holds:
 \[
  M_H(A)\;\preceq\;\per(A)\,I_{\abs{H}}.
 \]
@@ -185,28 +195,51 @@ Consequently, Lieb's permanental dominance inequality
 Two structural features clarify the exact dependency footprint of
 Theorem~\ref{thm:main}:
 \begin{itemize}
-\item \emph{Single-point use of Lavi's theorem and zero four-block
-permanent dependency.} Lavi's theorem~\cite[Theorem~3.1]{Lavi} is
-invoked exclusively at the degree-four primitive base (\(A_4\) and
-\(S_4\) in degree \(4\)), and propagates inductively only when a
-size-four block stabilizer acts as \(A_4\) or \(S_4\) inside an
-imprimitive wreath product. No four-block permanent inequality is used
+\item \emph{Zero external unrefereed preprint and zero four-block
+permanent dependency.} The degree-four primitive base \(\Prop(S_4)\)
+(covering \(A_4\le S_4\) and propagating inductively into wreath
+products) is proved self-containedly in Theorem~\ref{thm:ps4} without
+invoking~\cite{Lavi}. No four-block permanent inequality is used
 anywhere in the paper; all base-trivial and nontrivial sectors of
 \(S_2\wr S_4\), \(S_3\wr S_4\), and \(S_4\wr S_4\) are proved
 simultaneously by Theorems~\ref{thm:s2wrs4} and~\ref{thm:frame}.
-\item \emph{Unconditional odd-order theorem.} For every finite group
+\item \emph{Elementary odd-order theorem.} For every finite group
 \(H\le S_n\) of odd order in any permutation action, the Feit--Thompson
 theorem~\cite{FeitThompson} ensures solvability while avoiding all
-even-order residuals, so \(\Prop(H)\) holds unconditionally without
-invoking Lavi's order-four theorem, real-orbit certificates, or
+even-order residuals, so \(\Prop(H)\) follows directly from our
+supersolvable theorem and elementary triangle-improved transfer without
+invoking the order-four certificates, real-orbit certificates, or
 pair-projection intervals (Corollary~\ref{cor:odd-order}).
 \end{itemize}
 
 The closure of the ninety raw-failing solvable parameter pairs below
-degree \(512\) rests on three standalone theorems established in
-Sections~\ref{sec:s2wrs4}--\ref{sec:affine89}, together with the
+degree \(512\) rests on four standalone theorems established in
+Sections~\ref{sec:ps4}--\ref{sec:affine89}, together with the
 rank-two plane projection interval certificates of Section~\ref{sec:grid}
 and the solvable census discharges of Section~\ref{sec:census}.
+
+\begin{mainthm}[Self-contained order-four vector-state theorem \(\Prop(S_4)\)]\label{thm:ps4}
+For every \(4\times 4\) complex Hermitian PSD matrix \(A\succeq 0\) of
+arbitrary rank,
+\[
+ M_{S_4}(A)\;\preceq\;\per(A)\,I_{24}.
+\]
+In particular, both \(S_4\) and \(A_4\) satisfy \(\Prop\). Every
+irreducible Fourier block of \(S_4\) except the standard three-dimensional
+block \((3,1)\)---as well as \((3,1)\) outside the singular correlation
+spectral window
+\[
+ \mathcal{W}_4
+ :=\bigl\{E\in\C^{4\times 4}:E\succeq 0,\; E_{ii}=1\text{ for all }i,\;
+          \det E=0,\; 2<\lambda_{\max}(E)<3\bigr\}
+\]
+---is closed analytically (and formalized in Lean~4), while
+\(\mathcal{W}_4\) is closed by an exhaustive four-piece partition
+combining two computer-free collar proofs with two compact exact-rational
+degree-\(6\) Hermitian matrix sum-of-squares certificates (\(229\)
+strictly positive definite rational Gram blocks, \(2{,}592\) positive
+\(LDL^\top\) pivots).
+\end{mainthm}
 
 \begin{mainthm}[Box-free four-pair inequality for \(S_2\wr S_4\)]\label{thm:s2wrs4}
 Let \(A\succeq 0\) be an \(8\times 8\) complex Hermitian PSD matrix
@@ -389,7 +422,7 @@ By contrast, for \(H=S_3\), the rank-two PSD correlation matrix
 \(A=\frac{3}{2}I_3-\frac{1}{2}J_3\) (diagonal \(1\), off-diagonal
 \(-1/2\)) has \(\per(A)=3/2<2=\sum_{g\in S_3}\abs{f_A(g)}\), so \(S_3\)
 violates absolute monomial dominance; \(\Prop(S_3)\) holds in
-vector-state form (proved directly in Section~\ref{sec:frame}).
+vector-state form (proved directly in Section~\ref{sec:ps4}).
 
 \subsection{Heredity, Block Transfer Criterion \textup{(BD)}, and Reduction Below \(512\)}
 
@@ -513,6 +546,561 @@ such \(b\), taking \(a=\lceil 512/b\rceil\) already yields
 Hence every solvable pair with \(b\ge 512\) or \(ab\ge 512\) passes
 \(T_{a+1}(Q)\le 1\), leaving an explicit finite census of exactly \(90\)
 raw-failing pairs \((a,Q)\) below degree \(512\).
+
+\section{Self-Contained Proof of the Order-Four Base \(\Prop(S_4)\)}\label{sec:ps4}
+
+\paragraph{Design motivation.}
+Why does a naive global polynomial sum-of-squares (SOS) proof of
+\(\Prop(S_4)\) on the singular window \(\mathcal{W}_4\) stall? Two
+degenerate strata sit on the boundary of \(\mathcal{W}_4\): the
+rank-two balanced-cut degeneration \(J_2\oplus J_2\) (an eighth-order
+zero of the \((3,1)\) block deficit) and the singleton-decoupled
+stratum \(1\oplus E_3\) (where the naive pivot-to-cut ratio
+\(N_{00}/r_0\) collapses to quartic order \(O(r_0^2)\) whenever two
+incident inner products cancel, \(\gamma_1=-\gamma_2\)). Excising both
+boundaries by two short computer-free collar arguments---one algebraic
+on the \(2+2\) cut collar \(\min c_{ij\mid kl}\le 1/5\) and one
+ten-line Fock-space Schur bound requiring no lower bound on
+\(N_{00}/r_0\)---leaves two strictly interior regions on which compact
+degree-\(6\) exact-rational Hermitian matrix SOS certificates close the
+remaining window with large positive \(LDL^\top\) margins.
+
+\subsection{Triangular Determinant Bound, Diagonal-Complement Identity, and Reduction to \(\mathcal{W}_4\)}\label{subsec:ps4-red}
+
+\begin{lemma}[Triangular word-orbit determinant bound]\label{lem:cholesky-det}
+For every \(n\ge 1\) and every \(n\times n\) complex Hermitian PSD
+matrix \(C\succeq 0\),
+\[
+ M_{S_n}(C)\;\succeq\;\det(C)\,I_{n!},
+\]
+and hence \(F_\rho(C)\succeq \det(C)\,I_{\dim\rho}\) for every unitary
+representation \(\rho\) of \(S_n\).
+\end{lemma}
+
+\begin{proof}
+Factor \(C=T^*T\) with \(T\in\C^{n\times n}\) upper triangular
+(\(T_{ab}=0\) for \(a>b\); this requires no invertibility). Expanding
+the product \(M_{S_n}(C)_{h,k}=\prod_{i=1}^n\sum_{a=1}^n
+\overline{T_{a,h(i)}}T_{a,k(i)}\) over all words
+\(w\colon\{1,\dots,n\}\to\{1,\dots,n\}\) yields
+\(M_{S_n}(C)_{h,k}=\sum_w \overline{\phi_w(h)}\phi_w(k)\), where
+\(\phi_w(h):=\prod_{i=1}^n T_{w(i),h(i)}\). If \(w\in S_n\) is a
+bijection and \(w\ne h\), then \(\sum_i w(i)=\sum_i h(i)\) forces
+\(w(i)>h(i)\) for some \(i\), so \(\phi_w(h)=0\) by upper
+triangularity; for \(w=h\), \(\phi_h(h)=\prod_{i=1}^n T_{ii}\). Thus
+the bijective words contribute
+\(\abs{\prod_i T_{ii}}^2\delta_{hk}=\det(C)\delta_{hk}\), while the
+non-bijective words form a Gram matrix \(\succeq 0\). Compressing to
+each irreducible Fourier block gives \(F_\rho(C)\succeq \det(C)I\).
+\end{proof}
+
+\begin{lemma}[Diagonal-complement identity for \(n\le 4\)]\label{lem:diag-comp}
+Let \(n\le 4\), let \(A\in\C^{n\times n}\) be Hermitian PSD, and set
+\(B:=2\diag(A)-A\). Let \(S:=\diag(\sgn(h))_{h\in S_n}\), let \(R_d\)
+be the right-shift permutation matrix \((R_d)_{h,k}=\delta_{k,dh}\),
+and let \(\mathcal{D}_n\subset S_n\) be the set of double
+transpositions (empty for \(n\le 3\), of size \(3\) for \(n=4\)). Then
+\begin{equation}\label{eq:diag-comp}
+ \per(A)\,I_{n!}-M_{S_n}(A)
+ \;=\; S\bigl(M_{S_n}(B)-\det(B)\,I_{n!}\bigr)S
+       + 2\sum_{d\in\mathcal{D}_n} f_A(d)\,(I_{n!}-R_d).
+\end{equation}
+Consequently, whenever \(2\diag(A)-A\succeq 0\),
+\(M_{S_n}(A)\preceq \per(A)\,I_{n!}\) and every unitary representation
+\(\rho\) of \(S_n\) satisfies \(F_\rho(A)\preceq \per(A)\,I_{\dim\rho}\).
+\end{lemma}
+
+\begin{proof}
+For any \(g\in S_n\) moving \(m\) points, \(f_B(g)=(-1)^m f_A(g)\)
+because every off-diagonal entry is negated while diagonal entries are
+unchanged. When \(n\le 4\), checking all cycle types shows that
+\(\sgn(g)(-1)^m=+1\) precisely when \(g=1\) or \(g\in\mathcal{D}_n\),
+and \(\sgn(g)(-1)^m=-1\) for every other permutation (\(2\)-cycles,
+\(3\)-cycles, and \(4\)-cycles). Since \(M_{S_n}(A)=\sum_g f_A(g)R_g\),
+\(S M_{S_n}(B)S=\sum_g \sgn(g)f_B(g)R_g\), and
+\(\det(B)=\sum_g \sgn(g)f_B(g)\), comparing coefficients of \(I_{n!}\)
+and \(R_g\) (\(g\ne 1\)) verifies~\eqref{eq:diag-comp} term by term.
+For every \(d\in\mathcal{D}_4\), \(f_A(d)=\abs{A_{ab}A_{cd}}^2\ge 0\)
+and \(I-R_d=\frac{1}{2}(I-R_d)^*(I-R_d)\succeq 0\) (as \(d^2=1\)).
+When \(B\succeq 0\), Lemma~\ref{lem:cholesky-det} gives
+\(M_{S_n}(B)-\det(B)I\succeq 0\), proving both claims.
+\end{proof}
+
+\begin{cor}[Self-contained proof of \(\Prop(S_3)\) and the \((2,2)\) block of \(S_4\)]\label{cor:s3-and-22}
+Property \(\Prop(S_3)\) holds on all \(3\times 3\) complex Hermitian
+PSD matrices, and the two-dimensional irreducible block \((2,2)\) of
+\(S_4\) (pulled back along \(S_4\to S_4/V_4\cong S_3\)) satisfies
+\(F_{(2,2)}(A)\preceq \per(A)I_2\) on all \(4\times 4\) complex
+Hermitian PSD matrices.
+\end{cor}
+
+\begin{proof}
+By Section~\ref{sec:prelim}, reduce to a correlation matrix
+\(E\succeq 0\) (\(E_{ii}=1\)) of size \(n\in\{3,4\}\). The trivial and
+sign blocks satisfy \(F_{(n)}(E)=\per(E)\) and
+\(F_{(1^n)}(E)=\det(E)\le\per(E)\) (Lemma~\ref{lem:cholesky-det}). For
+\(\rho\) equal to the standard two-dimensional representation \((2,1)\)
+of \(S_3\) (\(n=3\)) or \((2,2)\) of \(S_4\) (\(n=4\)), direct
+character expansion gives the identical polynomial relation
+\begin{equation}\label{eq:two-dim-trace}
+ \per(E)-\tr F_\rho(E)
+ \;=\; \frac{\det E - 3\det(2I-E)}{2}.
+\end{equation}
+If \(\lambda_{\max}(E)\le 2\), then \(2I-E\succeq 0\) and
+Lemma~\ref{lem:diag-comp} gives \(F_\rho(E)\preceq \per(E)I_2\). If
+\(\lambda_{\max}(E)>2\), then \(\tr E=n\le 4\) forces every other
+eigenvalue of \(E\) to be strictly less than \(2\), so
+\(\det(2I-E)\le 0\); since \(\det E\ge 0\) and \(F_\rho(E)\succeq 0\),
+\eqref{eq:two-dim-trace} gives
+\(\per(E)\ge \tr F_\rho(E)\ge \lambda_{\max}(F_\rho(E))\), proving
+\(F_\rho(E)\preceq\per(E)I_2\). For \(n=3\) this closes all three
+irreducible representations of \(S_3\).
+\end{proof}
+
+\begin{prop}[Reduction of \(\Prop(S_4)\) to the singular spectral window \(\mathcal{W}_4\)]\label{prop:ps4-red}
+To prove \(\Prop(S_4)\) for every \(4\times 4\) complex Hermitian PSD
+matrix \(A\succeq 0\), it suffices to prove
+\(D_{(3,1)}(E):=\per(E)I_3-F_{(3,1)}(E)\succeq 0\) for every
+\(E\in\mathcal{W}_4\) (which automatically has \(\rank E\in\{2,3\}\)).
+\end{prop}
+
+\begin{proof}
+First, let \(t:=\lambda_{\min}(A)\ge 0\) and set
+\(E_0:=A-tI_4\succeq 0\), so \(\det E_0=0\). Increasing a single
+diagonal entry of a PSD matrix \(B\in\C^{4\times 4}\) to
+\(B+t e_i e_i^*\) shifts \(\per(B)I-F_\rho(B)\) by
+\(t\bigl(\per(B[\hat i])I-F_{\rho|_{\mathrm{Stab}(i)}}(B[\hat i])\bigr)\),
+which is PSD by Corollary~\ref{cor:s3-and-22} since
+\(\mathrm{Stab}_{S_4}(i)\cong S_3\). Applying this four times carries
+the inequality from \(E_0\) to \(A=E_0+tI_4\). By the zero-row and
+diagonal-congruence reduction of Section~\ref{sec:prelim} on \(E_0\),
+it suffices to prove \(F_\rho(E)\preceq \per(E)I_{\dim\rho}\) for every
+singular correlation matrix \(E\succeq 0\) (\(E_{ii}=1\), \(\det E=0\))
+and every irreducible representation \(\rho\) of \(S_4\).
+
+Write the eigenvalues of \(E\) as \(a\ge b\ge c\ge d=0\) with
+\(a+b+c=4\), and put
+\(P_2(E):=\abs{E_{01}E_{23}}^2+\abs{E_{02}E_{13}}^2+\abs{E_{03}E_{12}}^2\ge 0\).
+The blocks \((4)\), \((1^4)\), and \((2,2)\) are already closed by
+Corollary~\ref{cor:s3-and-22}, and whenever \(a\le 2\),
+Lemma~\ref{lem:diag-comp} closes \((2,1,1)\) and \((3,1)\) as well.
+Assume \(a>2\), so \(b,c\le 4-a<2\) and
+\(\det(2I-E)=2(2-a)(2-b)(2-c)\le 0\). Direct character expansion over
+\(S_4\) (verified formally in \texttt{verifiers/verify\_ps4\_hwin\_master.py}
+and in Lean~4) yields the exact polynomial identities
+\begin{align}
+ \per(E)-\tr F_{(2,1,1)}(E)
+ &= \tr(E^2)-6+2P_2(E)+\frac{\det E-\det(2I-E)}{2}, \label{eq:tr-211}\\
+ \per(E)-\tr F_{(3,1)}(E)
+ &= 4P_2(E)+4-\tr(E^2)-\frac{\det E+3\det(2I-E)}{2}. \label{eq:tr-31}
+\end{align}
+At \(\det E=0\), substituting \(c=4-a-b\) gives
+\(2(\tr(E^2)-6)=(a-2)(3a-2)+(b-c)^2>0\), so~\eqref{eq:tr-211} is
+strictly positive and closes \((2,1,1)\) for all \(a>2\). Similarly,
+for \(a\ge 3\),
+\(4-\tr(E^2)-\frac{3}{2}\det(2I-E)=4(a-3)(a-1)+(3a-4)bc\ge 0\),
+so~\eqref{eq:tr-31} is nonnegative and closes \((3,1)\) for all
+\(a\ge 3\). Since \(F_\rho(E)\succeq 0\), a nonnegative trace deficit
+implies \(F_\rho(E)\preceq \per(E)I\). The sole remaining case is
+\(E\in\mathcal{W}_4\) (\(2<a<3\)), where \(\rank E=1\) is excluded
+because it forces \(a=4\), leaving \(\rank E\in\{2,3\}\).
+\end{proof}
+
+\subsection{Coordinate Realization and Exhaustive Four-Piece Partition of \(\mathcal{W}_4\)}\label{subsec:ps4-setup}
+
+Index vertices by \(\{0,1,2,3\}\). For \(p\in S_4\), let \(P_p\) be the
+coordinate permutation matrix \(P_p e_j=e_{p(j)}\). The coordinate
+Fourier matrix \(F(E):=\sum_{p\in S_4}f_E(p)P_p\) has \((i,j)\) entry
+\[
+ F_{ij}(E)
+ \;=\; \sum_{p:\,p(j)=i}\prod_{r=0}^3 E_{r,p(r)}
+ \;=\; E_{ji}\,\per\bigl(E[\hat j,\hat i]\bigr),
+\]
+where pinning \(p(j)=i\) deletes row \(j\) and column \(i\). Put
+\(N(E):=\per(E)I_4-F(E)\), and let \(W\in\R^{3\times 4}\) be the
+orthogonal-complement isometry
+\[
+ W:=\frac{1}{2}\begin{pmatrix}
+  1 & 1 & -1 & -1 \\
+  1 & -1 & 1 & -1 \\
+  1 & -1 & -1 & 1
+ \end{pmatrix},
+ \qquad W W^\top = I_3,
+ \qquad W^\top W = I_4 - \tfrac{1}{4}\mathbf{1}\mathbf{1}^\top.
+\]
+Then \(\rho_{(3,1)}(p)=W P_p W^\top\) realizes the standard
+representation \((3,1)\), giving \(D_{(3,1)}(E)=W N(E)W^\top\). Since
+\(P_p\mathbf{1}=\mathbf{1}\), \(\mathbf{1}^\top P_p=\mathbf{1}^\top\),
+\(\overline{f_E(p)}=f_E(p^{-1})\), and \(P_p^*=P_{p^{-1}}\), \(N(E)\)
+is Hermitian with \(N(E)\mathbf{1}=0\) and \(\mathbf{1}^*N(E)=0\); thus
+\(N(E)\simeq 0\oplus D_{(3,1)}(E)\), and
+\begin{equation}\label{eq:ps4-equiv}
+ D_{(3,1)}(E)\succeq 0
+ \;\Longleftrightarrow\; N(E)\succeq 0
+ \;\Longleftrightarrow\; \overline{N(E)}\succeq 0.
+\end{equation}
+Three symmetry actions preserve \(\mathcal{W}_4\) and PSD of \(D_{(3,1)}\):
+\begin{enumerate}
+\item \emph{Diagonal unitary gauging} \(E\mapsto D E D^*\) (\(\abs{D_{ii}}=1\)):
+every weight \(f_E(p)\) is unchanged, so \(N(E)\) and \(D_{(3,1)}(E)\)
+are fixed entrywise. Disjoint edges (such as \(E_{01}\) and \(E_{23}\))
+may therefore be gauged independently to nonnegative reals in \([0,1]\).
+\item \emph{Coordinate permutations} \(E\mapsto P E P^\top\):
+\(N\mapsto P N P^\top\) and \(D_{(3,1)}\mapsto R_P D_{(3,1)}R_P^\top\),
+where \(R_P:=W P W^\top\) is a \(3\times 3\) signed permutation matrix.
+\item \emph{Entrywise conjugation} \(E\mapsto \overline{E}\):
+\(N\) and \(D_{(3,1)}\) are conjugated entrywise.
+\end{enumerate}
+
+For \(E\in\mathcal{W}_4\), define the four \emph{singleton (\(1+3\)) cuts}
+and three \emph{balanced (\(2+2\)) cuts} by
+\[
+ r_i:=\sum_{j\ne i}\abs{E_{ij}}^2 \quad (i\in\{0,1,2,3\}),
+ \qquad
+ c_{ij\mid kl}:=\abs{E_{ik}}^2+\abs{E_{il}}^2+\abs{E_{jk}}^2+\abs{E_{jl}}^2.
+\]
+Every \(E\in\mathcal{W}_4\) is routed into at least one of four pieces:
+\begin{itemize}
+\item \emph{Piece 1 (\(2+2\) collar):} \(\min_{\{i,j\}\mid\{k,l\}} c_{ij\mid kl}\le \tfrac{1}{5}\).
+\item \emph{Piece 2 (Interior A):} \(\min c_{ij\mid kl}\ge \tfrac{1}{5}\) and \(\min_i r_i\ge \tfrac{1}{5}\).
+\item \emph{Piece 3a (Fock singleton collar):} \(\min c_{ij\mid kl}\ge \tfrac{1}{5}\),
+\(r_0=\min_i r_i\le \tfrac{1}{5}\) (after relabeling a minimizing vertex as \(0\)),
+and \(\lambda_{\min}\bigl(N(G)|_{\mathbf{1}^\perp}\bigr)\ge 6r_0\),
+where \(G:=E[\{1,2,3\}]\) and \(N(G)_{ab}:=\per(G)\delta_{ab}-G_{ba}\per(G[\hat b,\hat a])\).
+\item \emph{Piece 3b (Remaining collar \(\mathcal{K}_{\mathrm{rem}}\)):}
+\(\min c_{ij\mid kl}\ge \tfrac{1}{5}\), \(r_0=\min_i r_i\le \tfrac{1}{5}\),
+and \(\lambda_{\min}\bigl(N(G)|_{\mathbf{1}^\perp}\bigr)<6r_0\).
+\end{itemize}
+We now establish \(N(E)\succeq 0\) on each of the four pieces in turn.
+
+\subsection{Piece 1: Computer-Free Proof on the \(2+2\) Collar (\(\min c_{ij\mid kl}\le 1/5\))}\label{subsec:ps4-piece1}
+
+Relabel the minimizing \(2+2\) partition as \(\{0,1\}\sqcup\{2,3\}\),
+gauge the two disjoint internal edges to \(h:=E_{01}\in[0,1]\) and
+\(t:=E_{23}\in[0,1]\), and swap the two pairs if needed so that
+\(h\le t\). Write
+\[
+ E=\begin{pmatrix}B_h & C\\ C^* & B_t\end{pmatrix},
+ \qquad
+ B_z:=\begin{pmatrix}1 & z\\ z & 1\end{pmatrix},
+ \qquad
+ C=\begin{pmatrix}\alpha_0 & \beta_0\\ \alpha_1 & \beta_1\end{pmatrix}\in\C^{2\times 2},
+\]
+with \(s:=\norm{C}_{\mathrm{F}}^2=c_{01\mid 23}\le 1/5\). Put
+\(K:=C B_t C^*\), \(P:=\per(C)\), and \(C^\sharp_{ij}:=C_{1-i,1-j}\).
+Separating two-crossing from four-crossing permutations in the
+permanent expansion yields the exact crossing block and internal entries:
+\begin{equation}\label{eq:p1-blocks}
+\begin{aligned}
+ Z &:= F_{\{0,1\},\{2,3\}}
+      = \overline{C}\circ\bigl(B_h C B_t+P\,\overline{C^\sharp}\bigr), \\
+ F_{01} &= h^2(1+t^2)+h K_{01},
+ \qquad
+ F_{23} = t^2(1+h^2)+t(C^* B_h C)_{01}.
+\end{aligned}
+\end{equation}
+We first record a spectral constraint from \(E\in\mathcal{W}_4\):
+\begin{equation}\label{eq:p1-spec}
+ (1-h^2)(1-t^2)\;\le\; s(1+ht).
+\end{equation}
+Indeed, if \(h=1\) or \(t=1\) the left side vanishes. For \(h,t<1\),
+\(E\succeq 0\) and \(\det E=0\) give
+\(\norm{B_h^{-1/2}C B_t^{-1/2}}_{\mathrm{op}}=1\), while
+\(\lambda_{\max}(E)>2\) makes \(2I-E\) indefinite and hence
+\(\norm{B_{-h}^{-1/2}C B_{-t}^{-1/2}}_{\mathrm{op}}>1\). Passing to
+squared Frobenius norms in the orthogonal eigenbasis
+\(2^{-1/2}\bigl(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\bigr)\)
+of \(B_{\pm h},B_{\pm t}\) gives
+\[
+ 2\;<\;\sum_{\epsilon,\delta\in\{1,-1\}}
+       \frac{2(1+\epsilon\delta ht)}{(1-h^2)(1-t^2)}\,\abs{\tilde c_{\epsilon\delta}}^2
+ \;\le\;\frac{2(1+ht)s}{(1-h^2)(1-t^2)},
+\]
+proving~\eqref{eq:p1-spec}.
+
+\paragraph{Subcase \(h\le 1/2\).}
+Here~\eqref{eq:p1-spec} gives
+\(1-t^2\le \frac{1}{5}\cdot\frac{3/2}{3/4}=\frac{2}{5}\), so
+\(t^2\ge 3/5\). Subtracting the mean of coordinates \(2,3\) from all
+four entries represents every vector modulo \(\mathbf{1}\) uniquely as
+\((x_0,x_1,z,-z)\) with \(x=(x_0,x_1)^\top\in\C^2\) and \(z\in\C\). Put
+\(M:=N_{\{0,1\},\{0,1\}}\), \(w:=(0,0,1,-1)^\top\),
+\(J:=\diag(1,-1)\), and let \(C_i\) denote row \(i\) of \(C\). Set
+\(m_i:=C_i B_t C_i^*=K_{ii}\), \(m_i':=C_i J B_t J C_i^*\),
+\(m:=m_0+m_1\), and \(m':=m_0'+m_1'=2s-m\) (since \(B_t+J B_t J=2I\)).
+Define
+\[
+ U:=\Bigl(\sum_{i=0}^1 m_i\abs{x_i}^2\Bigr)^{1/2},
+ \qquad
+ V:=h\sqrt{1+t^2}\,\abs{x_0-x_1},
+ \qquad
+ L:=\abs{P}\,\norm{x},
+ \qquad
+ k:=\sqrt{\frac{m}{1+t^2}}.
+\]
+From~\eqref{eq:p1-blocks}, the exact top quadratic form is
+\(x^*Mx=x^*(B_h\circ\overline{K})x+(h^2(1+t^2)+2h\,\mathrm{Re}\,K_{01})\abs{x_0-x_1}^2+L^2\).
+Using \(\abs{K_{01}}\le\sqrt{m_0m_1}\) and weighted Cauchy--Schwarz
+\(\sqrt{m_0m_1}\abs{x_0-x_1}\le \sqrt{m_1}\sqrt{m_0}\abs{x_0}
++\sqrt{m_0}\sqrt{m_1}\abs{x_1}\le\sqrt{m}\,U\) gives
+\[
+ x^*Mx \;\ge\; (1-h)U^2-2kUV+V^2+L^2.
+\]
+For the mixed entry \((x,0,0)^*Nw\), the signed two-crossing row sum
+in row \(i\) of~\eqref{eq:p1-blocks} is \((C_i+h C_{1-i})B_t J C_i^*\),
+whose modulus is at most \(\sqrt{m_i'}(\sqrt{m_i}+h\sqrt{m_{1-i}})\).
+Using \(\abs{x_i}\le\abs{x_{1-i}}+\abs{x_0-x_1}\) on the \(h\) term,
+applying Cauchy--Schwarz, and bounding the four-crossing contribution
+by \(\abs{P\det C}\abs{x_0-x_1}\le sL/\sqrt{2}\) (since
+\(\abs{\det C}\le s/2\) and \(\abs{x_0-x_1}\le\sqrt{2}\norm{x}\)) gives
+\[
+ \abs{(x,0,0)^*Nw} \;\le\; \sqrt{m'}\bigl((1+h)U+kV\bigr)+\frac{s}{\sqrt{2}}L.
+\]
+Maximizing the linear form against the positive-definite quadratic form
+\((1-h)U^2-2kUV+V^2+L^2\) (note \(k^2\le \frac{5}{8}m\) and
+\(m\le 2s\le \frac{2}{5}\), so \(1-h-k^2\ge 1/4\)) yields
+\[
+ \abs{(x,0,0)^*Nw}^2
+ \;\le\; \Bigl(m'\frac{(1+h)^2+(3+h)k^2}{1-h-k^2}+\frac{s^2}{2}\Bigr)x^*Mx.
+\]
+Since \(h\le 1/2\), \(m'=2s-m\le \frac{2}{5}-m\), and
+\(\frac{9}{5}(\frac{1}{2}-\frac{5}{8}m)-(\frac{2}{5}-m)(\frac{9}{4}+\frac{35}{16}m)
+=\frac{1}{4}m+\frac{35}{16}m^2\ge 0\), the parenthesized factor is at
+most \(\frac{9}{5}+\frac{1}{50}=\frac{91}{50}\). Meanwhile, since
+\(w^*Nw=q+4\,\mathrm{Re}\,F_{23}\) with \(q\ge 0\) and
+\(\abs{(C^*B_hC)_{01}}\le (1+h)s/2\),
+\[
+ w^*Nw
+ \;\ge\; 4t^2(1+h^2)-2t(1+h)s
+ \;\ge\; 2+\frac{12h^2-2h}{5}
+ \;\ge\; \frac{119}{60}
+ \;>\; \frac{91}{50},
+\]
+with margin \(49/300\). Whenever \(x^*Mx=0\), the inequality forces
+\((x,0,0)^*Nw=0\) as well; completing the square in \(z\) proves
+\((x_0,x_1,z,-z)^*N(x_0,x_1,z,-z)\ge 0\) for all \(x,z\) without
+inverting \(M\).
+
+\paragraph{Subcase \(h\ge 1/2\).}
+If \(t\le 2/3\), then \(h\le t\) makes the left side of~\eqref{eq:p1-spec}
+at least \((1-4/9)^2=25/81\) and the right side at most
+\(\frac{1}{5}(1+4/9)=13/45<25/81\), a contradiction; hence \(t>2/3\).
+Work in the quotient basis modulo \(\mathbf{1}\) given by
+\(u=(1,1,0,0)^\top\), \(v=(1,-1,0,0)^\top\), \(w=(0,0,1,-1)^\top\), and
+equip \(\C^{2\times 2}\) with the positive semidefinite inner product
+\(\ip{X}{Y}_B:=\tr(X^* B_h Y B_t)\). Direct expansion
+via~\eqref{eq:p1-blocks} gives
+\begin{gather*}
+ q:=u^*Nu=\norm{C}_B^2+2\abs{P}^2,
+ \qquad
+ v^*Nu=\ip{JC}{C}_B,
+ \qquad
+ w^*Nu=-\overline{\ip{CJ}{C}_B}, \\
+ v^*Nv=q+4\,\mathrm{Re}\,F_{01},
+ \qquad
+ w^*Nw=q+4\,\mathrm{Re}\,F_{23},
+ \qquad
+ v^*Nw=-\ip{JCJ}{C}_B-2P\,\overline{\det C}.
+\end{gather*}
+Let \(S\) be the \(2\times 2\) Schur complement of \(q\) on
+\(\mathrm{span}\{v,w\}\) (if \(q=0\), then \(\norm{C}_B=P=0\) and
+Cauchy--Schwarz forces \(v^*Nu=w^*Nu=0\), so the same bounds below hold
+directly on the \(\{v,w\}\) block). Since
+\(\norm{JC}_B^2=m-2h\,\mathrm{Re}\,K_{01}\),
+\(\norm{C}_B^2=m+2h\,\mathrm{Re}\,K_{01}\), and
+\(\abs{K_{01}}\le (1+t)s/2\), the first diagonal satisfies
+\[
+ S_{vv}
+ \;\ge\; 4\,\mathrm{Re}\,F_{01}+\norm{C}_B^2+2\abs{P}^2-\norm{JC}_B^2
+ \;=\; 4h^2(1+t^2)+8h\,\mathrm{Re}\,K_{01}+2\abs{P}^2
+ \;\ge\; 4h\bigl[h(1+t^2)-(1+t)s\bigr],
+\]
+and exchanging the pairs yields
+\(S_{ww}\ge 4t\bigl[t(1+h^2)-(1+h)s\bigr]\). For the off-diagonal,
+setting \(A_B:=(1+h)(1+t)s\) we have \(\norm{Y}_B^2\le A_B\) for every
+\(Y\in\{C,JC,CJ,JCJ\}\), so
+\(\abs{\ip{JCJ}{C}_B}\le A_B\),
+\(\abs{\ip{JC}{C}_B\ip{CJ}{C}_B}/q\le\norm{JC}_B\norm{CJ}_B(\norm{C}_B^2/q)\le A_B\),
+and \(2\abs{P\det C}\le s^2/2\); thus
+\(\abs{S_{vw}}\le 2(1+h)(1+t)s+s^2/2\). Dividing by \((1+h)(1+t)\) and
+using the monotonicity of \(x/(1+x)\) and \((1+x^2)/(1+x)\) on
+\([1/2,1]\) at \(h\ge 1/2\), \(t>2/3\), \(s\le 1/5\) gives normalized
+bounds \(14/45\), \(128/225\), and \(51/125\), respectively, with
+\[
+ \frac{14}{45}\cdot\frac{128}{225}-\Bigl(\frac{51}{125}\Bigr)^2
+ \;=\; \frac{13319}{1265625}\;>\;0.
+\]
+Hence \(S\succ 0\) and \(N(E)\succeq 0\) throughout Piece~1.
+
+\subsection{Piece 3a: Computer-Free Fock-Space Proof on the Singleton Collar}\label{subsec:ps4-piece3a}
+
+Relabel so that \(r_0=\min_i r_i\le 1/5\), set \(S:=\{1,2,3\}\), and
+let \(G:=E[S]\). Write \(E_{ij}=\ip{u_i}{u_j}\) (conjugate-linear in
+the first argument) with unit vectors \(u_0,\dots,u_3\in\mathcal{H}\),
+and set \(\gamma_i:=\ip{u_0}{u_i}=E_{0i}\) for \(i\in S\), so
+\(r_0=\sum_{i=1}^3\abs{\gamma_i}^2\).
+
+In the degree-two symmetric Fock space \(\Sym^2(\mathcal{H})\),
+equipped with the permanent inner product
+\(\ip{x_1x_2}{y_1y_2}=\per(\ip{x_a}{y_b})\), define
+\[
+ t_i:=\gamma_i\,u_j u_k\in\Sym^2(\mathcal{H}),
+ \qquad
+ v_0:=\sum_{i=1}^3 t_i\in\Sym^2(\mathcal{H}),
+\]
+and in the \emph{ordinary (unsymmetrized) Hilbert tensor product}
+\(\mathcal{H}\otimes\mathcal{H}\), define
+\[
+ b_i:=u_i\otimes(\gamma_j u_k+\gamma_k u_j)\in\mathcal{H}\otimes\mathcal{H},
+ \qquad \{i,j,k\}=\{1,2,3\}.
+\]
+Let \(a_0:=a(u_0)\) denote contraction by \(u_0\) on \(\Sym(\mathcal{H})\).
+Permanent expansion at an inserted unit vector gives the identity
+\(\ip{u_0 f'}{u_0 g'}=\ip{f'}{g'}+\ip{a_0 f'}{a_0 g'}\). Applying it
+to \(f=u_1u_2u_3\) and \(f_i=u_ju_k\) (noting \(a_0 f=v_0\) and
+\(a_0 f_i=\gamma_j u_k+\gamma_k u_j\)), and recalling
+\(\overline{F_{i\ell}}=E_{i\ell}\per(E[\hat i,\hat\ell])\), yields the
+exact block decomposition of \(H:=\overline{N(E)}\):
+\begin{equation}\label{eq:fock-blocks}
+ H_{00}=\norm{v_0}^2,
+ \qquad
+ H_{i0}=-\ip{t_i}{v_0},
+ \qquad
+ H_{SS}=\overline{N(G)}+\norm{v_0}^2 I_3-\Gram(b_i)
+ \qquad (i\in S).
+\end{equation}
+Here \(\norm{t_i}^2=\abs{\gamma_i}^2(1+\abs{G_{jk}}^2)\le 2\abs{\gamma_i}^2\),
+so \(\sum_{i=1}^3\norm{t_i}^2\le 2r_0\), and by the squared triangle
+inequality \(\norm{b_i}^2=\norm{\gamma_j u_k+\gamma_k u_j}^2\le
+2(\abs{\gamma_j}^2+\abs{\gamma_k}^2)\), so
+\(\sum_{i=1}^3\norm{b_i}^2\le 4r_0\).
+
+Given any test vector, shift by a multiple of \(\mathbf{1}\) to obtain
+\((z_0,w)\) with \(z_0\in\C\) and \(w\in\mathbf{1}_3^\perp\). For
+\(v_0\ne 0\), minimizing \((z_0,w)^*H(z_0,w)\) over \(z_0\in\C\)
+subtracts \(\Gram(\proj_{\C v_0}t_i)\), whose operator norm is at most
+its trace \(\sum_i\norm{\proj_{\C v_0}t_i}^2\le\sum_i\norm{t_i}^2\le 2r_0\);
+for \(v_0=0\), all couplings \(H_{i0}\) vanish and the Schur correction
+is zero. Likewise \(\norm{\Gram(b_i)}_{\mathrm{op}}\le
+\tr\Gram(b_i)=\sum_i\norm{b_i}^2\le 4r_0\), while \(\norm{v_0}^2 I_3\succeq 0\).
+Because complex conjugation preserves \(\mathbf{1}_3^\perp\) and the
+spectrum of \(N(G)|_{\mathbf{1}^\perp}\), we obtain
+\begin{equation}\label{eq:fock-collar}
+ (z_0,w)^*H(z_0,w)
+ \;\ge\; \bigl(\lambda_{\min}(N(G)|_{\mathbf{1}^\perp})-6r_0\bigr)\norm{w}^2.
+\end{equation}
+Thus \(\lambda_{\min}(N(G)|_{\mathbf{1}^\perp})\ge 6r_0\) implies
+\(H\succeq 0\) and hence \(N(E)\succeq 0\) (including when
+\(\gamma_1=-\gamma_2\) produces quartic cancellation \(H_{00}=4d^4\),
+since~\eqref{eq:fock-collar} requires no lower bound on \(H_{00}/r_0\)).
+
+\subsection{Pieces 2 and 3b: Exact-Rational Degree-\(6\) Hermitian Matrix SOS Certificates}\label{subsec:ps4-sos}
+
+On \(\mathcal{W}_4\) (eigenvalues \(a\ge b\ge c\ge d=0\), \(a+b+c=4\),
+\(2<a<3\)), every matrix satisfies the global PSD cone inequalities
+\[
+ E\succeq 0, \qquad 3I-E\succeq 0, \qquad E(3I-E)\succeq 0,
+ \qquad \Lambda^2(E)\succeq 0, \qquad \Lambda^2(3I-E)\succeq 0
+\]
+(where \(\Lambda^2(M)\) denotes the \(6\times 6\) matrix of signed
+\(2\times 2\) minors in increasing-pair order), the strict scalar
+inequalities
+\[
+ \tr(E^2)-6\ge \tfrac{1}{2}(a-2)(3a-2)>0,
+ \qquad -\det(2I-E)>0,
+ \qquad \det(3I-E)>0,
+\]
+and the polynomial equality \(\det E=0\).
+
+On Piece~3b (\(\mathcal{K}_{\mathrm{rem}}\)), we additionally bridge
+the spectral inequality \(\lambda_{\min}(N(G)|_{\mathbf{1}^\perp})<6r_0\)
+to a degree-\(6\) polynomial constraint. By
+Corollary~\ref{cor:s3-and-22}, \(N(G)\simeq 0\oplus N(G)|_{\mathbf{1}^\perp}\succeq 0\);
+let \(0\le x\le y\) be the two eigenvalues of \(N(G)|_{\mathbf{1}^\perp}\).
+Then \(\tr(N(G)|_{\mathbf{1}^\perp})=\tr N(G)=x+y\), and
+\(\adj N(G)=xy\,\frac{1}{3}\mathbf{1}\mathbf{1}^*\), so
+\(\det(N(G)|_{\mathbf{1}^\perp})=xy=3\det(N(G)_{\{0,1\},\{0,1\}})\)
+(valid for every complex Hermitian correlation matrix \(G\), including
+singular rank-\(2\) \(G\)). Whenever \(x<6r_0\),
+\[
+ g_{\mathrm{rem}}(E)
+ \;:=\; 6r_0\,\tr\bigl(N(G)|_{\mathbf{1}^\perp}\bigr)
+        -\det\bigl(N(G)|_{\mathbf{1}^\perp}\bigr)
+ \;=\; (6r_0-x)y + 6r_0 x \;\ge\; 0.
+\]
+Hence every matrix in Piece~3b satisfies the \(G_{12}\)-invariant
+(\(G_{12}:=S_3(\{1,2,3\})\times\Z_2^{\mathrm{conj}}\)) semialgebraic
+constraints \(r_0\le 1/5\), \(r_i\ge r_0\) (\(i=1,2,3\)),
+\(c_{ij\mid kl}\ge 1/5\), and \(g_{\mathrm{rem}}(E)\ge 0\), while every
+matrix in Piece~2 (Interior~A) satisfies the \(G_{48}\)-invariant
+(\(G_{48}:=S_4\times\Z_2^{\mathrm{conj}}\)) constraints \(r_i\ge 1/5\)
+and \(c_{ij\mid kl}\ge 1/5\).
+
+For each region, we construct an explicit rational Hermitian matrix SOS
+representation
+\begin{equation}\label{eq:sos-id}
+\begin{aligned}
+ \xi^* D_{(3,1)}(E)\,\xi
+ \;=\; \frac{1}{\abs{\mathcal{G}}}\sum_{\gamma\in\mathcal{G}}
+       \biggl[
+        &\sum_{\beta} \sum_{k,\ell=1}^{d_\beta}
+         M^{(\beta)}_{k\ell}\,
+         \overline{m_{\beta,k}(E^\gamma)\xi^\gamma_{a_{\beta,k}}}\,
+         C_\beta(E^\gamma)_{u_{\beta,k},u_{\beta,\ell}}\,
+         m_{\beta,\ell}(E^\gamma)\xi^\gamma_{a_{\beta,\ell}} \\
+        &+ \det(E^\gamma)\,q_{\mathrm{free}}(E^\gamma,\xi^\gamma)
+       \biggr],
+\end{aligned}
+\end{equation}
+where \(\mathcal{G}=G_{48}\) for Piece~2 (using the \(11\) cones
+\(\{1, E, 3I-E, E(3I-E), \Lambda^2(E), \Lambda^2(3I-E), \tr(E^2)-6,
+-\det(2I-E), \det(3I-E), r_0-\frac{1}{5}, c_{01\mid 23}-\frac{1}{5}\}\))
+and \(\mathcal{G}=G_{12}\) for Piece~3b (using the \(11\) elementary
+cones \(\{1, E, 3I-E, E(3I-E), \tr(E^2)-6, -\det(2I-E), \det(3I-E),
+\frac{1}{5}-r_0, r_1-r_0, c_{01\mid 23}-\frac{1}{5}, g_{\mathrm{rem}}\}\),
+with no exterior powers needed). Each Gram matrix \(M^{(\beta)}\) is
+real symmetric rational (conjugation-averaging removes imaginary parts)
+and strictly positive definite via exact rational \(LDL^\top\)
+factorization (\(D_i>0\) for every pivot); for any PSD cone
+\(C_\beta(E^\gamma)\succeq 0\), the Schur product
+\(M^{(\beta)}\circ(C_\beta(E^\gamma)_{u_k,u_\ell})\) is PSD, so every
+block summand is nonnegative, while \(\det(E^\gamma)=\det E=0\)
+annihilates the free multiplier term.
+
+The standalone pure-Python-standard-library verifiers
+\code{verifiers/verify_ps4_interiorA_exactQ.py} and
+\code{verifiers/verify_ps4_Krem_exactQ.py} validate the JSON
+certificate schemas, prove \(M^{(\beta)}=L D L^\top\succ 0\) in exact
+\texttt{Fraction} arithmetic on all \(80+149=229\) blocks
+(\(1{,}065+1{,}527=2{,}592\) strictly positive rational pivots), and
+verify the fully expanded \(\mathcal{G}\)-averaged polynomial
+identity~\eqref{eq:sos-id} coefficient by coefficient over \(\Q\) in
+the \(12\) formal edge variables \((z_0,\dots,z_5,\bar z_0,\dots,\bar z_5)\)
+and \(3\times 3\) matrix entries \((a,b)\) with zero mismatches
+(Table~\ref{tab:ps4-sos}). Since substitution of the upper entries of
+\(E\) and their actual complex conjugates is a ring homomorphism,
+\eqref{eq:sos-id} holds identically on all complex Hermitian PSD
+correlation matrices, proving \(D_{(3,1)}(E)\succeq 0\) on Pieces~2
+and~3b. Combining Proposition~\ref{prop:ps4-red} with all four pieces
+completes the self-contained proof of Theorem~\ref{thm:ps4}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact-rational degree-\(6\) Hermitian matrix SOS certificates closing Pieces~2 and~3b of \(\mathcal{W}_4\) (verified in \code{verifiers/verify_ps4_hwin_master.py}).}
+\label{tab:ps4-sos}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Region & Group & Blocks & Pivots & Min pivot & Free \(\det E\) & Raw / Target & Mismatches \\
+\midrule
+Piece~2 (Interior~A) & \(G_{48}\) & 80  & 1,065 & \(1.995\times 10^{-5}\) & 4  & 1,810 / 108 & 0 \\
+Piece~3b (\(\mathcal{K}_{\mathrm{rem}}\)) & \(G_{12}\) & 149 & 1,527 & \(4.994\times 10^{-5}\) & 10 & 1,818 / 108 & 0 \\
+\midrule
+\textbf{Combined} & --- & \textbf{229} & \textbf{2,592} & \(>1.99\times 10^{-5}\) & \textbf{14} & --- & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Box-Free Proof of \(\Prop(S_2\wr S_4)\) via Sequential Fock Metric Lifts}\label{sec:s2wrs4}
 
@@ -909,24 +1497,9 @@ holds for all \(a\ge 2\) (\(b=3\)), and \(1+3a\ge 8\) holds for all
 \(a\ge 3\) (\(b=4\)).
 \end{proof}
 
-\paragraph{Self-contained proof of the size-three base \(\Prop(S_3)\).}
-On a \(3\times 3\) PSD correlation matrix \(A\), let \(x_1,x_2,x_3\) be
-the squared edge moduli, \(s:=x_1+x_2+x_3\), \(Q:=x_1x_2+x_2x_3+x_3x_1\),
-and \(z:=A_{12}A_{23}A_{31}\) with \(t:=\mathrm{Re}\,z\). Then
-\(\per(A)=1+s+2t\), the sign block is \(1-s+2t=\det(A)\le\per(A)\), and
-diagonalizing the \(3\)-cycle shows the standard \(2\times 2\) block has
-largest eigenvalue \(1-t+\sqrt{s^2-3Q+3(\mathrm{Im}\,z)^2}\). Since
-\(\abs{z}\le(s/3)^{3/2}\le s/3\), we have \(s+3t\ge 0\), and squaring
-the required comparison reduces it to \(Q+2st+4t^2-\abs{z}^2\ge 0\).
-This is immediate if \(t\ge 0\) or \(z=0\) (since \(Q\ge\abs{z}^2\)).
-For \(t<0\), put \(u:=t/\abs{z}\); the real correlation matrix with
-off-diagonal entries \(u\sqrt{x_i}\) opposite index \(i\) has
-determinant \(1-u^2(s-2t)\ge 1-s+2t=\det(A)\ge 0\), so testing on
-\((x_1^{-1/2},x_2^{-1/2},x_3^{-1/2})\) (taking limits if any \(x_i=0\))
-yields \(Q+2st\ge 0\). This suffices whenever \(4t^2\ge\abs{z}^2\);
-otherwise \(s<1\) (from \(1-s+2t\ge 0\) and \(\abs{t}<\abs{z}/2\le s/6\)),
-whence \(Q\ge\sqrt{3s}\,\abs{z}\ge (s+\abs{z})\abs{z}\) and
-\(Q+2st-\abs{z}^2\ge s\abs{z}+2st\ge 0\).
+\noindent The size-three base \(\Prop(S_3)\) needed to launch
+Theorem~\ref{thm:frame} at \(b=3\) is already proved self-containedly
+in Corollary~\ref{cor:s3-and-22}.
 
 \section{Real-Orbit \(P_3\)-Forest Certificates for \(\AGammaL(1,8)\) and \(\AGL(2,3)\)}\label{sec:affine89}
 
@@ -1104,7 +1677,7 @@ expansion. Instead, we bound the sorted correlations of every row via a
 plane spanned by a single pivot pair, coupled with rotated cycle tilings
 and weak majorization of log-row prefixes. This collapses each action to
 a one-variable interval cover in \(R\) certified purely in exact integer
-arithmetic, without invoking Lavi's order-four theorem.
+arithmetic, without invoking the order-four certificates.
 
 \subsection{Tuned Three-Cell Bound and Rank-Two Plane Projection}
 
@@ -1538,8 +2111,8 @@ imprimitive, zero uncovered):
 \item The \(16\) prime-degree primitive affine groups \(F_{p,h}\) are
 supersolvable and satisfy \(\Prop(F_{p,h})\) by~\cite[Theorem~1]{PWSupersolvable}.
 \item The \(2\) degree-four primitive groups \(A_4\le S_4\) satisfy
-\(\Prop(S_4)\) by Lavi~\cite[Theorem~3.1]{Lavi} (and subgroup heredity
-for \(A_4\)).
+\(\Prop(S_4)\) by Theorem~\ref{thm:ps4} (and subgroup heredity for
+\(A_4\)).
 \item The \(4\) composite primitive groups in degrees \(25,27\) satisfy
 \eqref{eq:tri-transfer}.
 \item All \(9\) primitive groups in degrees \(8\) and \(9\) embed into
@@ -1570,10 +2143,10 @@ This closes every case of the induction and proves Theorem~\ref{thm:main}.
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{llrr}
 \toprule
-Type & Proof route & Rows & Direct Lavi? \\
+Type & Proof route & Rows & External preprint? \\
 \midrule
 Prim.\ (\(a=1\)) & Prime-degree affine supersolvable~\cite[Theorem~1]{PWSupersolvable} & 16 & No \\
-Prim.\ (\(a=1\)) & Order-four base \(A_4\le S_4\)~\cite[Theorem~3.1]{Lavi} & 2 & Yes \\
+Prim.\ (\(a=1\)) & Self-contained order-four base \(A_4\le S_4\) (Theorem~\ref{thm:ps4}) & 2 & No \\
 Prim.\ (\(a=1\)) & Triangle-improved transfer~\eqref{eq:tri-transfer} (\(b=25,27\)) & 4 & No \\
 Prim.\ (\(a=1\)) & Real-orbit \(P_3\)-forest slopes (Theorem~\ref{thm:affine89}, \(b=8,9\)) & 9 & No \\
 Prim.\ (\(a=1\)) & Row-routing certificates (Section~\ref{sec:census}, \(G(16,1\text{--}9)\)) & 9 & No \\
@@ -1587,7 +2160,7 @@ Imprim.\ (\(a\ge 2\)) & Boolean \(1024\)-vertex cover (Section~\ref{sec:census},
 Imprim.\ (\(a\ge 2\)) & Orbit-sum rational block covers (Section~\ref{sec:census}) & 6 & No \\
 Imprim.\ (\(a\ge 2\)) & Pair-projection intervals (Proposition~\ref{prop:grid-wreath}, \(a=2, b=8,9\)) & 3 & No \\
 \midrule
-\textbf{Total} & \textbf{All raw-failing pairs below degree \(512\) (Uncovered: \(0\))} & \textbf{90} & \textbf{2 (base \(b=4\))} \\
+\textbf{Total} & \textbf{All raw-failing pairs below degree \(512\) (Uncovered: \(0\))} & \textbf{90} & \textbf{0} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1602,9 +2175,10 @@ Hermitian PSD matrix \(A\). (By contrast, \(S_3\) in degree \(3\) and
 respectively, and satisfy the vector-state property \(\Prop\) instead.)
 \end{cor}
 
-\begin{cor}[Unconditional theorem for all groups of odd order]\label{cor:odd-order}
-Without invoking Lavi's order-four theorem~\cite{Lavi}, every finite
-group \(H\le S_n\) of odd order, in every degree \(n\ge 1\) and every
+\begin{cor}[Elementary theorem for all groups of odd order]\label{cor:odd-order}
+Without invoking the order-four SOS certificates, real-orbit
+certificates, or pair-projection intervals, every finite group
+\(H\le S_n\) of odd order, in every degree \(n\ge 1\) and every
 permutation action, satisfies \(\Prop(H)\) and Lieb's permanental
 dominance inequality on every complex Hermitian PSD matrix.
 \end{cor}
@@ -1621,18 +2195,41 @@ the only imprimitive raw-failing pair with both \(a\) and \(\abs{Q}\)
 odd is \((a=3, F_{7,3})\) (sum \(52/105<1\) under~\eqref{eq:tri-transfer},
 since \(F_{7,3}\) has \(6\) seven-cycles and \(14\) pairs of disjoint
 three-cycles). In particular, \(A_4\) and \(S_4\) (orders \(12\) and
-\(24\)) never occur, so Lavi's theorem is never invoked.
+\(24\)) never occur, so Theorem~\ref{thm:ps4} is never invoked.
 \end{proof}
 
-\section{Exact Computational Verification}\label{sec:verify}
+\section{Exact Computational Verification and Dual-Layer Lean~4 Formalization}\label{sec:verify}
 
-All finite rational certificates and census enumerations used in
-Theorems~\ref{thm:main}--\ref{thm:frame},
+\subsection{Standalone Pure-Python Exact-Rational Verifier Suite}
+
+All finite rational certificates, formal polynomial identities, and
+census enumerations used in Theorems~\ref{thm:main}--\ref{thm:frame},
 Proposition~\ref{prop:grid-wreath}, and Section~\ref{sec:census} are
 bundled in the companion pure-Python-standard-library suite
-\texttt{verify\_all.py}, consisting of six modules under
+\texttt{verify\_all.py}, consisting of seven modules under
 \texttt{verifiers/}:
 \begin{enumerate}
+\item \code{verifiers/verify_ps4_hwin_master.py} (calling
+\code{verify_ps4_interiorA_exactQ.py} and
+\code{verify_ps4_Krem_exactQ.py} on the two JSON certificates
+\code{cert_complex_interiorA_cuts020_Q.json} and
+\code{cert_complex_Krem_Q.json}): exact formal
+\(\Q\)-polynomial verification of the \(S_3\) and \(S_4\) character-trace
+identities~\eqref{eq:two-dim-trace}--\eqref{eq:tr-31} and algebraic
+factorizations; exact formal \(\Q\)-polynomial verification of the
+Piece~1 identities~\eqref{eq:p1-blocks}, top block \(M\), quotient-basis
+entries \((u,v,w)\), \(4\det Z\) cancellation, and rational inequalities;
+exact formal \(\Q\)-polynomial verification of all \(16\) Piece~3a
+Fock/tensor block identities~\eqref{eq:fock-blocks} (plus explicit
+complex Gram-vector checks in \(\Sym^2(\mathcal{H})\) and
+\(\mathcal{H}\otimes\mathcal{H}\), including the rank-\(2\) quartic
+cancellation \(H_{00}=4d^4\)); strict JSON schema validation, exact
+\(\Q\)-arithmetic \(LDL^\top\) strict positive definiteness on all
+\(80+149=229\) Gram blocks (\(1{,}065+1{,}527=2{,}592\) strictly
+positive pivots), and full expanded \(G_{48}\)- and \(G_{12}\)-averaged
+polynomial identity checks over \(\Q\) with \(0\) mismatches; plus a
+finite routing diagnostic over \(600\) sampled complex rank-\(2\) and
+rank-\(3\) matrices in \(\mathcal{W}_4\).
 \item \texttt{verifiers/verify\_s2\_wr\_s4\_exact.py}: exact
 \texttt{Fraction} verification of every numerical constant and
 combinatorial count in Section~\ref{sec:s2wrs4} (\(t_4=6/5\),
@@ -1640,16 +2237,14 @@ combinatorial count in Section~\ref{sec:s2wrs4} (\(t_4=6/5\),
 \(\alpha=6/11\), \(32>25\), \(c_X=2/99\), \(c_T=1/12\),
 \(c_V=1/2178\), \(S_4\) moved-point multiplicities, and the \(12\)-wedge
 partition of \(K_4\)'s four-cycles), together with an exact
-directed-integer finite-instance diagnostic (\texttt{check\_g} and the
-rational denominator-clearing wrapper \texttt{integerize}/\texttt{check\_matrix})
-tested on seven structured edge cases (including \(I_8\), \(4\times J_2\),
-\(45^\circ\)-rotated planes, a rank-two same-plane configuration, an
-exact rational PSD chamber matrix, and a rational \(G\oplus H\) Chollet
-direct sum) plus \(1{,}024\) Gaussian-integer Gram draws across ambient
-dimensions \(1,\dots,8\). The operator inequalities of
-Theorem~\ref{thm:s2wrs4} themselves are proved analytically for all
-complex PSD matrices; the matrix loop serves strictly as a
-finite-instance diagnostic.
+directed-integer finite-instance diagnostic (\texttt{check\_g} and
+\texttt{integerize}/\texttt{check\_matrix}) tested on seven structured
+edge cases (including \(I_8\), \(4\times J_2\), \(45^\circ\)-rotated
+planes, a rank-two same-plane configuration, an exact rational PSD
+chamber matrix, and a rational \(G\oplus H\) Chollet direct sum) plus
+\(1{,}024\) Gaussian-integer Gram draws across ambient dimensions
+\(1,\dots,8\). The operator inequalities of Theorem~\ref{thm:s2wrs4}
+themselves are proved analytically for all complex PSD matrices.
 \item \texttt{verifiers/verify\_frame\_induction.py}: exact rational
 checks of the threshold \(1+a(b-1)\ge 2^{b-1}\) and multiaffine corners
 \(k\le 2^{k-1}\), plus exact verification of the \(S_3\) non-absolute
@@ -1673,8 +2268,7 @@ orbit-sum rational block covers and the \(1024\)-vertex Boolean cube
 cover, the exact \(7\)-class singleton and \(8\)-pair imprimitive
 residual check, and exact \(\Z[\sqrt{-3}]\) tetrahedral spectra for
 \(S_4/A_4\) (with optional \texttt{--catalog} SHA-256 verification of
-GAP \texttt{PrimGrp} \texttt{gps1.g}/\texttt{gps2.g} and optional
-\texttt{--lavi-archive} verification of~\cite{LaviZip}).
+GAP \texttt{PrimGrp} \texttt{gps1.g}/\texttt{gps2.g}).
 \item \texttt{verifiers/verify\_90\_row\_ledger.py}: exact verification
 of the \(b\ge 512\) and \(ab\ge 512\) cutoffs and the complete offline
 \(90/90\) closure ledger of Table~\ref{tab:90rows} (with optional
@@ -1682,20 +2276,84 @@ of the \(b\ge 512\) and \(ab\ge 512\) cutoffs and the complete offline
 all \(90/90\) rows verbatim against GAP~4.16.1).
 \end{enumerate}
 
-Every Python file in the suite is automatically audited via
-\texttt{ast.parse} to contain zero \texttt{assert} statements (all
-checks raise \texttt{RuntimeError} explicitly). Running
-\texttt{python3 -I -B verify\_all.py} and
-\texttt{python3 -O -I -B verify\_all.py} executes in approximately six
-seconds on a single CPU thread and produces byte-identical passing
-output.
+Every Python file in the repository (\(12\) files, excluding build
+directories) is automatically audited via \texttt{ast.parse} to contain
+zero \texttt{assert} statements (all checks raise \texttt{RuntimeError}
+explicitly). Running \texttt{python3 -W error -I -B verify\_all.py} and
+\texttt{python3 -W error -O -I -B verify\_all.py} executes in
+approximately twelve seconds on a single CPU thread and produces
+byte-identical passing output.
+
+\subsection{Dual-Layer Lean~4 Formalization and Independent Kernel Replay}
+
+Alongside the Python verifier suite, the companion repository includes
+two Lean~4.35.0 formalization packages totaling \(92\) Lean source
+files (\(22{,}400\) lines) and \(44{,}303\) declarations independently
+replayed with zero errors by the Rust \texttt{nanoda\_bin} proof
+checker, with zero \texttt{sorry}, zero \texttt{admit}, zero
+\texttt{native\_decide}, and zero custom axioms (using only Lean's
+standard axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}):
+\begin{enumerate}
+\item \emph{Continuous complex PSD operator engine}
+(\code{lean/continuous/}, Mathlib \texttt{v4.35.0}, \(14\) files,
+\(10{,}617\) lines, \(38{,}162\) \texttt{nanoda\_bin} declarations,
+\(30\) exported headline theorems): formalizes the permanent, orbit
+Gram, vector-state property \(\Prop(H)\), Lieb's block-permanent
+inequality (\code{lieb_block_permanent_finset}), Marcus's
+inequality, subgroup and orbit-product heredity, semiregular and
+transitive abelian baselines, the first-order Fock cut, the complete
+frame-operator induction (\code{hasPropertyP_wreath_induction},
+Theorem~\ref{thm:frame}), the complete box-free proof of
+\(\Prop(S_2\wr S_4)\) (\code{hasPropertyP_s2WrS4},
+Theorem~\ref{thm:s2wrs4}), unconditional \(\Prop(S_3)\)
+(\code{hasPropertyP_S3}), and the complete analytic reduction of
+\(\Prop(S_4)\) to \(\mathcal{W}_4\)
+(\code{hasPropertyP_S4_of_std31_window},
+Proposition~\ref{prop:ps4-red}). Verified by \texttt{lake build}
+(\(3{,}338\) jobs), \texttt{lake env leanchecker LiebSolvable}, and
+Rust \texttt{nanoda\_bin~0.4.19} (\(38{,}162\) declarations, \(0\)
+errors; SHA-256 receipts in \code{lean/continuous/audit_report.json}).
+\item \emph{Zero-dependency finite census and certificate layer}
+(\texttt{lean/census/}, zero external Lake packages, \(78\) files,
+\(11{,}783\) lines, \(6{,}141\) \texttt{nanoda\_bin} declarations,
+\(427\) public theorems): formalizes the exact rational arithmetic,
+\(S_2\wr S_4\) and frame-induction constants, the real-orbit
+\(P_3\)-forest certificates for \(\AGammaL(1,8)\) (\(19/25\)) and
+\(\AGL(2,3)\) (\(23/25\)), the \(17+9+43\) grid and affine-wreath
+interval covers, the \(12\) primitive row-routing certificates, the
+\(8\) rational block covers (including the \(1{,}024\)-vertex Boolean
+cube), the large-degree cutoffs, and the complete \(90/90\) solvable
+census ledger (\texttt{UNCOVERED = 0}), guarded by \texttt{rfl}
+specification theorems in \texttt{Audit.lean} and \texttt{SpecGate.lean}.
+Verified across four independent kernel replay paths:
+\texttt{lake --wfail build} (\(0\) warnings),
+\texttt{leanchecker --fresh}, \texttt{leanchecker --from-export},
+\texttt{leanchecker-paranoid --from-export}, and Rust
+\texttt{nanoda\_bin} (\(6{,}141\) declarations, \(0\) errors; receipts
+in \texttt{lean/census/audit\_report.json}).
+\end{enumerate}
+
+\paragraph{Formalization boundary.}
+For full transparency, two components remain outside the current Lean~4
+kernel proof terms and are verified by the proofs in this paper and the
+exact-rational Python suite: (a)~the four-piece closure of the singular
+window \(\mathcal{W}_4\) (Subsections~\ref{subsec:ps4-piece1}--\ref{subsec:ps4-sos}),
+which supplies the sole hypothesis of
+\texttt{hasPropertyP\_S4\_of\_std31\_window} in \texttt{PS4Closure.lean}
+and is certified by \texttt{verifiers/verify\_ps4\_hwin\_master.py}
+(\(229\) strict \(\Q\)-\(LDL^\top\) blocks, \(2{,}592\) positive
+pivots); and (b)~the end-to-end glue connecting the continuous PSD
+layer (\texttt{lean/continuous/}) to the discrete finite census layer
+(\texttt{lean/census/}) and to the completeness of the GAP
+\texttt{PrimGrp} database below degree \(512\).
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, posed the
 all-solvable permanental dominance problem, directed the proof strategy,
 and take responsibility for the content of the paper. AI assistants
 (Codex and Antigravity) contributed to proof exploration, exact rational
-verification scripting, and manuscript drafting.
+verification scripting, Lean~4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \raggedright
@@ -1729,10 +2387,6 @@ pinned commit \texttt{af1283e6d9d733061db10e2045b79b59f3183c50}.
 \emph{A Conjecture on the Permanent of Positive Semidefinite Matrices},
 Hexagon preprint \texttt{2611.00429v1}, September 26, 2026.
 \url{https://hexagonmath.org/pdf/2611.00429v1}.
-
-\bibitem{LaviZip} Y. Lavi,
-\emph{Verification supplement for ``A Conjecture on the Permanent of Positive Semidefinite Matrices''},
-Zenodo dataset, 2026. \doi{10.5281/zenodo.22976216}.
 
 \bibitem{Lieb} E. H. Lieb, Proofs of some conjectures on permanents,
 \emph{J. Math. Mech.} \textbf{16} (1966), no.~2, 127--134.
