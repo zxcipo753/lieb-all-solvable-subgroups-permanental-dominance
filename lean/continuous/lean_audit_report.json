@@ -1,0 +1,418 @@
+{
+  "archive_bytes": 99886169,
+  "archive_sha256": "8b97aa8655b5688f13a69c666c1c3729f6ed4e692d9135bdb77fc4f5370bc8c4",
+  "axioms": {
+    "LiebSolvable.cycle_permanent_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.first_order_fock_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.fourierBlock_S4_of_singular_correlation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.fourierBlock_match22_le_permanent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.fourierBlock_std31_le_permanent_of_complement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.fourierBlock_std31_le_permanent_of_singular_ge3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.fourierBlock_stdSign211_le_permanent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_A4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_S1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_S2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_S3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_S3_wreath_S4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_S4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_S4_of_std31_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_S4_wreath_S2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_S4_wreath_S3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_S4_wreath_S4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_abelian_transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_congr_equiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_directProduct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_of_correlation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_of_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_s2WrS4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_semiregular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_wreath_S1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_wreath_S2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_wreath_S3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_wreath_S4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_wreath_induction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.hasPropertyP_wreath_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.lieb_block_permanent_finset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.lieb_block_permanent_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.marcus_permanent_ineq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.piece1_coordDeficit_posSemidef": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.piece2_interiorA_posSemidef": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.piece3_spectral_dichotomy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.piece3a_coordDeficit_posSemidef": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.piece3b_krem_posSemidef": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.posSemidef_S4_of_singular_correlation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.s2WrS4_main_minorant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.s2WrS4_ordered_minorant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebSolvable.std31_window_posSemidef": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "build": {
+    "exit_code": 0,
+    "note": "verified by prior lake --wfail build",
+    "warnings": 0
+  },
+  "elapsed_seconds": 1168.02,
+  "export": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bytes": 670983370,
+    "decl_counts": {
+      "axiom": 3,
+      "ctors": 937,
+      "def": 8644,
+      "opaque": 30,
+      "quot": 4,
+      "recs": 836,
+      "thm": 28068,
+      "types": 834
+    },
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "lines": 12959465,
+    "seconds": 117.71,
+    "sha256": "cbd4c281843ca17eeb18a8bfb9ebae30a6e692a4e3b44a402b165be323874d91",
+    "targets": [
+      "LiebSolvable.cycle_permanent_ge",
+      "LiebSolvable.first_order_fock_cut",
+      "LiebSolvable.fourierBlock_S4_of_singular_correlation",
+      "LiebSolvable.fourierBlock_match22_le_permanent",
+      "LiebSolvable.fourierBlock_std31_le_permanent_of_complement",
+      "LiebSolvable.fourierBlock_std31_le_permanent_of_singular_ge3",
+      "LiebSolvable.fourierBlock_stdSign211_le_permanent",
+      "LiebSolvable.hasPropertyP_A4",
+      "LiebSolvable.hasPropertyP_S1",
+      "LiebSolvable.hasPropertyP_S2",
+      "LiebSolvable.hasPropertyP_S3",
+      "LiebSolvable.hasPropertyP_S3_wreath_S4",
+      "LiebSolvable.hasPropertyP_S4",
+      "LiebSolvable.hasPropertyP_S4_of_std31_window",
+      "LiebSolvable.hasPropertyP_S4_wreath_S2",
+      "LiebSolvable.hasPropertyP_S4_wreath_S3",
+      "LiebSolvable.hasPropertyP_S4_wreath_S4",
+      "LiebSolvable.hasPropertyP_abelian_transitive",
+      "LiebSolvable.hasPropertyP_congr_equiv",
+      "LiebSolvable.hasPropertyP_directProduct",
+      "LiebSolvable.hasPropertyP_of_correlation",
+      "LiebSolvable.hasPropertyP_of_le",
+      "LiebSolvable.hasPropertyP_s2WrS4",
+      "LiebSolvable.hasPropertyP_semiregular",
+      "LiebSolvable.hasPropertyP_wreath_S1",
+      "LiebSolvable.hasPropertyP_wreath_S2",
+      "LiebSolvable.hasPropertyP_wreath_S3",
+      "LiebSolvable.hasPropertyP_wreath_S4",
+      "LiebSolvable.hasPropertyP_wreath_induction",
+      "LiebSolvable.hasPropertyP_wreath_step",
+      "LiebSolvable.lieb_block_permanent_finset",
+      "LiebSolvable.lieb_block_permanent_sum",
+      "LiebSolvable.marcus_permanent_ineq",
+      "LiebSolvable.piece1_coordDeficit_posSemidef",
+      "LiebSolvable.piece2_interiorA_posSemidef",
+      "LiebSolvable.piece3_spectral_dichotomy",
+      "LiebSolvable.piece3a_coordDeficit_posSemidef",
+      "LiebSolvable.piece3b_krem_posSemidef",
+      "LiebSolvable.posSemidef_S4_of_singular_correlation",
+      "LiebSolvable.s2WrS4_main_minorant",
+      "LiebSolvable.s2WrS4_ordered_minorant",
+      "LiebSolvable.std31_window_posSemidef"
+    ],
+    "total_exported_decls": 39356
+  },
+  "file_count": 23,
+  "forbidden_constructs": 0,
+  "headline_theorem_count": 42,
+  "headline_theorems_verified": [
+    "LiebSolvable.lieb_block_permanent_sum",
+    "LiebSolvable.lieb_block_permanent_finset",
+    "LiebSolvable.marcus_permanent_ineq",
+    "LiebSolvable.hasPropertyP_of_le",
+    "LiebSolvable.hasPropertyP_directProduct",
+    "LiebSolvable.hasPropertyP_of_correlation",
+    "LiebSolvable.hasPropertyP_S1",
+    "LiebSolvable.hasPropertyP_S2",
+    "LiebSolvable.cycle_permanent_ge",
+    "LiebSolvable.hasPropertyP_semiregular",
+    "LiebSolvable.hasPropertyP_abelian_transitive",
+    "LiebSolvable.first_order_fock_cut",
+    "LiebSolvable.hasPropertyP_congr_equiv",
+    "LiebSolvable.hasPropertyP_wreath_S1",
+    "LiebSolvable.hasPropertyP_wreath_step",
+    "LiebSolvable.hasPropertyP_wreath_induction",
+    "LiebSolvable.hasPropertyP_wreath_S2",
+    "LiebSolvable.hasPropertyP_wreath_S3",
+    "LiebSolvable.hasPropertyP_wreath_S4",
+    "LiebSolvable.s2WrS4_ordered_minorant",
+    "LiebSolvable.s2WrS4_main_minorant",
+    "LiebSolvable.hasPropertyP_s2WrS4",
+    "LiebSolvable.hasPropertyP_S3",
+    "LiebSolvable.fourierBlock_S4_of_singular_correlation",
+    "LiebSolvable.posSemidef_S4_of_singular_correlation",
+    "LiebSolvable.fourierBlock_match22_le_permanent",
+    "LiebSolvable.fourierBlock_stdSign211_le_permanent",
+    "LiebSolvable.fourierBlock_std31_le_permanent_of_complement",
+    "LiebSolvable.fourierBlock_std31_le_permanent_of_singular_ge3",
+    "LiebSolvable.hasPropertyP_S4_of_std31_window",
+    "LiebSolvable.piece1_coordDeficit_posSemidef",
+    "LiebSolvable.piece2_interiorA_posSemidef",
+    "LiebSolvable.piece3a_coordDeficit_posSemidef",
+    "LiebSolvable.piece3_spectral_dichotomy",
+    "LiebSolvable.piece3b_krem_posSemidef",
+    "LiebSolvable.std31_window_posSemidef",
+    "LiebSolvable.hasPropertyP_S4",
+    "LiebSolvable.hasPropertyP_A4",
+    "LiebSolvable.hasPropertyP_S4_wreath_S2",
+    "LiebSolvable.hasPropertyP_S4_wreath_S3",
+    "LiebSolvable.hasPropertyP_S4_wreath_S4",
+    "LiebSolvable.hasPropertyP_S3_wreath_S4"
+  ],
+  "leanchecker-paranoid_from_export": {
+    "exit_code": 0,
+    "output": "Lean default kernel accepts the solution",
+    "seconds": 929.97
+  },
+  "leanchecker_env": {
+    "exit_code": 0,
+    "output": "",
+    "seconds": 539.63
+  },
+  "leanchecker_from_export": {
+    "exit_code": 0,
+    "output": "Lean default kernel accepts the solution",
+    "seconds": 742.95
+  },
+  "nanoda_bin": {
+    "declarations": 39356,
+    "errors": 0,
+    "exit_code": 0,
+    "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 39356 declarations with no errors",
+    "seconds": 407.35,
+    "threads": 3
+  },
+  "per_file_lines": {
+    "LiebSolvable.lean": 24,
+    "LiebSolvable/FirstOrderFockCut.lean": 430,
+    "LiebSolvable/FrameInduction.lean": 258,
+    "LiebSolvable/FrameInductionClosure.lean": 1768,
+    "LiebSolvable/FrameInductionStep2.lean": 320,
+    "LiebSolvable/FrameInductionStep3.lean": 187,
+    "LiebSolvable/LiebBaselines.lean": 1407,
+    "LiebSolvable/LiebCore.lean": 1011,
+    "LiebSolvable/PS4Analytic.lean": 965,
+    "LiebSolvable/PS4Closure.lean": 1532,
+    "LiebSolvable/PS4HWinCertInteriorA.lean": 3839,
+    "LiebSolvable/PS4HWinCertKrem.lean": 6733,
+    "LiebSolvable/PS4HWinClosure.lean": 206,
+    "LiebSolvable/PS4HWinCommon.lean": 590,
+    "LiebSolvable/PS4HWinPiece1.lean": 1846,
+    "LiebSolvable/PS4HWinPiece3a.lean": 754,
+    "LiebSolvable/PS4HWinSOSCones.lean": 1087,
+    "LiebSolvable/PS4HWinSOSKernel.lean": 2600,
+    "LiebSolvable/PS4HWinSOSTables.lean": 283,
+    "LiebSolvable/S2WrS4Analytic.lean": 379,
+    "LiebSolvable/S2WrS4Complete.lean": 1636,
+    "LiebSolvable/S2WrS4Step2.lean": 281,
+    "LiebSolvable/S2WrS4Step3.lean": 344
+  },
+  "source_sha256": {
+    "LiebSolvable.lean": "9a17b3777c53ab60717b973b9ed2d63463b51bf0c8e902a9364bce5c0300b10e",
+    "LiebSolvable/FirstOrderFockCut.lean": "3eba28a5f4dea9e57e85325e2592995ad45eaf23fd2c4eabb1bcfa32bdfa0a04",
+    "LiebSolvable/FrameInduction.lean": "612b5a984c76c528c64fb761135483cfdeb28e8b729b059c80b4811384ac6353",
+    "LiebSolvable/FrameInductionClosure.lean": "b9bdda1d2cdc5a538f29f252aaa796ae9e096b10442b5c5b080aa40fc476d278",
+    "LiebSolvable/FrameInductionStep2.lean": "058bbccfb3e9ad919d89c81a1abda0a3b2f99edb4da1d3201fe2edd9a0bd69e3",
+    "LiebSolvable/FrameInductionStep3.lean": "1b75141693f95b74d54493f20ab3e300c780f536f3af11974b806000a3123369",
+    "LiebSolvable/LiebBaselines.lean": "24df53849cf5f026b6b1870e0bcbbcbe51eb4688f48fdf22371825b09de7f8b5",
+    "LiebSolvable/LiebCore.lean": "79effc4e8ea62bf98354bf2bde5ce731be744713daac9121cb71a4eb4ace876d",
+    "LiebSolvable/PS4Analytic.lean": "21123716abe964d77610b5902537762084a6c64287902af62b9a74c39956ab24",
+    "LiebSolvable/PS4Closure.lean": "f6b363b539f8825070aa89cd41de0bc8f6e789b7cf63de7a543ff1c926d76c3f",
+    "LiebSolvable/PS4HWinCertInteriorA.lean": "0b3aa997c732ad64f09b1f8336b4b443656b97da83a5d5ee3624a68ceeda8494",
+    "LiebSolvable/PS4HWinCertKrem.lean": "3d57efbc3d1af68699a36ed386ab3718b220efb4204b5e4d8c415d3ab7c63968",
+    "LiebSolvable/PS4HWinClosure.lean": "984e8b083486c1d143bb62f81080f8445f7ad5830e0e46d5395517314424666d",
+    "LiebSolvable/PS4HWinCommon.lean": "373b16778ece697cdb6e76efcc43d5109092983310e7668e424a9a73773a7156",
+    "LiebSolvable/PS4HWinPiece1.lean": "ae6d03d2ebb01bacf2b2b1190058d6dd298fb52ca923f844cef753bd9419250f",
+    "LiebSolvable/PS4HWinPiece3a.lean": "fc0d27c05d74c059a0d13431e342cb729b7e27141171c9301ae1dd5c73182af2",
+    "LiebSolvable/PS4HWinSOSCones.lean": "4138e4ab2ff8a13c6bbbcdd634e06f38cb44c0ef13dcb84f0d80a7473d6c1515",
+    "LiebSolvable/PS4HWinSOSKernel.lean": "c97e9659ffbc7086b0c7c92cbfe30315243019a638f707e4f6b602174ea61337",
+    "LiebSolvable/PS4HWinSOSTables.lean": "24212ab5d155f6897651d81ca9902fb53ca76262227b11c383248c5ff53e24e5",
+    "LiebSolvable/S2WrS4Analytic.lean": "a85ca0226ead70ce13741ab8850de438c4be5acb014298979f581f564f0f6ae1",
+    "LiebSolvable/S2WrS4Complete.lean": "0ac279c808208485243462fbc1225966fff0b16ff63ab5e90fc59949f394f0be",
+    "LiebSolvable/S2WrS4Step2.lean": "56f8a82b4d361fde5c66a625193af224fe51a0a873b0e8955fe2ba2521df2295",
+    "LiebSolvable/S2WrS4Step3.lean": "15624c11f8df2f349438745c5bfec6ddae0bdf75f9b00e012f6cc79ea70ce79c"
+  },
+  "total_lines": 28480
+}

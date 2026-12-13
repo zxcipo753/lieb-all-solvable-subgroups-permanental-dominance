@@ -57,7 +57,7 @@
 \title{Lieb's Permanental Dominance Conjecture\\
 for All Solvable Subgroups of Symmetric Groups}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 11, 2026}
+\date{December 13, 2026}
 
 \begin{document}
 \maketitle
@@ -108,9 +108,11 @@ plane projection interval covers for \(G(16,10)=(S_4\times S_4)\rtimes C_2\),
 transfer, eight rational block covers (including a \(1024\)-vertex
 Boolean cube), and twelve row-routing certificates. A standalone
 pure-Python suite verifies all rational certificates, and a dual-layer
-Lean~4 formalization (\(44{,}303\) Rust \texttt{nanoda\_bin}-checked
-declarations) formalizes the continuous PSD wreath/operator engine up to
-\(\mathcal{W}_4\) and the \(90\)-row census layer.
+Lean~4 formalization (\(45{,}497\) Rust \texttt{nanoda\_bin}-checked
+declarations across four independent kernels) formalizes the complete
+continuous PSD engine---including unconditional \(\Prop(S_4)\),
+\(\Prop(A_4)\), \(\Prop(S_2\wr S_4)\), and the frame-operator wreath
+induction---together with the \(90\)-row census layer.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -233,12 +235,14 @@ spectral window
  :=\bigl\{E\in\C^{4\times 4}:E\succeq 0,\; E_{ii}=1\text{ for all }i,\;
           \det E=0,\; 2<\lambda_{\max}(E)<3\bigr\}
 \]
----is closed analytically (and formalized in Lean~4), while
+---is closed analytically, while
 \(\mathcal{W}_4\) is closed by an exhaustive four-piece partition
 combining two computer-free collar proofs with two compact exact-rational
 degree-\(6\) Hermitian matrix sum-of-squares certificates (\(229\)
 strictly positive definite rational Gram blocks, \(2{,}592\) positive
-\(LDL^\top\) pivots).
+\(LDL^\top\) pivots); the complete proof of \(\Prop(S_4)\), including
+all four pieces of \(\mathcal{W}_4\), is machine-checked unconditionally
+in Lean~4.
 \end{mainthm}
 
 \begin{mainthm}[Box-free four-pair inequality for \(S_2\wr S_4\)]\label{thm:s2wrs4}
@@ -2276,7 +2280,7 @@ of the \(b\ge 512\) and \(ab\ge 512\) cutoffs and the complete offline
 all \(90/90\) rows verbatim against GAP~4.16.1).
 \end{enumerate}
 
-Every Python file in the repository (\(12\) files, excluding build
+Every Python file in the repository (\(13\) files, excluding build
 directories) is automatically audited via \texttt{ast.parse} to contain
 zero \texttt{assert} statements (all checks raise \texttt{RuntimeError}
 explicitly). Running \texttt{python3 -W error -I -B verify\_all.py} and
@@ -2287,18 +2291,17 @@ byte-identical passing output.
 \subsection{Dual-Layer Lean~4 Formalization and Independent Kernel Replay}
 
 Alongside the Python verifier suite, the companion repository includes
-two Lean~4.35.0 formalization packages totaling \(92\) Lean source
-files (\(22{,}400\) lines) and \(44{,}303\) declarations independently
-replayed with zero errors by the Rust \texttt{nanoda\_bin} proof
-checker, with zero \texttt{sorry}, zero \texttt{admit}, zero
-\texttt{native\_decide}, and zero custom axioms (using only Lean's
-standard axioms \texttt{propext}, \texttt{Classical.choice}, and
-\texttt{Quot.sound}):
+two Lean~4.35.0 formalization packages totaling \(101\) Lean source
+files (\(40{,}263\) lines) and \(45{,}497\) declarations independently
+replayed with zero errors across four independent proof kernels, with
+zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide},
+and zero custom axioms (using only Lean's standard axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}):
 \begin{enumerate}
 \item \emph{Continuous complex PSD operator engine}
-(\code{lean/continuous/}, Mathlib \texttt{v4.35.0}, \(14\) files,
-\(10{,}617\) lines, \(38{,}162\) \texttt{nanoda\_bin} declarations,
-\(30\) exported headline theorems): formalizes the permanent, orbit
+(\code{lean/continuous/}, Mathlib \texttt{v4.35.0}, \(23\) files,
+\(28{,}480\) lines, \(39{,}356\) \texttt{nanoda\_bin} declarations,
+\(42\) exported headline theorems): formalizes the permanent, orbit
 Gram, vector-state property \(\Prop(H)\), Lieb's block-permanent
 inequality (\code{lieb_block_permanent_finset}), Marcus's
 inequality, subgroup and orbit-product heredity, semiregular and
@@ -2307,13 +2310,23 @@ frame-operator induction (\code{hasPropertyP_wreath_induction},
 Theorem~\ref{thm:frame}), the complete box-free proof of
 \(\Prop(S_2\wr S_4)\) (\code{hasPropertyP_s2WrS4},
 Theorem~\ref{thm:s2wrs4}), unconditional \(\Prop(S_3)\)
-(\code{hasPropertyP_S3}), and the complete analytic reduction of
-\(\Prop(S_4)\) to \(\mathcal{W}_4\)
-(\code{hasPropertyP_S4_of_std31_window},
-Proposition~\ref{prop:ps4-red}). Verified by \texttt{lake build}
-(\(3{,}338\) jobs), \texttt{lake env leanchecker LiebSolvable}, and
-Rust \texttt{nanoda\_bin~0.4.19} (\(38{,}162\) declarations, \(0\)
-errors; SHA-256 receipts in \code{lean/continuous/audit_report.json}).
+(\code{hasPropertyP_S3}), the analytic reduction of \(\Prop(S_4)\) to
+\(\mathcal{W}_4\) (\code{hasPropertyP_S4_of_std31_window},
+Proposition~\ref{prop:ps4-red}), and the complete four-piece closure of
+\(\mathcal{W}_4\) (\code{std31_window_posSemidef}, discharging the sole
+remaining window hypothesis via the computer-free Pieces~1 and~3a and
+pure-kernel exact-integer SOS certificates in
+\code{PS4HWinCertInteriorA.lean} and \code{PS4HWinCertKrem.lean}),
+yielding unconditional \(\Prop(S_4)\) (\code{hasPropertyP_S4}),
+\(\Prop(A_4)\) (\code{hasPropertyP_A4}), and the wreath corollaries
+\(\Prop(S_4\wr S_b)\) for \(b\in\{2,3,4\}\) and \(\Prop(S_3\wr S_4)\).
+Verified across all four independent kernel replay paths:
+\texttt{lake --wfail build} (\(0\) errors, \(0\) warnings),
+\texttt{leanchecker} (both in-environment and \texttt{--from-export}),
+\texttt{leanchecker-paranoid --from-export}, and Rust
+\texttt{nanoda\_bin} (\(39{,}356\) declarations, \(0\) errors; receipts
+in \code{lean/continuous/lean_audit_report.json} and
+\code{lean/continuous/nanoda_report.txt}).
 \item \emph{Zero-dependency finite census and certificate layer}
 (\texttt{lean/census/}, zero external Lake packages, \(78\) files,
 \(11{,}783\) lines, \(6{,}141\) \texttt{nanoda\_bin} declarations,
@@ -2335,25 +2348,21 @@ in \texttt{lean/census/audit\_report.json}).
 \end{enumerate}
 
 \paragraph{Formalization boundary.}
-For full transparency, two components remain outside the current Lean~4
-kernel proof terms and are verified by the proofs in this paper and the
-exact-rational Python suite: (a)~the four-piece closure of the singular
-window \(\mathcal{W}_4\) (Subsections~\ref{subsec:ps4-piece1}--\ref{subsec:ps4-sos}),
-which supplies the sole hypothesis of
-\texttt{hasPropertyP\_S4\_of\_std31\_window} in \texttt{PS4Closure.lean}
-and is certified by \texttt{verifiers/verify\_ps4\_hwin\_master.py}
-(\(229\) strict \(\Q\)-\(LDL^\top\) blocks, \(2{,}592\) positive
-pivots); and (b)~the end-to-end glue connecting the continuous PSD
-layer (\texttt{lean/continuous/}) to the discrete finite census layer
-(\texttt{lean/census/}) and to the completeness of the GAP
-\texttt{PrimGrp} database below degree \(512\).
+With the four-piece closure of \(\mathcal{W}_4\) and unconditional
+\(\Prop(S_4)\) now verified end-to-end inside \code{lean/continuous/},
+what remains outside the current Lean~4 kernel proof terms---and is
+established by the proofs in this paper and the exact-rational Python
+suite---is the end-to-end glue connecting the continuous complex PSD
+operator layer (\texttt{lean/continuous/}) to the discrete finite
+census and certificate layer (\texttt{lean/census/}) and to the
+completeness of the GAP \texttt{PrimGrp} database below degree \(512\).
 
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, posed the
-all-solvable permanental dominance problem, directed the proof strategy,
-and take responsibility for the content of the paper. AI assistants
-(Codex and Antigravity) contributed to proof exploration, exact rational
-verification scripting, Lean~4 formalization, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the
+mathematical framework and proof strategy, and take responsibility for
+the content of the paper. An AI assistant (Antigravity) contributed to
+proof exploration, verification scripting, Lean~4 formalization, and
+manuscript drafting.
 
 \begin{thebibliography}{99}
 \raggedright

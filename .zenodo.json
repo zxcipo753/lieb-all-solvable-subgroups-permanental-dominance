@@ -1,8 +1,8 @@
 {
   "resource_type": {"id": "publication-preprint"},
   "title": "Lieb's Permanental Dominance Conjecture for All Solvable Subgroups of Symmetric Groups",
-  "publication_date": "2026-12-11",
-  "version": "2.0.0",
+  "publication_date": "2026-12-13",
+  "version": "2.1.0",
   "publisher": "Zenodo",
   "creators": [
     {
@@ -31,7 +31,7 @@
   "related_identifiers": [
     {
       "scheme": "url",
-      "identifier": "https://github.com/zxcipo753/lieb-all-solvable-subgroups-permanental-dominance/releases/tag/v2.0.0",
+      "identifier": "https://github.com/zxcipo753/lieb-all-solvable-subgroups-permanental-dominance/releases/tag/v2.1.0",
       "relation_type": {"id": "issupplementto"}
     },
     {

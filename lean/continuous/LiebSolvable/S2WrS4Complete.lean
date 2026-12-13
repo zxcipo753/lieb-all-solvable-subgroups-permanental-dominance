@@ -259,7 +259,7 @@ private lemma wr_fock_lift_gram_aux {κ J : Type*} [Fintype κ] [DecidableEq κ]
     (e l : κ → ℝ) (hl_ge1 : ∀ k, 1 ≤ l k)
     (hdiag_E : Uᴴ * pairE p q * U = Matrix.diagonal (fun k => (e k : ℂ)))
     (i₀ j₀ : κ) (hij : i₀ ≠ j₀) (hsupp : ∀ k, k ≠ i₀ → k ≠ j₀ → e k = 0)
-    (hsum_e2 : ∑ k : κ, e k ^ 2 = 2 * P)
+    (_hsum_e2 : ∑ k : κ, e k ^ 2 = 2 * P)
     (g₀ h₀ : ℝ) (hg₀ : 0 < g₀) (hh₀ : 0 < h₀)
     (hga : (e i₀ / Real.sqrt (2 * P)) ^ 2 = g₀ * (l i₀ ^ 2 - 1))
     (hhb : (e j₀ / Real.sqrt (2 * P)) ^ 2 = h₀ * (l j₀ ^ 2 - 1))

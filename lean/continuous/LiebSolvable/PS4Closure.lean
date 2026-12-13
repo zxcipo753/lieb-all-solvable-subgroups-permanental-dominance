@@ -58,7 +58,7 @@ theorem frame_comm {n d : ℕ} (V : Matrix (Fin n) (Fin d) ℂ)
     (c : ℂ) (hV : V * Vᴴ = 1 - c • onesMat n) (g : PermN n) :
     (V * Vᴴ) * coordRep n g = coordRep n g * (V * Vᴴ) := by
   rw [hV]
-  simp [sub_mul, mul_sub, Matrix.smul_mul, Matrix.mul_smul, ones_coord, coord_ones]
+  simp [sub_mul, mul_sub, ones_coord, coord_ones]
 
 def frameRep {n d : ℕ} (V : Matrix (Fin n) (Fin d) ℂ)
     (c : ℂ) (ho : Vᴴ * V = 1) (hp : V * Vᴴ = 1 - c • onesMat n) :
@@ -99,7 +99,7 @@ theorem frame_trace {n d : ℕ} (V : Matrix (Fin n) (Fin d) ℂ)
       rw [← Matrix.mul_assoc, hp]
     _ = _ := by
       rw [sub_mul, one_mul, Matrix.smul_mul, ones_coord, Matrix.trace_sub, Matrix.trace_smul]
-      simp [onesMat, fixedTrace, coordRep, Matrix.trace, Matrix.diag, mul_comm]
+      simp [onesMat, fixedTrace, coordRep, Matrix.trace, Matrix.diag]
 
 def a21 : ℂ := ((Real.sqrt 2 : ℝ) : ℂ) / 2
 def b21 : ℂ := ((Real.sqrt 6 : ℝ) : ℂ) / 6
@@ -138,7 +138,7 @@ theorem v21_proj : v21 * v21ᴴ = 1 - (1 / 3 : ℂ) • onesMat 3 := by
   ext i j
   rw [Matrix.mul_apply, Fin.sum_univ_two]
   simp only [Matrix.conjTranspose_apply, Matrix.one_apply, Matrix.sub_apply,
-    Matrix.smul_apply, Matrix.of_apply]
+    Matrix.smul_apply]
   fin_cases i <;> fin_cases j <;>
     simp [onesMat, v21, a21_star, b21_star] <;>
     (try ring_nf) <;> (try norm_num [a21_sq, b21_sq])
@@ -154,7 +154,7 @@ theorem v31_proj : v31 * v31ᴴ = 1 - (1 / 4 : ℂ) • onesMat 4 := by
   ext i j
   rw [Matrix.mul_apply, Fin.sum_univ_three]
   simp only [Matrix.conjTranspose_apply, Matrix.one_apply, Matrix.sub_apply,
-    Matrix.smul_apply, Matrix.of_apply]
+    Matrix.smul_apply]
   fin_cases i <;> fin_cases j <;>
     norm_num [onesMat, v31]
 
@@ -246,7 +246,7 @@ def twist {n d : ℕ} (r : PermN n →* MatN d) : PermN n →* MatN d where
   toFun g := permDet n g • r g
   map_one' := by simp
   map_mul' g h := by
-    simp [Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_comm]
+    simp [smul_smul, mul_comm]
 
 def stdSign211Rep : Equiv.Perm (Fin 4) →* Matrix (Fin 3) (Fin 3) ℂ :=
   twist std31Rep
@@ -357,7 +357,7 @@ private theorem eig_const {n : ℕ} {A : MatN n} (h : A.IsHermitian) (z : ℂ) :
     eigConj h (fun _ => z) = z • 1 := by
   have hd : Matrix.diagonal (fun _ : Fin n => z) = z • (1 : MatN n) := by
     ext i j
-    by_cases e : i = j <;> simp [Matrix.diagonal_apply, Matrix.one_apply, e]
+    by_cases e : i = j <;> simp [e]
   dsimp [eigConj]
   rw [hd, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, eig_right]
 
@@ -396,9 +396,7 @@ private theorem eig_det {n : ℕ} {A : MatN n} (h : A.IsHermitian) (f : Fin n �
 private theorem eig_psd {n : ℕ} {A : MatN n} (h : A.IsHermitian)
     (f : Fin n → ℂ) (hf : ∀ i, 0 ≤ f i) : (eigConj h f).PosSemidef := by
   let U : MatN n := h.eigenvectorUnitary
-  first
-  | exact (psd_diag hf).mul_mul_conjTranspose_same U
-  | simpa [eigConj, U] using (psd_diag hf).conjTranspose_mul_mul_same Uᴴ
+  exact (psd_diag hf).mul_mul_conjTranspose_same U
 
 private theorem tr_spec {n : ℕ} {A : MatN n} (h : A.IsHermitian) :
     A.trace = ((∑ i, h.eigenvalues i : ℝ) : ℂ) := by
@@ -427,7 +425,7 @@ private theorem tr_sq_spec {n : ℕ} {A : MatN n} (h : A.IsHermitian) :
       _ = U * (D * (Uᴴ * U) * D) * Uᴴ := by simp only [Matrix.mul_assoc]
       _ = _ := by
         rw [show Uᴴ * U = 1 from eig_left h, mul_one]
-        simp [eigConj, U, D, Matrix.diagonal_mul_diagonal, pow_two, Pi.mul_def]
+        simp [eigConj, U, D, Matrix.diagonal_mul_diagonal, pow_two]
   rw [hm, eig_trace]
   simp
 
@@ -454,7 +452,7 @@ theorem trace_smul_one_sub_posSemidef {d : ℕ} {F : Matrix (Fin d) (Fin d) ℂ}
 private theorem diag_one {n : ℕ} {A : MatN n} (hd : ∀ i, A i i = 1) :
     Matrix.diagonal A.diag = 1 := by
   ext i j
-  by_cases e : i = j <;> simp [Matrix.diagonal_apply, Matrix.diag, Matrix.one_apply, e, hd]
+  by_cases e : i = j <;> simp [Matrix.diag, Matrix.one_apply, e, hd]
 
 private theorem corr_sum {n : ℕ} {A : MatN n} (h : A.IsHermitian)
     (hd : ∀ i, A i i = 1) : ∑ i, h.eigenvalues i = (n : ℝ) := by
@@ -621,7 +619,7 @@ private theorem detLine_adj {n : ℕ} (g : PermN n) :
     (detLine n g)ᴴ = detLine n g⁻¹ := twist_adj _ unitLine_adj g
 
 private theorem unitLine_trace {n : ℕ} (g : PermN n) : (unitLine n g).trace = 1 := by
-  simp [unitLine, Matrix.trace, Matrix.diag, Fin.sum_univ_succ]
+  simp [unitLine, Matrix.trace, Matrix.diag]
 
 private theorem detLine_trace {n : ℕ} (g : PermN n) :
     (detLine n g).trace = permDet n g := by
@@ -863,13 +861,13 @@ private theorem diagScale_entry {n : ℕ} (v : Fin n → ℂ) (A : MatN n) (i j 
 private theorem weight_scale {n : ℕ} (v : Fin n → ℂ) (A : MatN n) (g : PermN n) :
     permWeight (diagScale v A) g = (∏ i, v i) ^ 2 * permWeight A g := by
   simp [permWeight, diagScale_entry, Finset.prod_mul_distrib,
-    prod_comp_equiv g v, prod_comp_equiv g.symm v, pow_two,
+    prod_comp_equiv g v, pow_two,
     mul_comm, mul_left_comm, mul_assoc]
 
 private theorem gap_scale {n d : ℕ} (r : PermN n →* MatN d) (v : Fin n → ℂ) (A : MatN n) :
     permanent (diagScale v A) • 1 - fourierBlock r (diagScale v A) =
       (∏ i, v i) ^ 2 • (permanent A • 1 - fourierBlock r A) := by
-  simp [per_sum, fourierBlock, weight_scale, Finset.mul_sum, Finset.smul_sum,
+  simp [per_sum, fourierBlock, weight_scale, Finset.smul_sum,
     smul_sub, smul_smul, Finset.sum_smul]
 
 private theorem row_zero {n : ℕ} {A : MatN n} (hA : A.PosSemidef)
@@ -885,10 +883,8 @@ private theorem row_zero {n : ℕ} {A : MatN n} (hA : A.PosSemidef)
 
 private theorem diag_entry_nonneg {n : ℕ} {A : MatN n} (hA : A.PosSemidef) (i : Fin n) :
     0 ≤ A i i := by
-  first
-  | exact hA.diag_nonneg i
-  | simpa [Matrix.mulVec, dotProduct, Pi.single_apply, ite_mul, mul_ite]
-      using hA.dotProduct_mulVec_nonneg (Pi.single i 1)
+  simpa [Matrix.mulVec, dotProduct, Pi.single_apply, ite_mul, mul_ite]
+    using hA.dotProduct_mulVec_nonneg (Pi.single i 1)
 
 private theorem normalized_upper {n d : ℕ} (r : PermN n →* MatN d)
     {A : MatN n} (hA : A.PosSemidef)
@@ -900,10 +896,7 @@ private theorem normalized_upper {n d : ℕ} (r : PermN n →* MatN d)
   · obtain ⟨i, hi⟩ := hz
     have hw (g : PermN n) : permWeight A g = 0 := by
       unfold permWeight
-      first
-      | exact Finset.prod_eq_zero (Finset.mem_univ i) (row_zero hA i hi _)
-      | apply Finset.prod_eq_zero (Finset.mem_univ (g.symm i))
-        simpa using row_zero hA i hi (g.symm i)
+      exact Finset.prod_eq_zero (Finset.mem_univ i) (row_zero hA i hi _)
     simpa [per_sum, fourierBlock, hw] using (Matrix.PosSemidef.zero : (0 : MatN d).PosSemidef)
   · let v (i : Fin n) : ℂ := ((Real.sqrt (A i i).re : ℝ) : ℂ)
     have vsq (i : Fin n) : v i ^ 2 = A i i := by
@@ -927,13 +920,13 @@ private theorem normalized_upper {n d : ℕ} (r : PermN n →* MatN d)
     have hwstar : (Matrix.diagonal w)ᴴ = Matrix.diagonal w := by
       ext i j
       by_cases h : i = j <;>
-        simp [Matrix.conjTranspose_apply, Matrix.diagonal_apply, h, Ne.symm, v, w]
+        simp [Matrix.conjTranspose_apply, h, Ne.symm, v, w]
     have hC : C.PosSemidef := by
       simpa only [C, diagScale, hwstar] using hA.conjTranspose_mul_mul_same (Matrix.diagonal w)
     have hdiag (i : Fin n) : C i i = 1 := by
       change diagScale w A i i = 1
       rw [diagScale_entry, ← vsq i]
-      simp [w, pow_two, vn, mul_assoc, mul_left_comm, mul_comm]
+      simp [w, pow_two, vn]
     have hdet (e : A.det = 0) : C.det = 0 := by simp [C, diagScale, Matrix.det_mul, e]
     have back : diagScale v C = A := by
       ext i j
@@ -996,7 +989,7 @@ private theorem lift_entry {G : Type*} [Group G] [Fintype G] (R : FourierRep G)
     coefficientLift R (p • 1 - ∑ y, f y • R.rep y) g h =
       p * (R.rep (g⁻¹ * h)).trace - ∑ y, f y * (R.rep (g⁻¹ * y * h)).trace := by
   simp [coefficientLift, R.adj, map_mul, mul_sub, sub_mul, Finset.mul_sum,
-    Finset.sum_mul, Matrix.mul_smul, Matrix.smul_mul, Matrix.trace_sub,
+    Finset.sum_mul, Matrix.trace_sub,
     Matrix.trace_smul, Matrix.trace_sum, Matrix.mul_assoc]
 
 private def convMatrix {G : Type*} [Group G] (f : G → ℂ) : Matrix G G ℂ :=
@@ -1049,7 +1042,7 @@ private theorem regular_reconstruct {G : Type*} [Group G] [Fintype G] [Decidable
       _ = _ := by
         simp_rw [hc, cancel, cancel']
         by_cases he : g = h <;>
-          simp [convMatrix, mul_ite, he, mul_sub, mul_comm, mul_assoc]
+          simp [convMatrix, mul_ite, he, mul_sub, mul_comm]
   rw [E] at hs
   have hm' : (m : ℂ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hm
   have hp : 0 ≤ ((m : ℂ))⁻¹ := by
@@ -1089,8 +1082,7 @@ private theorem character3 : ∀ g : PermN 3,
       Equiv.Perm.sign_swap (by decide : (1 : Fin 3) ≠ 2),
       Equiv.Perm.sign_swap (by decide : (2 : Fin 3) ≠ 1),
       Units.val_mul, Units.val_one, Units.val_neg, Int.cast_mul, Int.cast_neg, Int.cast_one]
-     try rw [if_pos rfl]
-     try rw [if_neg (by decide)]
+     try (rw [ite_eq_right_iff.mpr fun h => absurd h (by decide)])
      norm_num)
 
 private theorem character4 : ∀ g : PermN 4,
@@ -1125,8 +1117,7 @@ private theorem character4 : ∀ g : PermN 4,
       Equiv.Perm.sign_swap (by decide : (3 : Fin 4) ≠ 1),
       Equiv.Perm.sign_swap (by decide : (3 : Fin 4) ≠ 2),
       Units.val_mul, Units.val_one, Units.val_neg, Int.cast_mul, Int.cast_neg, Int.cast_one]
-     try rw [if_pos rfl]
-     try rw [if_neg (by decide)]
+     try (rw [ite_eq_right_iff.mpr fun h => absurd h (by decide)])
      norm_num)
 
 private theorem submatrix_gap {ι κ : Type*} [Fintype ι] [Fintype κ]
@@ -1158,29 +1149,10 @@ private theorem orbit_of_regular {n : ℕ} (A : MatN n)
       (permanent A • 1 - orbitGram ⊤ A).PosSemidef := by
     rw [hu']
     exact submatrix_gap hN u hu
-  first
-  | apply transport M H e he
-    ext x y
-    first
-    | rfl
-    | unfold orbitGram convMatrix permWeight
-      apply Fintype.prod_equiv x.val <;> simp [M, e, convMatrix, permWeight, Equiv.Perm.mul_apply]
-    | unfold orbitGram convMatrix permWeight
-      apply Fintype.prod_equiv y.val <;> simp [M, e, convMatrix, permWeight, Equiv.Perm.mul_apply]
-  | apply transport Mᵀ HT e he
-    ext x y
-    first
-    | rfl
-    | apply Fintype.prod_equiv x.val <;> simp [orbitGram, M, e, convMatrix, permWeight,
-        Matrix.submatrix, Equiv.Perm.mul_apply]
-    | apply Fintype.prod_equiv y.val <;> simp [orbitGram, M, e, convMatrix, permWeight,
-        Matrix.submatrix, Equiv.Perm.mul_apply]
-  | apply transport M H ei hei
-    ext x y
-    simp [orbitGram, M, ei, e, convMatrix, permWeight, Matrix.submatrix, Equiv.Perm.mul_apply]
-  | apply transport Mᵀ HT ei hei
-    ext x y
-    simp [orbitGram, M, ei, e, convMatrix, permWeight, Matrix.submatrix, Equiv.Perm.mul_apply]
+  apply transport Mᵀ HT e he
+  ext x y
+  apply Fintype.prod_equiv x.val
+  simp [e, Equiv.Perm.mul_apply]
 
 private theorem orbit3_upper {A : MatN 3} (hA : A.PosSemidef) :
     (permanent A • 1 - orbitGram ⊤ A).PosSemidef := by
@@ -1200,15 +1172,8 @@ private theorem orbit4_of_blocks {A : MatN 4}
 
 private theorem property_of_orbit {n : ℕ}
     (h : ∀ A : MatN n, A.PosSemidef → (permanent A • 1 - orbitGram ⊤ A).PosSemidef) :
-    HasPropertyP (⊤ : Subgroup (PermN n)) := by
-  first
-  | exact h
-  | intro A hA
-    exact h A hA
-  | apply hasPropertyP_of_correlation
-    intros
-    apply h
-    assumption
+    HasPropertyP (⊤ : Subgroup (PermN n)) :=
+  h
 
 theorem hasPropertyP_S3 : HasPropertyP (⊤ : Subgroup (Equiv.Perm (Fin 3))) :=
   property_of_orbit fun _ hA => orbit3_upper hA
@@ -1260,7 +1225,7 @@ private theorem bump_weight_row (A : MatN 4) (i j : Fin 4) (t : ℂ) (h : PermN 
       B i (s j) * ∏ k : Fin 3, B (s k.succ) (s (p k.succ)) := by
     change (∏ k, B k (g k)) = _
     rw [← prod_comp_equiv s (fun k => B k (g k)), Fin.prod_univ_succ]
-    simp only [hg, hs, hp, hgi]
+    simp only [hg, hs, hgi]
   have hs' (k : Fin 3) : s k.succ ≠ i :=
     fun e => Fin.succ_ne_zero k (s.injective (e.trans hs.symm))
   have hsj : s j = i ↔ j = 0 := by rw [← hs]; exact s.injective.eq_iff
@@ -1289,13 +1254,8 @@ private theorem bump_transpose (i : Fin 4) (t : ℂ) : (bump i t)ᵀ = bump i t 
 private theorem bump_weight (A : MatN 4) (i j : Fin 4) (t : ℂ) (h : PermN 3) :
     let g := conjugatePerm (Equiv.swap 0 i) (insertPerm j h)
     permWeight (A + bump i t) g - permWeight A g =
-      if j = 0 then t * permWeight (minorAt i A) h else 0 := by
-  first
-  | exact bump_weight_row A i j t h
-  | change weightRow ((A + bump i t)ᵀ) _ - weightRow Aᵀ _ =
-      if j = 0 then t * weightRow (minorAt i Aᵀ) h else 0
-    rw [Matrix.transpose_add, bump_transpose]
-    exact bump_weight_row Aᵀ i j t h
+      if j = 0 then t * permWeight (minorAt i A) h else 0 :=
+  bump_weight_row A i j t h
 
 private theorem bump_sum {M : Type*} [AddCommGroup M] [Module ℂ M] (L : PermN 4 → M)
     (A : MatN 4) (i : Fin 4) (t : ℂ) :
@@ -1327,7 +1287,7 @@ private theorem bump_psd (i : Fin 4) (t : ℝ) (ht : 0 ≤ t) :
   have e : bump i (t : ℂ) = Matrix.diagonal (fun j => if j = i then (t : ℂ) else 0) := by
     ext x y
     by_cases hx : x = i <;> by_cases hy : y = i <;> by_cases hxy : x = y <;>
-      simp_all [bump, Matrix.diagonal_apply]
+      simp_all [bump]
   rw [e]
   apply psd_diag
   intro j
@@ -1394,7 +1354,7 @@ theorem fourierBlock_S4_of_singular_correlation {d : ℕ}
   have h4 := add_bump_upper ρ hρ hE3 h3 3 t ht
   have hD : D 0 + D 1 + D 2 + D 3 = (t : ℂ) • (1 : MatN 4) := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [D, bump, Matrix.one_apply]
+    fin_cases i <;> fin_cases j <;> simp [D, bump]
   have back : E + D 0 + D 1 + D 2 + D 3 = A := by
     calc
       _ = E + (D 0 + D 1 + D 2 + D 3) := by abel

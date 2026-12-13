@@ -1,0 +1,6 @@
+LiebSolvable (Continuous) leanchecker-paranoid Verification Report
+==================================================================
+Lean version: 4.35.0
+Export SHA-256: cbd4c281843ca17eeb18a8bfb9ebae30a6e692a4e3b44a402b165be323874d91
+leanchecker-paranoid --from-export: PASS (929.97s)
+Output: Lean default kernel accepts the solution

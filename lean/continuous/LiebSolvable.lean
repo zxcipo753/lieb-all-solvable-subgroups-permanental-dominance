@@ -13,3 +13,12 @@ public import LiebSolvable.S2WrS4Step3
 public import LiebSolvable.S2WrS4Complete
 public import LiebSolvable.PS4Analytic
 public import LiebSolvable.PS4Closure
+public import LiebSolvable.PS4HWinCommon
+public import LiebSolvable.PS4HWinPiece1
+public import LiebSolvable.PS4HWinPiece3a
+public import LiebSolvable.PS4HWinSOSTables
+public import LiebSolvable.PS4HWinSOSCones
+public import LiebSolvable.PS4HWinSOSKernel
+public import LiebSolvable.PS4HWinCertInteriorA
+public import LiebSolvable.PS4HWinCertKrem
+public import LiebSolvable.PS4HWinClosure

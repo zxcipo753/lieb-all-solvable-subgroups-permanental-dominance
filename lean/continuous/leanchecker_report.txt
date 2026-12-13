@@ -1,0 +1,6 @@
+LiebSolvable (Continuous) leanchecker Verification Report
+=========================================================
+Lean version: 4.35.0
+Export SHA-256: cbd4c281843ca17eeb18a8bfb9ebae30a6e692a4e3b44a402b165be323874d91
+lake env leanchecker LiebSolvable: PASS (539.63s) 
+leanchecker --from-export: PASS (742.95s) Lean default kernel accepts the solution

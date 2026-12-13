@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite the manuscript in preferred-citation when using this work."
 type: software
-version: 2.0.0
+version: 2.1.0
 title: "Lieb's Permanental Dominance Conjecture for All Solvable Subgroups of Symmetric Groups"
-date-released: "2026-12-11"
+date-released: "2026-12-13"
 authors:
   - family-names: Peng
     given-names: Qian

@@ -38,13 +38,8 @@ def rowWeight {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (g : Pm n) : ℂ :=
 
 theorem gram_entry {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ)
     (h k : Whole n) :
-    orbitGram ⊤ A h k = ∏ i, A (h.1 i) (k.1 i) := by
-  first
-  | rfl
-  | simpa [orbitGram, permWeight, Equiv.Perm.mul_apply] using
-      (h.1.prod_comp (fun i => A i ((k.1 * h.1⁻¹) i))).symm
-  | simpa [orbitGram, permWeight, Equiv.Perm.mul_apply] using
-      (k.1.prod_comp (fun i => A ((h.1 * k.1⁻¹) i) i)).symm
+    orbitGram ⊤ A h k = ∏ i, A (h.1 i) (k.1 i) :=
+  rfl
 
 def colInner {ι : Type*} [Fintype ι] (x y : ι → ℂ) : ℂ :=
   ∑ i, cj (x i) * y i
@@ -59,7 +54,7 @@ theorem colInner_scale_left {ι : Type*} [Fintype ι] (z : ℂ) (x y : ι → �
 
 theorem colInner_scale_right {ι : Type*} [Fintype ι] (z : ℂ) (x y : ι → ℂ) :
     colInner x (fun i => z * y i) = z * colInner x y := by
-  simp [colInner, Finset.mul_sum, mul_left_comm, mul_assoc]
+  simp [colInner, Finset.mul_sum, mul_left_comm]
 
 theorem colInner_sub_left {ι : Type*} [Fintype ι] (x y z : ι → ℂ) :
     colInner (fun i => x i - y i) z = colInner x z - colInner y z := by
@@ -77,11 +72,7 @@ theorem colInner_self {ι : Type*} [Fintype ι] (x : ι → ℂ) :
   intro i _
   calc
     cj (x i) * x i = x i * cj (x i) := mul_comm _ _
-    _ = _ := by
-      first
-      | exact Complex.mul_conj _
-      | apply Complex.ext <;>
-          simp [cj, Complex.normSq_apply, Complex.mul_re, Complex.mul_im] <;> ring
+    _ = _ := Complex.mul_conj _
 
 /-- Split off the direction of the first vector, including a zero first vector. -/
 theorem split_first {ι : Type*} [Fintype ι] {n : ℕ}
@@ -99,9 +90,7 @@ theorem split_first {ι : Type*} [Fintype ι] {n : ℕ}
   have hs : 0 < s := by
     apply Finset.sum_pos' (fun i _ => Complex.normSq_nonneg _)
     refine ⟨k, Finset.mem_univ _, ?_⟩
-    first
-    | exact Complex.normSq_pos.mpr hk
-    | exact lt_of_le_of_ne (Complex.normSq_nonneg _) (Ne.symm (by simpa using hk))
+    exact Complex.normSq_pos.mpr hk
   let a : ℂ := (Real.sqrt s : ℝ)
   have ha : a ≠ 0 := by
     change (↑(Real.sqrt s) : ℂ) ≠ 0
@@ -119,7 +108,7 @@ theorem split_first {ι : Type*} [Fintype ι] {n : ℕ}
     field_simp [ha]
   have hu : u 0 = fun k => a * e k := by
     funext k
-    simp [e, ← mul_assoc, ha]
+    simp [e, ha]
   let c : Fin (n + 1) → ℂ := fun i => colInner e (u i)
   let r : Fin (n + 1) → ι → ℂ := fun i k => u i k - c i * e k
   have hc0 : c 0 = a := by
@@ -180,19 +169,12 @@ theorem triangular_columns {ι : Type*} [Fintype ι] (n : ℕ)
           have hh : j < i := by simpa using h
           simpa [T] using hS i j hh
     · intro i j
-      rw [Fin.sum_univ_succ, htail, hs i j] <;> rfl
+      rw [Fin.sum_univ_succ, htail, hs i j]
+      rfl
 
 theorem has_square_factor {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ}
-    (hA : A.PosSemidef) : ∃ U : Matrix (Fin n) (Fin n) ℂ, A = Uᴴ * U := by
-  first
-  | exact exists_gram_factor hA
-  | obtain ⟨V, hV⟩ := exists_gram_factor hA
-    first
-    | exact ⟨V, hV.symm⟩
-    | exact ⟨Vᴴ, by simpa using hV⟩
-    | exact ⟨Vᴴ, by simpa using hV.symm⟩
-  | exact Matrix.posSemidef_iff_eq_conjTranspose_mul_self.mp hA
-  | exact?
+    (hA : A.PosSemidef) : ∃ U : Matrix (Fin n) (Fin n) ℂ, A = Uᴴ * U :=
+  exists_gram_factor hA
 
 theorem permutation_crossing {n : ℕ} (p q : Pm n) (h : p ≠ q) :
     ∃ i, q i < p i := by
@@ -229,9 +211,8 @@ theorem triangular_det {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ)
     first
     | intro p _ hp
       have h₁ := triangular_perm_product T hT p 1
-      have h₂ := triangular_perm_product T hT 1 p
-      simp only [if_neg hp, if_neg (Ne.symm hp), Equiv.Perm.one_apply] at h₁ h₂
-      simp [h₁, h₂]
+      simp only [hp, ↓reduceIte, Equiv.Perm.one_apply] at h₁
+      simp [h₁]
     | simp
 
 def feature {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ)
@@ -250,20 +231,15 @@ theorem gram_features {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ) (h k : Whole n)
   change (∏ i, ∑ j, cj (T j (h.1 i)) * T j (k.1 i)) = _
   calc
     _ = ∑ f : Fin n → Fin n, ∏ i, cj (T (f i) (h.1 i)) * T (f i) (k.1 i) := by
-      first
-      | rw [Fintype.prod_sum]
-      | rw [Finset.prod_univ_sum]
-      | exact?
+      rw [Fintype.prod_sum]
     _ = _ := by
       apply Finset.sum_congr rfl
       intro f _
       simp only [feature, map_prod, Finset.prod_mul_distrib]
 
 theorem psd_gram {ι κ : Type*} [Fintype ι] [Fintype κ]
-    (Z : Matrix ι κ ℂ) : (Zᴴ * Z).PosSemidef := by
-  first
-  | exact Matrix.posSemidef_conjTranspose_mul_self Z
-  | exact?
+    (Z : Matrix ι κ ℂ) : (Zᴴ * Z).PosSemidef :=
+  Matrix.posSemidef_conjTranspose_mul_self Z
 
 end PS4AnalyticAux
 
@@ -329,7 +305,7 @@ theorem orbitGram_sub_det_posSemidef {n : ℕ} {C : Matrix (Fin n) (Fin n) ℂ}
     intro h k
     rw [Matrix.sub_apply, gram_features, split, hs, hd]
     by_cases e : h = k <;>
-      simp [e, Matrix.smul_apply, Matrix.one_apply, Matrix.mul_apply,
+      simp [e, Matrix.smul_apply, Matrix.mul_apply,
         Matrix.conjTranspose_apply, smul_eq_mul, cj]
   rw [factor]
   exact psd_gram Z
@@ -356,10 +332,8 @@ theorem sgn_mul {n : ℕ} (p q : Pm n) : sgn (p * q) = sgn p * sgn q := by
   simp [sgn]
 
 theorem sign_cases {n : ℕ} (p : Pm n) :
-    Equiv.Perm.sign p = 1 ∨ Equiv.Perm.sign p = -1 := by
-  first
-  | exact Int.units_eq_one_or _
-  | exact?
+    Equiv.Perm.sign p = 1 ∨ Equiv.Perm.sign p = -1 :=
+  Int.units_eq_one_or _
 
 theorem sgn_sq {n : ℕ} (p : Pm n) : sgn p * sgn p = 1 := by
   rcases sign_cases p with h | h <;> simp [sgn, h]
@@ -474,7 +448,7 @@ theorem sign_adjoint (n : ℕ) : (signDiagonal n)ᴴ = signDiagonal n := by
   by_cases e : h = k
   · subst k
     simp [signDiagonal, Matrix.conjTranspose_apply]
-  · simp [signDiagonal, Matrix.conjTranspose_apply, Matrix.diagonal_apply, e, Ne.symm e]
+  · simp [signDiagonal, Matrix.conjTranspose_apply, e, Ne.symm e]
 
 theorem sign_shift {n : ℕ} (d : Pm n) :
     signDiagonal n * rightShiftMatrix d * signDiagonal n = sgn d • rightShiftMatrix d := by
@@ -545,7 +519,7 @@ theorem mem_swapWords {α : Type*} [Fintype α] [DecidableEq α]
     have hrec : Equiv.swap i (p i) * q = p := by
       apply Equiv.ext
       intro k
-      simp [q, Equiv.Perm.mul_apply]
+      simp [q]
     apply List.mem_flatMap.mpr
     refine ⟨p i, hpi, List.mem_map.mpr ⟨(q, (Equiv.Perm.sign q : ℤ)), ih q hq, ?_⟩⟩
     apply Prod.ext
@@ -593,8 +567,9 @@ theorem weight_complement {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (g : Pm n) 
   apply Finset.prod_congr rfl
   intro i _
   by_cases e : g i = i
-  · simp [complement, Matrix.diag, Matrix.smul_apply, smul_eq_mul, e] <;> ring
-  · simp [complement, Matrix.diagonal_apply, Matrix.smul_apply, e, Ne.symm e]
+  · simp [complement, Matrix.diag, Matrix.smul_apply, smul_eq_mul, e]
+    ring
+  · simp [complement, Matrix.smul_apply, e, Ne.symm e]
 
 theorem signed_complement {n : ℕ} (hn : n ≤ 4)
     (A : Matrix (Fin n) (Fin n) ℂ) (g : Pm n) :
@@ -610,16 +585,13 @@ theorem signed_complement {n : ℕ} (hn : n ≤ 4)
   rw [weight_complement, ← mul_assoc]
   congr 1
   by_cases e : g = 1 ∨ g ∈ doubleTranspositions n <;>
-    simp only [e, if_true, if_false] at h ⊢ <;>
+    simp only [e, ite_true, ite_false] at h ⊢ <;>
     change ((Equiv.Perm.sign g : ℤ) : ℂ) * (offParity g : ℂ) = _ <;>
     exact_mod_cast h
 
 theorem weight_involution {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ)
-    (g : Pm n) (hg : ∀ i, g (g i) = i) : permWeight A g = rowWeight A g := by
-  first
-  | rfl
-  | change (∏ i, A (g i) i) = ∏ i, A i (g i)
-    simpa only [hg] using g.prod_comp (fun i => A i (g i))
+    (g : Pm n) (_hg : ∀ i, g (g i) = i) : permWeight A g = rowWeight A g :=
+  rfl
 
 theorem top_sum {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) :
     permanent A • (1 : Matrix (Whole n) (Whole n) ℂ) - orbitGram ⊤ A =
@@ -686,19 +658,15 @@ theorem psd_sum {α ι : Type*} [Fintype ι] (s : Finset α)
   classical
   induction s using Finset.induction_on with
   | empty =>
-    first
-    | simpa using (Matrix.PosSemidef.zero : (0 : Matrix ι ι ℂ).PosSemidef)
-    | simp
+    simpa using (Matrix.PosSemidef.zero : (0 : Matrix ι ι ℂ).PosSemidef)
   | @insert a s ha ih =>
     rw [Finset.sum_insert ha]
     exact (hf a (by simp)).add (ih fun b hb => hf b (by simp [hb]))
 
 theorem psd_compress {ι κ : Type*} [Fintype ι] [Fintype κ]
     {M : Matrix ι ι ℂ} (hM : M.PosSemidef) (X : Matrix ι κ ℂ) :
-    (Xᴴ * M * X).PosSemidef := by
-  first
-  | exact hM.conjTranspose_mul_mul_same X
-  | exact?
+    (Xᴴ * M * X).PosSemidef :=
+  hM.conjTranspose_mul_mul_same X
 
 theorem psd_square_scale {ι : Type*} [Fintype ι] [DecidableEq ι]
     {M : Matrix ι ι ℂ} (hM : M.PosSemidef) (z : ℂ) :
@@ -708,8 +676,8 @@ theorem psd_square_scale {ι : Type*} [Fintype ι] [DecidableEq ι]
     apply Matrix.ext
     intro i j
     by_cases e : i = j <;>
-      simp [X, Matrix.conjTranspose_apply, Matrix.smul_apply, Matrix.one_apply,
-        e, Ne.symm, smul_eq_mul, cj, eq_comm]
+      simp [X, Matrix.conjTranspose_apply, Matrix.smul_apply,
+        e, Ne.symm, smul_eq_mul, cj]
   have he : Xᴴ * M * X = (cj z * z) • M := by
     rw [hx]
     change (cj z • (1 : Matrix ι ι ℂ)) * M * (z • 1) = _
@@ -804,22 +772,13 @@ def fourierBlock {n : ℕ} {ι : Type*} (ρ : Equiv.Perm (Fin n) → Matrix ι �
 namespace PS4AnalyticAux
 
 theorem psd_transposed {ι : Type*} [Fintype ι] {M : Matrix ι ι ℂ}
-    (h : M.PosSemidef) : Mᵀ.PosSemidef := by
-  first
-  | exact h.transpose
-  | exact Matrix.posSemidef_transpose_iff.mpr h
-  | exact?
+    (h : M.PosSemidef) : Mᵀ.PosSemidef :=
+  h.transpose
 
 theorem reg_weights {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) :
     reg (permWeight A) = orbitGram ⊤ A ∨ reg (permWeight A) = (orbitGram ⊤ A)ᵀ := by
   rw [gram_reg]
-  first
-  | exact Or.inl rfl
-  | right
-    apply Matrix.ext
-    intro h k
-    rw [Matrix.transpose_apply, reg_entry, reg_entry]
-    simpa using colWeight_eq A (k.1 * h.1⁻¹)
+  exact Or.inl rfl
 
 def coefficientMatrix {n : ℕ} {ι : Type*} (ρ : Pm n → Matrix ι ι ℂ) (l : ι) :
     Matrix (Whole n) ι ℂ := fun h i => ρ h.1 i l
@@ -892,7 +851,6 @@ theorem fourier_of_reg_psd {n : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι]
     change 0 < (Fintype.card (Whole n) : ℝ)
     exact_mod_cast (Fintype.card_pos : 0 < Fintype.card (Whole n))
   have hcancel : ((r⁻¹ : ℝ) : ℂ) * (Fintype.card (Whole n) : ℂ) = 1 := by
-    change ((r⁻¹ : ℝ) : ℂ) * ↑(Fintype.card (Whole n)) = 1
     exact_mod_cast (show r⁻¹ * (Fintype.card (Whole n) : ℝ) = 1 from
       inv_mul_cancel₀ hr.ne')
   have hh := psd_real_scale hC r⁻¹ (inv_nonneg.mpr hr.le)
@@ -965,16 +923,14 @@ def signRep (n : ℕ) : Pm n →* Matrix (Fin 1) (Fin 1) ℂ where
   toFun g := sgn g • 1
   map_one' := by simp
   map_mul' g h := by
-    simp [sgn_mul, smul_mul_assoc, mul_smul_comm, smul_smul, mul_comm]
+    simp [sgn_mul, smul_smul, mul_comm]
 
 namespace PS4AnalyticAux
 
 theorem weighted_perm_sum {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ)
-    (s : Pm n → ℂ) (hs : ∀ g, s g⁻¹ = s g) :
-    (∑ g, s g * permWeight A g) = ∑ g, s g * rowWeight A g := by
-  first
-  | rfl
-  | exact weighted_col_sum A s hs
+    (s : Pm n → ℂ) (_hs : ∀ g, s g⁻¹ = s g) :
+    (∑ g, s g * permWeight A g) = ∑ g, s g * rowWeight A g :=
+  rfl
 
 end PS4AnalyticAux
 

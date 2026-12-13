@@ -1,0 +1,17 @@
+LiebSolvable (Continuous) Quadruple-Kernel & nanoda_bin Verification Report
+===========================================================================
+Lean version: 4.35.0
+Export SHA-256: cbd4c281843ca17eeb18a8bfb9ebae30a6e692a4e3b44a402b165be323874d91
+Exported headline theorems: 42
+Exported axioms: Classical.choice, Quot.sound, propext
+Total exported declarations: 39356
+lake env leanchecker LiebSolvable: PASS (539.63s)
+leanchecker --from-export: PASS (742.95s)
+leanchecker-paranoid --from-export: PASS (929.97s)
+nanoda_bin (3 threads): PASS (407.35s) — axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 39356 declarations with no errors
